@@ -218,19 +218,60 @@ function escapeHTML(text){
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
  })[c]);
 }
-function formatAnswer(text){
- let safe=escapeHTML(text);
- safe=safe.replace(/^### (.*)$/gm,"<h3>$1</h3>");
- safe=safe.replace(/^## (.*)$/gm,"<h2>$1</h2>");
- safe=safe.replace(/^# (.*)$/gm,"<h2>$1</h2>");
- safe=safe.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>");
- safe=safe.replace(/`([^`]+)`/g,"<code>$1</code>");
- safe=safe.replace(/^\s*[-*] (.*)$/gm,"<li>$1</li>");
- safe=safe.replace(/(<li>.*<\/li>\n?)+/g,match=>"<ul>"+match+"</ul>");
- safe=safe.replace(/^\s*\d+[.)] (.*)$/gm,"<li>$1</li>");
- safe=safe.replace(/\n{2,}/g,"</p><p>");
- safe=safe.replace(/\n/g,"<br>");
- return "<p>"+safe+"</p>";
+function formatAnswer(text) {
+  const lines = String(text).replace(/\r/g, "").split("\n");
+  let html = "";
+  let listType = null;
+
+  function closeList() {
+    if (listType) {
+      html += `</${listType}>`;
+      listType = null;
+    }
+  }
+
+  for (const line of lines) {
+    const value = line.trim();
+
+    if (!value) {
+      closeList();
+      continue;
+    }
+
+    const safe = escapeHTML(value);
+
+    const heading = value.match(/^(#{1,3})\s+(.+)$/);
+    const numbered = value.match(/^\d+[.)]\s+(.+)$/);
+    const bullet = value.match(/^[-*•]\s+(.+)$/);
+
+    if (heading) {
+      closeList();
+      const level = Math.min(heading[1].length + 1, 4);
+      html += `<h${level}>${escapeHTML(heading[2])}</h${level}>`;
+    } else if (numbered) {
+      if (listType !== "ol") {
+        closeList();
+        html += "<ol>";
+        listType = "ol";
+      }
+      html += `<li>${escapeHTML(numbered[1])}</li>`;
+    } else if (bullet) {
+      if (listType !== "ul") {
+        closeList();
+        html += "<ul>";
+        listType = "ul";
+      }
+      html += `<li>${escapeHTML(bullet[1])}</li>`;
+    } else {
+      closeList();
+      html += `<p>${safe
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`;
+    }
+  }
+
+  closeList();
+  return html;
 }
 function renderChat(){
  const chat=document.getElementById("chat");

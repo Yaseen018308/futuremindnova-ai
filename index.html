@@ -4,556 +4,350 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FutureMindNova AI</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 25px 15px;
-  font-family: Arial, sans-serif;
-  background: #0b1020;
-  color: #f8fafc;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:24px 14px;background:#0b1020;
+ color:#f8fafc;font-family:Arial,sans-serif
 }
-
-main {
-  max-width: 850px;
-  margin: auto;
+main{max-width:850px;margin:auto}
+.brand{color:#a5b4fc;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.1}
+.intro{color:#cbd5e1;line-height:1.7}
+.tools,.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+button,textarea,select{font:inherit;border-radius:10px}
+button{
+ padding:12px 15px;color:white;background:#172033;
+ border:1px solid #475569;cursor:pointer
 }
-
-.brand {
-  color: #a5b4fc;
-  font-weight: bold;
-  letter-spacing: 2px;
+button:disabled{opacity:.5;cursor:not-allowed}
+button.active,.primary{background:#6366f1;border-color:#6366f1}
+.new-button{background:#075985;border-color:#0284c7}
+.clear-button{background:#991b1b;border-color:#ef4444}
+.panel{
+ background:#151d31;border:1px solid #334155;
+ border-radius:16px;padding:22px
 }
-
-h1 { font-size: clamp(34px, 7vw, 54px); }
-
-.intro {
-  color: #cbd5e1;
-  line-height: 1.7;
+textarea,select{
+ width:100%;padding:14px;margin:12px 0;
+ color:white;background:#0b1020;border:1px solid #475569
 }
-
-.tools, .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 20px 0;
+textarea{resize:vertical;line-height:1.6}
+.chat{display:flex;flex-direction:column;gap:15px;margin-top:20px}
+.message{
+ padding:16px;border-radius:12px;line-height:1.7;
+ overflow-wrap:anywhere
 }
-
-button, textarea, select {
-  font: inherit;
-  border-radius: 10px;
+.user-message{background:#26365b;border:1px solid #475d91}
+.ai-message{background:#101a30;border:1px solid #334155}
+.message-label{color:#a5b4fc;font-weight:bold;margin-bottom:10px}
+.message-content p{margin:8px 0}
+.message-content h2{font-size:20px;color:#c7d2fe;margin:18px 0 8px}
+.message-content h3{font-size:17px;color:#a5b4fc;margin:15px 0 7px}
+.message-content ul,.message-content ol{padding-left:25px}
+.message-content li{margin:7px 0}
+.message-content code{background:#26334d;padding:3px 5px;border-radius:4px}
+.status{color:#93c5fd;font-size:14px}
+.empty{
+ color:#94a3b8;text-align:center;padding:20px;
+ border:1px dashed #475569;border-radius:10px
 }
-
-button {
-  padding: 12px 16px;
-  color: white;
-  background: #172033;
-  border: 1px solid #475569;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-button.active, .primary {
-  background: #6366f1;
-  border-color: #6366f1;
-}
-
-.new-button {
-  background: #075985;
-  border-color: #0284c7;
-}
-
-.clear-button {
-  background: #991b1b;
-  border-color: #ef4444;
-}
-
-.panel {
-  background: #151d31;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 22px;
-}
-
-textarea, select {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin: 12px 0;
-  color: white;
-  background: #0b1020;
-  border: 1px solid #475569;
-}
-
-textarea { resize: vertical; }
-
-.chat {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.message {
-  padding: 15px;
-  border-radius: 12px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.user-message {
-  background: #26365b;
-  border: 1px solid #475d91;
-}
-
-.ai-message {
-  background: #101a30;
-  border: 1px solid #334155;
-}
-
-.message-label {
-  color: #a5b4fc;
-  font-weight: bold;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.message-content ul { padding-left: 24px; }
-
-.message-content h1,
-.message-content h2,
-.message-content h3 {
-  font-size: 19px;
-}
-
-.message-content code {
-  background: #26334d;
-  padding: 3px 5px;
-  border-radius: 4px;
-}
-
-.status {
-  color: #93c5fd;
-  font-size: 14px;
-}
-
-.empty {
-  color: #94a3b8;
-  text-align: center;
-  padding: 20px;
-  border: 1px dashed #475569;
-  border-radius: 10px;
-}
-
-.note {
-  color: #94a3b8;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-@media(max-width:600px) {
-  body { padding: 18px 12px; }
-  .panel { padding: 15px; }
-  .tools button { flex: 1 1 100%; }
-  .actions button { flex: 1 1 100%; }
+.note{color:#94a3b8;font-size:13px;line-height:1.6}
+@media(max-width:600px){
+ body{padding:16px 10px}
+ .panel{padding:15px}
+ .tools button,.actions button{flex:1 1 100%}
 }
 </style>
 </head>
 
 <body>
 <main>
-
 <p class="brand">FUTUREMINDNOVA AI</p>
-
 <h1>Your ideas.<br>Powered by AI.</h1>
-
 <p class="intro">
-Simple tools to help you learn, create content,
-and grow your business.
+Simple AI tools to help you learn, create content and grow your business.
 </p>
 
 <div class="tools">
-  <button class="active" onclick="chooseTool('Study Assistant',this)">
-    Study Assistant
-  </button>
-
-  <button onclick="chooseTool('Content Creator',this)">
-    Content Creator
-  </button>
-
-  <button onclick="chooseTool('Business Assistant',this)">
-    Business Assistant
-  </button>
+<button class="active" onclick="chooseTool('Study Assistant',this)">Study Assistant</button>
+<button onclick="chooseTool('Content Creator',this)">Content Creator</button>
+<button onclick="chooseTool('Business Assistant',this)">Business Assistant</button>
 </div>
 
 <section class="panel">
-
 <h2 id="toolTitle">Study Assistant</h2>
-
 <label for="question">What would you like help with?</label>
-
-<textarea id="question" rows="4"
-placeholder="Type your question here..."></textarea>
+<textarea id="question" rows="4" placeholder="Type your question here..."></textarea>
 
 <div class="actions">
-
-  <button class="primary" id="sendButton" onclick="showMessage()">
-    Send Message
-  </button>
-
-  <button class="new-button" id="newButton" onclick="newChat()">
-    + New Chat
-  </button>
-
-  <button class="clear-button" id="clearButton" onclick="clearChat()">
-    Clear Chat
-  </button>
-
+<button class="primary" id="sendButton" onclick="showMessage()">Send Message</button>
+<button class="new-button" id="newButton" onclick="newChat()">+ New Chat</button>
+<button class="clear-button" id="clearButton" onclick="clearChat()">Clear Chat</button>
 </div>
 
 <p id="status" class="status" aria-live="polite"></p>
 
 <h3>Previous Conversations</h3>
-
 <select id="savedChats" onchange="switchChat(this.value)">
-  <option value="">Select a conversation</option>
+<option value="">Select a conversation</option>
 </select>
 
 <h3>Conversation History</h3>
-
 <div id="chat" class="chat" aria-live="polite">
-  <div class="empty">Your conversation will appear here.</div>
+<div class="empty">Your conversation will appear here.</div>
 </div>
 
 <p class="note">
-Your conversations are saved in this browser on this device.
-Clearing browser data may remove them. Never enter passwords
-or private information. AI responses may contain mistakes.
+Conversations are saved in this browser on this device.
+Do not enter passwords or private information. AI responses can contain mistakes.
 </p>
-
 </section>
 
-<p class="note">
-FutureMindNova AI — Built to help you learn, create, and grow.
-</p>
-
+<p class="note">FutureMindNova AI — Built to help you learn, create and grow.</p>
 </main>
 
 <script>
-const API_URL =
-"https://soft-snow-dda8.swatihamdan70.workers.dev/api/ask";
+const API_URL="https://soft-snow-dda8.swatihamdan70.workers.dev/api/ask";
+const STORAGE_KEY="futuremindnova_chats_v2";
 
-const STORAGE_KEY = "futuremindnova_chats_v2";
+let selectedTool="Study Assistant";
+let sessions=[];
+let currentChatId=null;
+let isLoading=false;
 
-let selectedTool = "Study Assistant";
-let sessions = [];
-let currentChatId = null;
-let isLoading = false;
-
-function createId() {
-  return Date.now().toString() +
-    Math.random().toString(36).slice(2);
+function createId(){
+ return Date.now().toString()+Math.random().toString(36).slice(2);
 }
-
-function currentSession() {
-  return sessions.find(s => s.id === currentChatId);
+function currentSession(){
+ return sessions.find(s=>s.id===currentChatId);
 }
-
-function saveChats() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
-  } catch {
-    document.getElementById("status").textContent =
-      "Could not save conversations in this browser.";
-  }
-  updateChatList();
+function saveChats(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(sessions));
+ }catch{
+  document.getElementById("status").textContent="Could not save conversations.";
+ }
+ updateChatList();
 }
-
-function loadChats() {
-  try {
-    sessions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    if (!Array.isArray(sessions)) sessions = [];
-  } catch {
-    sessions = [];
-  }
-
-  if (sessions.length > 0) {
-    currentChatId = sessions[0].id;
-    selectedTool = sessions[0].tool || "Study Assistant";
-  } else {
-    createSession();
-  }
-
-  updateToolButtons();
-  updateChatList();
-  renderChat();
+function createSession(){
+ const session={
+  id:createId(),title:"New conversation",tool:selectedTool,
+  messages:[],updated:Date.now()
+ };
+ sessions.unshift(session);
+ currentChatId=session.id;
+ saveChats();
 }
+function loadChats(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  sessions=Array.isArray(saved)?saved:[];
+ }catch{sessions=[]}
 
-function createSession() {
-  const session = {
-    id: createId(),
-    title: "New conversation",
-    tool: selectedTool,
-    messages: [],
-    updated: Date.now()
-  };
+ if(sessions.length){
+  currentChatId=sessions[0].id;
+  selectedTool=sessions[0].tool||"Study Assistant";
+ }else createSession();
 
-  sessions.unshift(session);
-  currentChatId = session.id;
-  saveChats();
+ updateToolButtons();
+ updateChatList();
+ document.getElementById("toolTitle").textContent=selectedTool;
+ renderChat();
 }
-
-function newChat() {
-  if (isLoading) return;
-
-  selectedTool = "Study Assistant";
-  createSession();
-
-  document.getElementById("toolTitle").textContent = selectedTool;
-  document.getElementById("question").value = "";
-  document.getElementById("status").textContent =
-    "New conversation started.";
-
-  updateToolButtons();
-  renderChat();
+function newChat(){
+ if(isLoading)return;
+ selectedTool="Study Assistant";
+ createSession();
+ document.getElementById("toolTitle").textContent=selectedTool;
+ document.getElementById("question").value="";
+ document.getElementById("status").textContent="New conversation started.";
+ updateToolButtons();
+ renderChat();
 }
-
-function clearChat() {
-  if (isLoading) return;
-
-  const session = currentSession();
-  if (!session) return;
-
-  session.messages = [];
-  session.title = "New conversation";
-  session.updated = Date.now();
-
-  saveChats();
-  renderChat();
-
-  document.getElementById("status").textContent =
-    "Current conversation cleared.";
+function clearChat(){
+ if(isLoading)return;
+ const session=currentSession();
+ if(!session)return;
+ session.messages=[];
+ session.title="New conversation";
+ session.updated=Date.now();
+ saveChats();
+ renderChat();
+ document.getElementById("status").textContent="Current conversation cleared.";
 }
+function updateChatList(){
+ const select=document.getElementById("savedChats");
+ if(!select)return;
+ select.innerHTML="";
+ sessions.forEach(session=>{
+  const option=document.createElement("option");
+  option.value=session.id;
+  option.textContent=session.title||"New conversation";
+  select.appendChild(option);
+ });
+ select.value=currentChatId||"";
+}
+function switchChat(id){
+ if(isLoading||!id)return;
+ const session=sessions.find(s=>s.id===id);
+ if(!session)return;
+ currentChatId=id;
+ selectedTool=session.tool||"Study Assistant";
+ document.getElementById("toolTitle").textContent=selectedTool;
+ updateToolButtons();
+ renderChat();
+ document.getElementById("status").textContent="Conversation opened.";
+}
+function chooseTool(name,button){
+ if(isLoading)return;
+ selectedTool=name;
+ document.getElementById("toolTitle").textContent=name;
+ document.querySelectorAll(".tools button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ const session=currentSession();
+ if(session){session.tool=name;saveChats()}
+}
+function updateToolButtons(){
+ document.querySelectorAll(".tools button").forEach(button=>{
+  button.classList.toggle("active",button.textContent.trim()===selectedTool);
+ });
+}
+function escapeHTML(text){
+ return String(text).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[c]);
+}
+function formatAnswer(text){
+ let safe=escapeHTML(text);
+ safe=safe.replace(/^### (.*)$/gm,"<h3>$1</h3>");
+ safe=safe.replace(/^## (.*)$/gm,"<h2>$1</h2>");
+ safe=safe.replace(/^# (.*)$/gm,"<h2>$1</h2>");
+ safe=safe.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>");
+ safe=safe.replace(/`([^`]+)`/g,"<code>$1</code>");
+ safe=safe.replace(/^\s*[-*] (.*)$/gm,"<li>$1</li>");
+ safe=safe.replace(/(<li>.*<\/li>\n?)+/g,match=>"<ul>"+match+"</ul>");
+ safe=safe.replace(/^\s*\d+[.)] (.*)$/gm,"<li>$1</li>");
+ safe=safe.replace(/\n{2,}/g,"</p><p>");
+ safe=safe.replace(/\n/g,"<br>");
+ return "<p>"+safe+"</p>";
+}
+function renderChat(){
+ const chat=document.getElementById("chat");
+ const session=currentSession();
+ if(!session||!session.messages.length){
+  chat.innerHTML='<div class="empty">Your conversation will appear here. Ask your first question!</div>';
+  return;
+ }
+ chat.innerHTML="";
+ session.messages.forEach(item=>{
+  const box=document.createElement("div");
+  box.className="message "+(item.role==="You"?"user-message":"ai-message");
+  const label=document.createElement("div");
+  label.className="message-label";
+  label.textContent=item.role;
+  const content=document.createElement("div");
+  content.className="message-content";
+  if(item.role==="You")content.textContent=item.text;
+  else content.innerHTML=formatAnswer(item.text);
+  box.appendChild(label);
+  box.appendChild(content);
+  chat.appendChild(box);
+ });
+ chat.scrollTop=chat.scrollHeight;
+}
+function buildPrompt(message){
+ return `
+You are an assistant inside FutureMindNova AI.
+Selected tool: ${selectedTool}
+User question: ${message}
 
-function updateChatList() {
-  const select = document.getElementById("savedChats");
-  if (!select) return;
+IMPORTANT RESPONSE RULES:
+- Answer in simple, clear English.
+- Use a suitable heading.
+- Organize the answer in a logical sequence.
+- Use numbered steps for processes.
+- Use bullet points for lists.
+- Keep paragraphs short, with blank lines between sections.
+- Explain difficult words simply.
+- Give a relevant example when useful.
+- Do not put the entire answer in one paragraph.
+- Do not use tables unless requested.
 
-  select.innerHTML = "";
+For Study Assistant:
+Explain the topic step by step. Include a simple example and a short summary.
 
-  sessions.forEach(session => {
-    const option = document.createElement("option");
-    option.value = session.id;
-    option.textContent = session.title || "New conversation";
-    select.appendChild(option);
+For Content Creator:
+Separate ideas, captions and hashtags under clear headings.
+
+For Business Assistant:
+Separate business ideas, marketing suggestions and practical next steps under clear headings.
+`;
+}
+async function showMessage(){
+ if(isLoading)return;
+ const input=document.getElementById("question");
+ const button=document.getElementById("sendButton");
+ const status=document.getElementById("status");
+ const message=input.value.trim();
+ if(!message){
+  status.textContent="Please type a question first.";
+  return;
+ }
+ if(!currentSession())createSession();
+ const session=currentSession();
+
+ isLoading=true;
+ button.disabled=true;
+ document.getElementById("newButton").disabled=true;
+ document.getElementById("clearButton").disabled=true;
+ button.textContent="Thinking...";
+ status.textContent="FutureMindNova AI is thinking...";
+
+ session.messages.push({role:"You",text:message});
+ if(session.title==="New conversation")session.title=message.slice(0,35);
+ session.tool=selectedTool;
+ session.updated=Date.now();
+ saveChats();
+ renderChat();
+ input.value="";
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:buildPrompt(message)})
   });
+  const raw=await response.text();
+  let data;
+  try{data=JSON.parse(raw)}
+  catch{throw new Error("Server returned an invalid response.")}
 
-  select.value = currentChatId || "";
-}
+  if(!response.ok)throw new Error(data.error||"AI request failed.");
 
-function switchChat(id) {
-  if (isLoading || !id) return;
-
-  const session = sessions.find(s => s.id === id);
-  if (!session) return;
-
-  currentChatId = id;
-  selectedTool = session.tool || "Study Assistant";
-
-  document.getElementById("toolTitle").textContent = selectedTool;
-  updateToolButtons();
-  renderChat();
-
-  document.getElementById("status").textContent =
-    "Previous conversation opened.";
-}
-
-function chooseTool(name, button) {
-  selectedTool = name;
-
-  document.getElementById("toolTitle").textContent = name;
-
-  document.querySelectorAll(".tools button").forEach(b => {
-    b.classList.remove("active");
+  session.messages.push({
+   role:"FutureMindNova AI",
+   text:data.answer||"No answer received."
   });
-
-  button.classList.add("active");
-
-  const session = currentSession();
-  if (session) {
-    session.tool = name;
-    saveChats();
-  }
-}
-
-function updateToolButtons() {
-  document.querySelectorAll(".tools button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.textContent.trim() === selectedTool
-    );
+  status.textContent="Answer received.";
+ }catch(error){
+  session.messages.push({
+   role:"FutureMindNova AI",
+   text:"Sorry, "+(error.message||"Something went wrong.")
   });
-}
-
-function escapeHTML(text) {
-  return text.replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-}
-
-function formatAnswer(text) {
-  return escapeHTML(text)
-    .replace(/^### (.*)$/gm, "<h3>$1</h3>")
-    .replace(/^## (.*)$/gm, "<h2>$1</h2>")
-    .replace(/^# (.*)$/gm, "<h1>$1</h1>")
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/^- (.*)$/gm, "<li>$1</li>")
-    .replace(/(<li>.*<\/li>\n?)+/g, match =>
-      "<ul>" + match + "</ul>"
-    )
-    .replace(/\n/g, "<br>");
-}
-
-function renderChat() {
-  const chat = document.getElementById("chat");
-  const session = currentSession();
-
-  if (!session || session.messages.length === 0) {
-    chat.innerHTML =
-      '<div class="empty">Your conversation will appear here. Ask your first question!</div>';
-    return;
-  }
-
-  chat.innerHTML = "";
-
-  session.messages.forEach(item => {
-    const message = document.createElement("div");
-    message.className = "message " +
-      (item.role === "You" ? "user-message" : "ai-message");
-
-    const label = document.createElement("div");
-    label.className = "message-label";
-    label.textContent = item.role;
-
-    const content = document.createElement("div");
-    content.className = "message-content";
-
-    if (item.role === "You") {
-      content.textContent = item.text;
-    } else {
-      content.innerHTML = formatAnswer(item.text);
-    }
-
-    message.appendChild(label);
-    message.appendChild(content);
-    chat.appendChild(message);
-  });
-
-  chat.scrollTop = chat.scrollHeight;
-}
-
-async function showMessage() {
-  if (isLoading) return;
-
-  const input = document.getElementById("question");
-  const button = document.getElementById("sendButton");
-  const status = document.getElementById("status");
-
-  const message = input.value.trim();
-
-  if (!message) {
-    status.textContent = "Please type a question first.";
-    return;
-  }
-
-  if (!currentSession()) createSession();
-
-  const session = currentSession();
-
-  isLoading = true;
-  button.disabled = true;
-  document.getElementById("newButton").disabled = true;
-  document.getElementById("clearButton").disabled = true;
-  button.textContent = "Thinking...";
-
-  status.textContent = "FutureMindNova AI is thinking...";
-
-  session.messages.push({ role: "You", text: message });
-
-  if (session.title === "New conversation") {
-    session.title = message.slice(0, 35);
-  }
-
-  session.tool = selectedTool;
-  session.updated = Date.now();
-
+  status.textContent="Request unsuccessful.";
+ }finally{
+  session.updated=Date.now();
   saveChats();
   renderChat();
-  input.value = "";
-
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: selectedTool + ": " + message
-      })
-    });
-
-    const raw = await response.text();
-    let data;
-
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      throw new Error("Server returned an invalid response.");
-    }
-
-    if (!response.ok) {
-      throw new Error(data.error || "AI request failed.");
-    }
-
-    session.messages.push({
-      role: "FutureMindNova AI",
-      text: data.answer || "No answer received."
-    });
-
-    status.textContent = "Answer received.";
-
-  } catch (error) {
-    session.messages.push({
-      role: "FutureMindNova AI",
-      text: "Sorry, " + (error.message || "Something went wrong.")
-    });
-
-    status.textContent = "Request unsuccessful.";
-
-  } finally {
-    session.updated = Date.now();
-    saveChats();
-    renderChat();
-
-    isLoading = false;
-    button.disabled = false;
-    document.getElementById("newButton").disabled = false;
-    document.getElementById("clearButton").disabled = false;
-    button.textContent = "Send Message";
-  }
+  isLoading=false;
+  button.disabled=false;
+  document.getElementById("newButton").disabled=false;
+  document.getElementById("clearButton").disabled=false;
+  button.textContent="Send Message";
+ }
 }
-
 loadChats();
 </script>
-
 </body>
 </html>

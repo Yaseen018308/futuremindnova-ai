@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080a0d">
 <title>FutureMindNova AI</title>
 
 <style>
 :root {
-  --silver: #dce8ed;
-  --silver-light: #f2fbff;
-  --cyan: #91d9e8;
-  --text: #edf2f5;
+  --bg: #050708;
+  --panel: rgba(15, 20, 23, .78);
+  --text: #f1f5f7;
   --muted: #aab5bb;
-  --panel: rgba(13, 18, 22, .76);
-  --border: rgba(195, 220, 230, .55);
+  --silver: #dce8ed;
+  --cyan: #9beaff;
+  --border: rgba(207, 229, 238, .55);
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +23,9 @@ body {
   min-height: 100vh;
   color: var(--text);
   font-family: Arial, sans-serif;
-  background: #080a0d;
+  background:
+    radial-gradient(ellipse at 50% 45%, #202a30 0%, transparent 55%),
+    linear-gradient(135deg, #10171b, #030506 65%, #11191e);
   overflow-x: hidden;
 }
 
@@ -36,6 +37,7 @@ body {
   height: 100%;
   z-index: -2;
   pointer-events: none;
+  opacity: .9;
 }
 
 body::after {
@@ -45,283 +47,245 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 40%, transparent 15%, rgba(0,0,0,.2) 75%),
-    linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.3));
+    radial-gradient(ellipse at 50% 40%, transparent 15%, rgba(0,0,0,.48) 100%),
+    linear-gradient(120deg, transparent 30%, rgba(190,225,238,.035), transparent 65%);
 }
 
-button, select, textarea { font: inherit; }
-button { cursor: pointer; }
-
-/* Header */
+/* Header and metallic logo */
 header {
-  width: min(1200px, 100%);
+  width: min(1150px, 100%);
   margin: auto;
-  padding: 25px 30px 12px;
+  padding: 28px 24px 8px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 15px;
+  justify-content: center;
+  gap: 22px;
   position: relative;
-  z-index: 5;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-width: 0;
 }
 
 .brain-logo {
-  width: 105px;
-  height: 105px;
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 0 9px rgba(190,230,245,.55));
   flex-shrink: 0;
-  filter: drop-shadow(0 0 12px rgba(190,235,248,.45));
 }
 
 .brand h1 {
   margin: 0;
-  font-size: clamp(24px, 4.2vw, 43px);
-  letter-spacing: -1.4px;
-  color: #e5e9ec;
-  font-weight: 700;
+  font-size: clamp(25px, 4vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #aebbc2 35%,
+    #f5ffff 52%,
+    #72858e 75%,
+    #e5f5fa 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(180,225,245,.28));
 }
 
-.brand h1 span { color: #8dd9e8; }
+.brand h1 span {
+  color: #a7e9fa;
+  -webkit-text-fill-color: #a7e9fa;
+}
 
 .brand p {
-  margin: 8px 0 0;
-  color: #b9c2c7;
-  font-size: clamp(15px, 2vw, 22px);
+  margin: 7px 0 0;
+  color: #c0cbd0;
+  font-size: 17px;
+  letter-spacing: .5px;
+  text-align: center;
 }
 
-.menu-wrap { position: relative; }
-
-.menu-button {
-  background: transparent;
-  border: 0;
-  color: #d9e3e8;
-  font-size: 39px;
-  line-height: 1;
-  padding: 8px;
-  text-shadow: 0 0 10px rgba(220,245,255,.3);
-}
-
-.menu-button:hover { color: var(--cyan); }
-
-.menu-panel {
-  display: none;
+.menu-mark {
   position: absolute;
-  top: 55px;
-  right: 0;
-  width: 230px;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: rgba(8,12,16,.97);
-  box-shadow: 0 12px 35px #000;
-  backdrop-filter: blur(15px);
+  right: 25px;
+  top: 35px;
+  color: #dce8ed;
+  font-size: 32px;
+  opacity: .8;
 }
 
-.menu-panel.open { display: grid; gap: 9px; }
-
-.menu-panel select,
-.menu-panel button {
-  width: 100%;
-  padding: 11px;
-  color: var(--text);
-  background: #171e23;
-  border: 1px solid #596b73;
-  border-radius: 9px;
-  text-align: left;
-}
-
-.menu-panel .danger { color: #ffc0c7; }
-
-/* Main screen */
+/* Main layout */
 .app {
   width: min(1120px, 100%);
-  min-height: calc(100vh - 145px);
   margin: auto;
-  padding: 12px 24px 12px;
-  display: flex;
-  flex-direction: column;
+  padding: 32px 20px 18px;
 }
 
 .hero {
   text-align: center;
-  padding: 25px 10px 30px;
+  margin: 24px 0 38px;
 }
 
 .hero h2 {
-  margin: 0;
-  font-size: clamp(38px, 6vw, 60px);
-  letter-spacing: -1.8px;
-  color: #e8edf0;
-  text-shadow: 0 2px 20px rgba(230,245,255,.12);
+  font-size: clamp(35px, 5vw, 58px);
+  margin: 0 0 8px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #e7eef1;
+  text-shadow: 0 2px 16px rgba(190,230,245,.2);
 }
 
 .hero p {
-  margin: 12px 0 0;
-  color: #c5cdd1;
-  font-size: clamp(18px, 3vw, 29px);
+  color: #c2cbd0;
+  font-size: clamp(17px, 2.5vw, 26px);
+  margin: 0;
 }
 
-/* Metallic glass assistant cards */
+/* Assistant cards */
 .tools {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 27px;
-  margin: 10px auto 25px;
-  width: 100%;
+  gap: 25px;
+  margin-bottom: 32px;
 }
 
 .tool {
-  position: relative;
-  min-height: 205px;
+  min-height: 190px;
   padding: 25px 12px;
-  border: 2px solid #84969e;
+  border: 2px solid rgba(205, 226, 235, .62);
   border-radius: 32px;
-  color: #e1e9ed;
+  color: #e6eef2;
   background:
-    linear-gradient(145deg,
-      rgba(255,255,255,.19),
-      rgba(100,120,130,.10) 15%,
-      rgba(12,17,21,.84) 50%,
-      rgba(90,110,120,.22));
+    linear-gradient(145deg, rgba(255,255,255,.09), transparent 42%),
+    linear-gradient(160deg, rgba(32,43,49,.85), rgba(5,9,12,.9));
   box-shadow:
-    inset 0 2px 4px rgba(255,255,255,.55),
-    inset 0 -4px 7px rgba(0,0,0,.8),
-    0 0 0 4px rgba(170,195,205,.09),
-    0 0 20px rgba(180,220,235,.09);
+    inset 0 1px 4px rgba(255,255,255,.3),
+    inset 0 -5px 12px rgba(0,0,0,.7),
+    0 8px 25px rgba(0,0,0,.35),
+    0 0 10px rgba(195,230,245,.1);
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 12px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.35;
   transition: .25s ease;
+  cursor: pointer;
 }
 
-.tool::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(210,235,245,.24);
-  border-radius: 25px;
-  pointer-events: none;
-}
-
-.tool::after {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: 14%;
-  width: 70%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #f1fbff, transparent);
-  filter: blur(1px);
+.tool svg {
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 0 7px rgba(180,235,255,.65));
 }
 
 .tool:hover {
   transform: translateY(-5px);
-  border-color: #e3f5fb;
+  border-color: #e7faff;
   box-shadow:
-    inset 0 2px 5px rgba(255,255,255,.6),
-    0 0 25px rgba(170,230,245,.24);
+    inset 0 1px 5px rgba(255,255,255,.45),
+    0 0 24px rgba(150,225,255,.3);
 }
 
 .tool.active {
-  border-color: #d8edf3;
+  border-color: #eafaff;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(93,177,215,.25), transparent 65%),
+    linear-gradient(145deg, rgba(72,91,101,.6), rgba(7,13,17,.95));
   box-shadow:
-    inset 0 2px 5px rgba(255,255,255,.55),
-    inset 0 -4px 7px rgba(0,0,0,.7),
-    0 0 0 4px rgba(190,225,235,.12),
-    0 0 25px rgba(160,225,240,.23);
+    inset 0 1px 6px rgba(255,255,255,.5),
+    0 0 22px rgba(155,220,245,.25),
+    0 8px 25px rgba(0,0,0,.5);
 }
 
-.tool-icon {
-  font-size: 48px;
-  line-height: 1;
-  color: #dff5fc;
-  filter: drop-shadow(0 0 7px rgba(200,240,250,.5));
-}
-
-.tool-name {
-  font-size: clamp(18px, 2.5vw, 26px);
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-/* Chat */
+/* Chat area */
 .chat-panel {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 150px;
+  border: 1px solid rgba(194,224,236,.48);
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(5,10,13,.58);
+  box-shadow:
+    inset 0 1px 5px rgba(255,255,255,.12),
+    0 0 22px rgba(140,205,230,.08);
+  backdrop-filter: blur(15px);
 }
 
-.chat-heading { display: none; }
+.chat-heading {
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(195,225,235,.17);
+}
+
+.chat-heading h2 {
+  font-size: 16px;
+  margin: 0 0 4px;
+  color: #d9edf4;
+}
+
+.chat-heading p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
 
 #chat {
-  width: 100%;
-  flex: 1;
-  min-height: 80px;
-  max-height: 38vh;
+  padding: 18px;
+  min-height: 170px;
+  max-height: 42vh;
   overflow-y: auto;
-  padding: 10px 5px 20px;
-  scrollbar-width: thin;
-  scrollbar-color: #81969f transparent;
 }
 
-.welcome { display: none; }
+.welcome {
+  text-align: center;
+  color: #bdcbd1;
+  padding: 35px 12px;
+  line-height: 1.7;
+}
+
+.welcome h2 {
+  color: #e8f5f9;
+  font-size: 22px;
+  margin: 0 0 8px;
+}
 
 .message {
-  margin: 14px 0;
-  max-width: 850px;
+  margin-bottom: 20px;
 }
-
-.message.user { margin-left: auto; }
 
 .message-top {
   display: flex;
   justify-content: space-between;
+  gap: 10px;
   align-items: center;
-  gap: 12px;
   margin-bottom: 7px;
-  padding: 0 4px;
 }
 
 .message-role {
-  color: #bcebf5;
   font-size: 13px;
   font-weight: bold;
+  color: #bdeeff;
 }
 
 .message-time {
-  color: #9aa8ae;
   font-size: 11px;
+  color: var(--muted);
 }
 
 .bubble {
-  padding: 14px 17px;
-  line-height: 1.7;
+  background: rgba(31,43,49,.75);
+  border: 1px solid rgba(190,220,230,.25);
+  border-radius: 14px;
+  padding: 13px 15px;
+  line-height: 1.65;
   overflow-wrap: anywhere;
-  border: 1px solid rgba(190,220,230,.32);
-  border-radius: 15px;
-  background: rgba(18,25,30,.92);
-  box-shadow: 0 0 17px rgba(170,220,235,.08);
 }
 
 .message.user .bubble {
-  background: rgba(48,62,69,.92);
-  border-color: rgba(190,225,235,.42);
+  background: rgba(42,76,91,.65);
 }
 
 .message-content h2 {
   font-size: 18px;
   margin: 12px 0 8px;
-  color: #c6edf5;
+  color: #d9f5ff;
 }
 
 .message-content h3 {
@@ -339,38 +303,37 @@ header {
 
 .message-content li { margin: 5px 0; }
 
-.message-content strong { color: #e0f7fc; }
+.message-content strong { color: #d7f4ff; }
 
 .message-content code {
-  background: #10181d;
+  background: #10191e;
   padding: 2px 5px;
   border-radius: 5px;
 }
 
 .copy-answer {
-  margin-top: 10px;
-  padding: 8px 12px;
+  margin-top: 9px;
+  padding: 7px 11px;
   font-size: 12px;
-  color: #e5f5f8;
-  border: 1px solid #71868e;
-  border-radius: 8px;
-  background: #26343a;
+  color: #eafaff;
+  background: rgba(80,111,124,.6);
+  border: 1px solid rgba(210,240,250,.25);
 }
 
 .loading {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #c1cdd2;
+  color: var(--muted);
   font-size: 13px;
-  padding: 12px 5px;
+  padding: 12px 2px;
 }
 
 .spinner {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #60747c;
-  border-top-color: #c5f3fb;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #536a73;
+  border-top-color: #d5f6ff;
   border-radius: 50%;
   animation: spin .8s linear infinite;
 }
@@ -379,376 +342,297 @@ header {
   to { transform: rotate(360deg); }
 }
 
-/* Crystal chat input */
+/* Crystal message bar */
 .composer {
-  padding: 0 0 7px;
-  margin-top: auto;
+  padding: 15px 18px;
+  border-top: 1px solid rgba(195,225,235,.2);
 }
 
-.input-shell {
+.composer-row {
   display: flex;
   align-items: center;
-  gap: 11px;
-  min-height: 61px;
-  padding: 5px 7px 5px 18px;
-  border: 1.5px solid #a8bac2;
+  gap: 12px;
+  border: 2px solid rgba(205,231,240,.68);
   border-radius: 35px;
-  background: rgba(12,17,21,.88);
+  padding: 5px 7px 5px 17px;
+  background:
+    linear-gradient(110deg, rgba(255,255,255,.1), transparent 35%),
+    rgba(9,17,21,.86);
   box-shadow:
-    inset 0 1px 5px rgba(255,255,255,.14),
-    0 0 0 2px rgba(190,220,230,.06),
-    0 0 17px rgba(170,220,235,.1);
-  transition: .2s;
-}
-
-.input-shell:focus-within {
-  border-color: #e0f7fc;
-  box-shadow: 0 0 20px rgba(160,225,240,.2);
-}
-
-.input-symbol {
-  color: #b7cbd2;
-  font-size: 22px;
-  flex-shrink: 0;
+    inset 0 1px 5px rgba(255,255,255,.17),
+    0 0 15px rgba(160,225,245,.13);
 }
 
 textarea {
   display: block;
   flex: 1;
+  width: 100%;
   min-width: 0;
-  min-height: 38px;
+  min-height: 43px;
   max-height: 150px;
   resize: none;
-  padding: 10px 2px;
+  padding: 12px 4px;
   color: var(--text);
   background: transparent;
   border: 0;
   outline: none;
-  line-height: 1.4;
+  line-height: 1.5;
+  font: inherit;
 }
 
-textarea::placeholder { color: #89979d; }
+textarea::placeholder { color: #9eabb2; }
 
 #sendButton {
-  width: 49px;
-  height: 49px;
-  flex-shrink: 0;
-  border: 2px solid #d9f4fa;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  padding: 0;
   border-radius: 50%;
-  color: #13252c;
-  font-size: 26px;
+  color: #15242b;
+  font-size: 23px;
   font-weight: bold;
-  background: linear-gradient(145deg, #f5fdff, #9de0ec 65%, #d7f5fa);
-  box-shadow:
-    inset 0 1px 4px white,
-    0 0 13px rgba(180,235,245,.5);
-  transition: .2s;
-}
-
-#sendButton:hover {
-  transform: scale(1.07);
-  box-shadow: 0 0 23px rgba(180,235,245,.7);
+  background: linear-gradient(145deg, #ffffff, #a4dce9 55%, #6b9eae);
+  border: 2px solid #e3faff;
+  box-shadow: 0 0 12px rgba(180,235,255,.5);
 }
 
 #sendButton:disabled {
-  opacity: .65;
+  opacity: .6;
   cursor: wait;
 }
 
-.composer-hint { display: none; }
-
-/* Chat history */
-.history-bar {
+/* History and controls */
+.toolbar {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   align-items: center;
-  gap: 12px;
-  min-height: 49px;
-  margin-top: 3px;
-  padding: 5px 16px;
-  border: 1px solid rgba(180,210,220,.38);
-  border-radius: 30px;
-  background: rgba(12,17,21,.87);
-  box-shadow:
-    inset 0 1px 4px rgba(255,255,255,.07),
-    0 0 12px rgba(150,200,215,.06);
+  margin-top: 10px;
+  padding: 10px 13px;
+  border: 1px solid rgba(195,225,235,.45);
+  border-radius: 28px;
+  background: rgba(8,14,18,.78);
+  box-shadow: inset 0 1px 4px rgba(255,255,255,.1);
 }
 
-.history-icon {
-  color: #c0d1d7;
-  font-size: 20px;
-}
+select, button { font: inherit; }
 
-#chatSelect {
+select {
   flex: 1;
-  min-width: 0;
-  padding: 8px 4px;
-  color: #c5cfd3;
+  min-width: 160px;
   background: transparent;
+  color: #dbe9ee;
   border: 0;
+  padding: 9px;
   outline: none;
-  font-size: 13px;
 }
 
-#chatSelect option {
+select option {
+  background: #10191e;
   color: white;
-  background: #121a1f;
 }
 
-.history-arrow {
-  color: #c1d3d9;
-  font-size: 24px;
+button {
+  cursor: pointer;
+  border: 1px solid rgba(205,230,240,.25);
+  border-radius: 12px;
+  padding: 10px 13px;
+  color: #edf8fb;
+  background: rgba(56,73,81,.65);
+  transition: .2s;
+}
+
+button:hover { filter: brightness(1.2); }
+
+.primary {
+  background: linear-gradient(120deg, #a9e7f5, #6f9dab);
+  color: #102027;
+  font-weight: bold;
+}
+
+.danger {
+  border: 1px solid rgba(225,140,150,.4);
+  color: #ffc2c8;
+  background: rgba(65,27,35,.65);
 }
 
 footer {
   text-align: center;
-  color: #849198;
-  font-size: 11px;
-  padding: 9px 15px 14px;
+  color: #9eabb2;
+  font-size: 12px;
+  padding: 18px;
 }
 
-/* Mobile */
+/* Laptop and mobile */
+@media (min-width: 900px) {
+  .app { padding-top: 30px; }
+  .hero { margin-top: 28px; }
+  .tools { gap: 28px; }
+  .tool { min-height: 205px; font-size: 24px; }
+  #chat { min-height: 190px; }
+}
+
 @media (max-width: 650px) {
   header {
-    padding: 17px 13px 8px;
-  }
-
-  .brand { gap: 10px; }
-
-  .brain-logo {
-    width: 59px;
-    height: 59px;
-  }
-
-  .brand h1 {
-    font-size: clamp(18px, 5vw, 25px);
-    letter-spacing: -.7px;
-  }
-
-  .brand p {
-    font-size: 11px;
-    margin-top: 5px;
-  }
-
-  .menu-button { font-size: 30px; }
-
-  .app {
-    min-height: calc(100vh - 85px);
-    padding: 12px 11px 8px;
-  }
-
-  .hero { padding: 27px 5px 22px; }
-
-  .hero h2 {
-    font-size: clamp(33px, 9vw, 45px);
-  }
-
-  .hero p {
-    font-size: 17px;
-    margin-top: 8px;
-  }
-
-  .tools {
-    gap: 9px;
-    margin: 8px auto 15px;
-  }
-
-  .tool {
-    min-height: 137px;
-    padding: 13px 4px;
-    border-radius: 21px;
+    padding: 22px 12px 5px;
     gap: 10px;
   }
 
-  .tool::before { border-radius: 16px; }
+  .brain-logo { width: 58px; height: 58px; }
+  .brand h1 { font-size: 23px; letter-spacing: -.8px; }
+  .brand p { font-size: 12px; }
+  .menu-mark { display: none; }
 
-  .tool-icon { font-size: 32px; }
+  .app { padding: 22px 11px 12px; }
+  .hero { margin: 15px 0 25px; }
+  .hero h2 { font-size: 34px; }
+  .hero p { font-size: 16px; }
 
-  .tool-name { font-size: 13px; }
+  .tools { gap: 8px; margin-bottom: 20px; }
 
-  #chat {
-    max-height: 35vh;
-    min-height: 75px;
-    padding: 5px 2px 12px;
+  .tool {
+    min-height: 135px;
+    padding: 14px 5px;
+    border-radius: 20px;
+    font-size: 13px;
+    gap: 8px;
   }
 
-  .bubble {
-    padding: 11px 13px;
-    font-size: 14px;
-  }
+  .tool svg { width: 40px; height: 40px; }
 
-  .input-shell {
-    min-height: 55px;
-    padding-left: 13px;
-  }
+  .chat-panel { border-radius: 17px; }
+  #chat { min-height: 180px; max-height: 48vh; padding: 12px; }
+  .composer { padding: 10px; }
+  .composer-row { padding-left: 12px; gap: 5px; }
+  textarea { font-size: 14px; }
+  #sendButton { width: 42px; height: 42px; min-width: 42px; }
 
-  #sendButton {
-    width: 44px;
-    height: 44px;
-    font-size: 22px;
-  }
-
-  .history-bar { min-height: 45px; }
-}
-
-@media (max-width: 370px) {
-  .brain-logo {
-    width: 45px;
-    height: 45px;
-  }
-
-  .brand h1 { font-size: 17px; }
-  .brand p { font-size: 10px; }
-  .tool { min-height: 120px; }
-  .tool-name { font-size: 11px; }
+  .toolbar { padding: 8px; gap: 5px; }
+  .toolbar button { padding: 9px; font-size: 11px; }
+  select { font-size: 12px; min-width: 100px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Faceted crystal background -->
-<svg class="crystal-bg" viewBox="0 0 1200 1200"
-  preserveAspectRatio="xMidYMid slice"
-  xmlns="http://www.w3.org/2000/svg">
+<!-- Decorative crystal geometry -->
+<svg class="crystal-bg" viewBox="0 0 1200 900"
+     preserveAspectRatio="xMidYMid slice"
+     xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="dark1" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#303a40"/>
-      <stop offset="1" stop-color="#080b0e"/>
+    <linearGradient id="facet1" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#64727a" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#05090c" stop-opacity=".1"/>
     </linearGradient>
-    <linearGradient id="dark2" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#222c32"/>
-      <stop offset="1" stop-color="#050709"/>
+    <linearGradient id="facet2" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#26343b" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#030506" stop-opacity=".9"/>
     </linearGradient>
-    <linearGradient id="dark3" x1="0" y1="0" x2="0.8" y2="1">
-      <stop stop-color="#414c52"/>
-      <stop offset="1" stop-color="#101519"/>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d9f4ff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#82949c" stop-opacity=".08"/>
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="1200" fill="#080b0e"/>
-
-  <g stroke="#8d9ba2" stroke-opacity=".23" stroke-width="1.5">
-    <polygon points="0,0 230,0 130,190" fill="url(#dark3)"/>
-    <polygon points="230,0 440,0 130,190" fill="#151d22"/>
-    <polygon points="440,0 650,0 520,170" fill="url(#dark1)"/>
-    <polygon points="650,0 900,0 780,160" fill="#20292f"/>
-    <polygon points="900,0 1200,0 1000,200" fill="url(#dark3)"/>
-
-    <polygon points="0,0 130,190 0,350" fill="#11191e"/>
-    <polygon points="130,190 440,0 520,170" fill="#090d10"/>
-    <polygon points="130,190 520,170 330,390" fill="url(#dark2)"/>
-    <polygon points="520,170 780,160 690,380" fill="#11181d"/>
-    <polygon points="780,160 1000,200 850,410" fill="#050709"/>
-    <polygon points="1000,200 1200,0 1200,380" fill="url(#dark2)"/>
-
-    <polygon points="0,350 130,190 330,390" fill="#252f35"/>
-    <polygon points="0,350 330,390 180,610" fill="#080c0f"/>
-    <polygon points="330,390 520,170 690,380" fill="url(#dark3)"/>
-    <polygon points="330,390 690,380 530,600" fill="#080c0f"/>
-    <polygon points="690,380 850,410 730,620" fill="#1d272d"/>
-    <polygon points="850,410 1000,200 1200,380" fill="#11191e"/>
-    <polygon points="850,410 1200,380 1020,620" fill="#050709"/>
-
-    <polygon points="0,350 180,610 0,780" fill="#151e23"/>
-    <polygon points="180,610 330,390 530,600" fill="url(#dark2)"/>
-    <polygon points="180,610 530,600 380,850" fill="#222c32"/>
-    <polygon points="530,600 730,620 600,840" fill="#080c0f"/>
-    <polygon points="730,620 1020,620 850,850" fill="url(#dark3)"/>
-    <polygon points="1020,620 1200,380 1200,780" fill="#192329"/>
-
-    <polygon points="0,780 180,610 380,850" fill="#080b0e"/>
-    <polygon points="0,780 380,850 200,1080" fill="#20292f"/>
-    <polygon points="380,850 600,840 520,1080" fill="#10171c"/>
-    <polygon points="600,840 850,850 730,1080" fill="#29343a"/>
-    <polygon points="850,850 1200,780 1020,1080" fill="#090d10"/>
-
-    <polygon points="0,780 200,1080 0,1200" fill="#11191e"/>
-    <polygon points="200,1080 520,1080 380,1200" fill="#080b0e"/>
-    <polygon points="520,1080 730,1080 850,1200" fill="#202a30"/>
-    <polygon points="730,1080 1020,1080 1200,1200" fill="#080b0e"/>
-  </g>
-
-  <!-- Bright crystal edges -->
-  <g fill="none" stroke="#d2e6ed" stroke-opacity=".34" stroke-width="2">
-    <path d="M130 190 L520 170 L780 160"/>
-    <path d="M780 160 L1000 200 L1200 380"/>
-    <path d="M0 350 L130 190"/>
-    <path d="M330 390 L520 170 L690 380"/>
-    <path d="M0 780 L180 610 L380 850"/>
-    <path d="M530 600 L730 620 L850 850"/>
-    <path d="M200 1080 L380 850 L520 1080"/>
-    <path d="M730 1080 L850 850 L1020 1080"/>
+  <g stroke="url(#edge)" stroke-width="1.4">
+    <polygon points="0,0 250,0 130,190" fill="url(#facet1)"/>
+    <polygon points="250,0 470,100 130,190" fill="url(#facet2)"/>
+    <polygon points="250,0 610,0 470,100" fill="#182126"/>
+    <polygon points="610,0 850,110 470,100" fill="url(#facet1)"/>
+    <polygon points="850,110 1200,0 1080,230" fill="url(#facet2)"/>
+    <polygon points="470,100 850,110 650,330" fill="#080d10"/>
+    <polygon points="130,190 470,100 330,420" fill="#11191e"/>
+    <polygon points="130,190 330,420 0,500" fill="url(#facet1)"/>
+    <polygon points="470,100 650,330 330,420" fill="url(#facet2)"/>
+    <polygon points="850,110 1080,230 920,470" fill="url(#facet1)"/>
+    <polygon points="650,330 850,110 920,470" fill="#111a1f"/>
+    <polygon points="330,420 650,330 520,650" fill="#202b31"/>
+    <polygon points="0,500 330,420 210,760" fill="url(#facet2)"/>
+    <polygon points="330,420 520,650 210,760" fill="#0b1115"/>
+    <polygon points="650,330 920,470 760,740" fill="url(#facet2)"/>
+    <polygon points="520,650 760,740 210,760" fill="url(#facet1)"/>
+    <polygon points="920,470 1200,350 1200,760" fill="#182126"/>
+    <polygon points="760,740 920,470 1200,760" fill="url(#facet1)"/>
+    <polygon points="0,760 210,760 0,900" fill="#1b252a"/>
+    <polygon points="210,760 520,650 600,900" fill="url(#facet2)"/>
+    <polygon points="520,650 760,740 600,900" fill="#11191e"/>
+    <polygon points="760,740 1200,760 1000,900" fill="url(#facet2)"/>
   </g>
 </svg>
 
 <header>
+  <svg class="brain-logo" viewBox="0 0 100 100"
+       fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#dcecf2" stroke-width="3" stroke-linecap="round"
+       stroke-linejoin="round">
+      <path d="M48 15 C34 4 17 15 20 29 C7 34 10 52 20 56
+        C10 68 20 84 34 81 C38 94 51 88 48 77 Z"/>
+      <path d="M52 15 C66 4 83 15 80 29 C93 34 90 52 80 56
+        C90 68 80 84 66 81 C62 94 49 88 52 77 Z"/>
+      <path d="M50 14 V87 M28 27 Q40 32 34 43
+        M20 53 Q35 45 42 57 M29 75 Q40 68 47 77
+        M72 27 Q60 32 66 43 M80 53 Q65 45 58 57
+        M71 75 Q60 68 53 77"/>
+      <path d="M34 20 L39 28 M65 20 L60 28
+        M26 44 L34 48 M74 44 L66 48
+        M37 62 L43 66 M63 62 L57 66"/>
+    </g>
+  </svg>
+
   <div class="brand">
-    <svg class="brain-logo" viewBox="0 0 100 100"
-      fill="none" xmlns="http://www.w3.org/2000/svg"
-      aria-label="FutureMindNova AI brain logo">
-      <defs>
-        <linearGradient id="brainGradient" x1="10" y1="5" x2="90" y2="95">
-          <stop stop-color="#ffffff"/>
-          <stop offset=".5" stop-color="#9db6c0"/>
-          <stop offset="1" stop-color="#e9fbff"/>
-        </linearGradient>
-      </defs>
-      <g stroke="url(#brainGradient)" stroke-width="3.2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M48 14 C39 4 25 10 24 22 C12 23 10 37 17 44 C8 54 15 67 25 69 C21 82 33 91 44 84 C48 81 48 73 48 66 Z"/>
-        <path d="M52 14 C61 4 75 10 76 22 C88 23 90 37 83 44 C92 54 85 67 75 69 C79 82 67 91 56 84 C52 81 52 73 52 66 Z"/>
-        <path d="M50 13 V88"/>
-        <path d="M28 24 C38 26 39 35 33 41"/>
-        <path d="M19 47 C28 42 36 48 37 56"/>
-        <path d="M29 69 C37 63 44 68 45 77"/>
-        <path d="M72 24 C62 26 61 35 67 41"/>
-        <path d="M81 47 C72 42 64 48 63 56"/>
-        <path d="M71 69 C63 63 56 68 55 77"/>
-      </g>
-    </svg>
-
-    <div>
-      <h1>FutureMindNova <span>AI</span></h1>
-      <p>Your Smart AI Assistant</p>
-    </div>
+    <h1>FutureMindNova <span>AI</span></h1>
+    <p>Your Smart AI Assistant</p>
   </div>
 
-  <div class="menu-wrap">
-    <button class="menu-button" id="menuButton"
-      aria-label="Open menu" aria-expanded="false">☰</button>
-
-    <div class="menu-panel" id="menuPanel">
-      <select id="menuChatSelect" aria-label="Saved conversations">
-        <option value="">Chat History</option>
-      </select>
-      <button id="newChatButton">＋ New Chat</button>
-      <button id="clearButton" class="danger">Clear Chat</button>
-    </div>
-  </div>
+  <div class="menu-mark">☰</div>
 </header>
 
 <main class="app">
-  <section class="hero" id="hero">
+
+  <section class="hero">
     <h2>Welcome Back!</h2>
     <p>Ask anything, get smart answers ✨</p>
   </section>
 
-  <section class="tools" aria-label="Choose an assistant">
+  <div class="tools">
     <button class="tool active" data-tool="Study Assistant">
-      <span class="tool-icon">🎓</span>
-      <span class="tool-name">Study<br>Assistant</span>
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 22 L32 8 L59 22 L32 36 Z"
+          fill="#dff6ff" stroke="#f5ffff" stroke-width="2"/>
+        <path d="M17 29 V43 Q32 56 47 43 V29 L32 37 Z"
+          fill="#9ebdc9" stroke="#e8faff" stroke-width="2"/>
+        <path d="M56 24 V41" stroke="#f4ffff" stroke-width="3"/>
+        <circle cx="56" cy="44" r="3" fill="#dff6ff"/>
+      </svg>
+      <span>Study<br>Assistant</span>
     </button>
 
     <button class="tool" data-tool="Content Creator">
-      <span class="tool-icon">▶</span>
-      <span class="tool-name">Content<br>Creator</span>
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17 9 Q12 7 12 15 V49 Q12 57 20 53
+          L51 35 Q59 31 51 26 Z"
+          fill="#a9cbd7" stroke="#f0fcff" stroke-width="3"/>
+        <path d="M27 22 L42 31 L27 40 Z" fill="#233a45"/>
+        <path d="M17 9 L51 26" stroke="#ffffff" stroke-opacity=".6"/>
+      </svg>
+      <span>Content<br>Creator</span>
     </button>
 
     <button class="tool" data-tool="Business Assistant">
-      <span class="tool-icon">💼</span>
-      <span class="tool-name">Business<br>Assistant</span>
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="7" y="22" width="50" height="32" rx="5"
+          fill="#9bb7c2" stroke="#f1fcff" stroke-width="2.5"/>
+        <path d="M23 22 V15 Q23 11 28 11 H36 Q41 11 41 15 V22"
+          stroke="#e9faff" stroke-width="4"/>
+        <path d="M7 33 H57 M26 31 V38 H38 V31"
+          stroke="#344d58" stroke-width="3"/>
+        <path d="M13 26 L19 22 M45 22 L52 27"
+          stroke="#ffffff" stroke-opacity=".6" stroke-width="2"/>
+      </svg>
+      <span>Business<br>Assistant</span>
     </button>
-  </section>
+  </div>
 
   <section class="chat-panel">
     <div class="chat-heading">
@@ -756,25 +640,34 @@ footer {
       <p id="toolDescription">Ask questions and learn step by step.</p>
     </div>
 
-    <div id="chat" aria-live="polite"></div>
-
-    <div class="composer">
-      <div class="input-shell">
-        <span class="input-symbol">☏</span>
-        <textarea id="question" placeholder="Type your message..."
-          rows="1" aria-label="Your message"></textarea>
-        <button id="sendButton" aria-label="Send message">➤</button>
+    <div id="chat" aria-live="polite">
+      <div class="welcome">
+        <h2>Welcome to FutureMindNova AI</h2>
+        <p>Choose an assistant and ask your first question.</p>
       </div>
     </div>
 
-    <div class="history-bar">
-      <span class="history-icon">◷</span>
-      <select id="chatSelect" aria-label="Chat History">
-        <option value="">Chat History</option>
-      </select>
-      <span class="history-arrow">›</span>
+    <div class="composer">
+      <div class="composer-row">
+        <textarea
+          id="question"
+          placeholder="Type your message..."
+          rows="1"
+          aria-label="Your message"
+        ></textarea>
+        <button id="sendButton" class="primary" aria-label="Send message">➤</button>
+      </div>
     </div>
   </section>
+
+  <div class="toolbar">
+    <select id="chatSelect" aria-label="Saved conversations">
+      <option value="">Chat History</option>
+    </select>
+    <button id="newChatButton">+ New Chat</button>
+    <button id="clearButton" class="danger">Clear</button>
+  </div>
+
 </main>
 
 <footer>FutureMindNova AI · Your Smart AI Assistant</footer>
@@ -792,10 +685,6 @@ const chat = document.getElementById("chat");
 const question = document.getElementById("question");
 const sendButton = document.getElementById("sendButton");
 const chatSelect = document.getElementById("chatSelect");
-const menuChatSelect = document.getElementById("menuChatSelect");
-const menuButton = document.getElementById("menuButton");
-const menuPanel = document.getElementById("menuPanel");
-const hero = document.getElementById("hero");
 
 function createId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -858,7 +747,6 @@ function newChat() {
   createSession();
   question.value = "";
   resizeTextarea();
-  closeMenu();
 }
 
 function clearChat() {
@@ -874,33 +762,30 @@ function clearChat() {
   saveChats();
   updateChatList();
   renderChat();
-  closeMenu();
 }
 
 function updateChatList() {
-  [chatSelect, menuChatSelect].forEach(select => {
-    select.innerHTML = "";
+  chatSelect.innerHTML = "";
 
-    const first = document.createElement("option");
-    first.value = "";
-    first.textContent = "Chat History";
-    select.appendChild(first);
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = "Chat History";
+  chatSelect.appendChild(first);
 
-    sessions.forEach(session => {
-      const option = document.createElement("option");
-      option.value = session.id;
+  sessions.forEach(session => {
+    const option = document.createElement("option");
+    option.value = session.id;
 
-      const date = session.updated
-        ? new Date(session.updated).toLocaleDateString()
-        : "";
+    const date = session.updated
+      ? new Date(session.updated).toLocaleDateString()
+      : "";
 
-      option.textContent =
-        (session.title || "New conversation") +
-        (date ? " — " + date : "");
+    option.textContent =
+      (session.title || "New conversation") +
+      (date ? " — " + date : "");
 
-      option.selected = session.id === currentChatId;
-      select.appendChild(option);
-    });
+    option.selected = session.id === currentChatId;
+    chatSelect.appendChild(option);
   });
 }
 
@@ -916,15 +801,14 @@ function switchChat(id) {
   updateToolButtons();
   updateChatList();
   renderChat();
-  closeMenu();
 }
 
 function chooseTool(tool) {
   if (isLoading) return;
 
   selectedTool = tool;
-  const session = currentSession();
 
+  const session = currentSession();
   if (session) {
     session.tool = tool;
     session.updated = Date.now();
@@ -933,6 +817,7 @@ function chooseTool(tool) {
 
   updateToolButtons();
   updateChatList();
+  renderChat();
 }
 
 function updateToolButtons() {
@@ -967,10 +852,12 @@ function escapeHTML(value) {
 
 function formatInline(value) {
   let text = escapeHTML(value);
+
   text = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   text = text.replace(/__(.+?)__/g, "<strong>$1</strong>");
   text = text.replace(/\*(.+?)\*/g, "<em>$1</em>");
   text = text.replace(/`(.+?)`/g, "<code>$1</code>");
+
   return text;
 }
 
@@ -1014,6 +901,7 @@ function formatAnswer(text) {
       html += `<li>${formatInline(bullet[1])}</li>`;
     } else {
       closeList();
+
       if (firstContent && value.length < 100) {
         html += `<h2>${formatInline(value)}</h2>`;
       } else {
@@ -1054,11 +942,13 @@ function copyAnswer(text, button) {
 function renderChat() {
   const session = currentSession();
 
-  hero.style.display =
-    session && session.messages.length ? "none" : "block";
-
   if (!session || !session.messages.length) {
-    chat.innerHTML = "";
+    chat.innerHTML = `
+      <div class="welcome">
+        <h2>Welcome to FutureMindNova AI</h2>
+        <p>Choose an assistant and ask your first question.</p>
+      </div>
+    `;
     return;
   }
 
@@ -1136,6 +1026,7 @@ function setLoading(loading) {
 
 async function showMessage() {
   const message = question.value.trim();
+
   if (!message || isLoading) return;
 
   if (!currentSession()) createSession();
@@ -1168,7 +1059,9 @@ async function showMessage() {
   try {
     const response = await fetch(API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({
         message: buildPrompt(message)
       })
@@ -1208,20 +1101,6 @@ function resizeTextarea() {
     Math.min(question.scrollHeight, 150) + "px";
 }
 
-function closeMenu() {
-  menuPanel.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-}
-
-menuButton.addEventListener("click", () => {
-  const isOpen = menuPanel.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-});
-
-document.addEventListener("click", event => {
-  if (!event.target.closest(".menu-wrap")) closeMenu();
-});
-
 document.querySelectorAll(".tool").forEach(button => {
   button.addEventListener("click", () => {
     chooseTool(button.dataset.tool);
@@ -1234,14 +1113,11 @@ document.getElementById("newChatButton")
 document.getElementById("clearButton")
   .addEventListener("click", clearChat);
 
-sendButton.addEventListener("click", showMessage);
+document.getElementById("sendButton")
+  .addEventListener("click", showMessage);
 
 chatSelect.addEventListener("change", () => {
   switchChat(chatSelect.value);
-});
-
-menuChatSelect.addEventListener("change", () => {
-  switchChat(menuChatSelect.value);
 });
 
 question.addEventListener("input", resizeTextarea);

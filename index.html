@@ -14,11 +14,8 @@ body{
 }
 
 main{max-width:850px;margin:auto}
-
 .brand{color:#a5b4fc;font-weight:bold;letter-spacing:2px}
-
 h1{font-size:clamp(34px,7vw,54px);line-height:1.1}
-
 .intro{color:#cbd5e1;line-height:1.7}
 
 .tools,.actions{
@@ -33,11 +30,7 @@ button{
 }
 
 button:disabled{opacity:.5;cursor:not-allowed}
-
-button.active,.primary{
- background:#6366f1;border-color:#6366f1
-}
-
+button.active,.primary{background:#6366f1;border-color:#6366f1}
 .new-button{background:#075985;border-color:#0284c7}
 .clear-button{background:#991b1b;border-color:#ef4444}
 
@@ -67,7 +60,7 @@ textarea{resize:vertical;line-height:1.6}
  color:#a5b4fc;font-weight:bold;margin-bottom:10px
 }
 
-.message-content p{margin:10px 0}
+.message-content p{margin:10px 0;line-height:1.8}
 
 .message-content h2{
  font-size:23px;color:#c7d2fe;margin:20px 0 10px;
@@ -87,14 +80,31 @@ textarea{resize:vertical;line-height:1.6}
 }
 
 .message-content ul,.message-content ol{padding-left:26px}
-
 .message-content li{margin:9px 0;padding-left:3px}
 
 .message-content code{
  background:#26334d;padding:3px 5px;border-radius:4px
 }
 
+.copy-answer{
+ margin-top:12px;padding:9px 13px;
+ background:#26365b;border:1px solid #475d91;
+ font-size:13px
+}
+
 .status{color:#93c5fd;font-size:14px}
+
+.loading-indicator{
+ display:inline-flex;align-items:center;gap:9px;color:#93c5fd
+}
+
+.loading-indicator::before{
+ content:"";width:13px;height:13px;
+ border:2px solid #475569;border-top-color:#a5b4fc;
+ border-radius:50%;animation:spin .7s linear infinite
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
 
 .empty{
  color:#94a3b8;text-align:center;padding:20px;
@@ -217,7 +227,9 @@ function loadChats(){
  if(sessions.length){
   currentChatId=sessions[0].id;
   selectedTool=sessions[0].tool||"Study Assistant";
- }else createSession();
+ }else{
+  createSession();
+ }
 
  updateToolButtons();
  updateChatList();
@@ -327,7 +339,6 @@ function escapeHTML(text){
  })[c]);
 }
 
-// Converts Markdown bold and code into safe HTML.
 function formatInline(text){
  return escapeHTML(text)
   .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
@@ -336,12 +347,12 @@ function formatInline(text){
   .replace(/`([^`]+)`/g,"<code>$1</code>");
 }
 
-// Converts headings, numbered steps and bullet lists.
 function formatAnswer(text){
  const lines=String(text).replace(/\r/g,"").split("\n");
 
  let html="";
  let listType=null;
+ let firstContent=true;
 
  function closeList(){
   if(listType){
@@ -353,21 +364,15 @@ function formatAnswer(text){
  for(const line of lines){
   const value=line.trim();
 
-  if(!value){
-   closeList();
-   continue;
-  }
+  if(!value)continue;
 
-  const heading=value.match(/^(#{1,3})\s+(.+)$/);
+  const heading=value.match(/^#{1,3}\s+(.+)$/);
   const numbered=value.match(/^\d+[.)]\s+(.+)$/);
   const bullet=value.match(/^[-*•]\s+(.+)$/);
 
   if(heading){
    closeList();
-
-   const level=Math.min(heading[1].length+1,4);
-
-   html+=`<h${level}>${formatInline(heading[2])}</h${level}>`;
+   html+=`<h2>${formatInline(heading[1])}</h2>`;
   }
   else if(numbered){
    if(listType!=="ol"){
@@ -375,7 +380,6 @@ function formatAnswer(text){
     html+="<ol>";
     listType="ol";
    }
-
    html+=`<li>${formatInline(numbered[1])}</li>`;
   }
   else if(bullet){
@@ -384,18 +388,32 @@ function formatAnswer(text){
     html+="<ul>";
     listType="ul";
    }
-
    html+=`<li>${formatInline(bullet[1])}</li>`;
   }
   else{
    closeList();
-   html+=`<p>${formatInline(value)}</p>`;
+
+   if(firstContent&&value.length<100){
+    html+=`<h2>${formatInline(value)}</h2>`;
+   }else{
+    html+=`<p>${formatInline(value)}</p>`;
+   }
   }
+
+  firstContent=false;
  }
 
  closeList();
-
  return html;
+}
+
+async function copyAnswer(text,button){
+ try{
+  await navigator.clipboard.writeText(text);
+  button.textContent="Copied!";
+ }catch{
+  button.textContent="Copy unavailable";
+ }
 }
 
 function renderChat(){
@@ -411,7 +429,6 @@ function renderChat(){
 
  session.messages.forEach(item=>{
   const box=document.createElement("div");
-
   box.className="message "+
    (item.role==="You"?"user-message":"ai-message");
 
@@ -426,6 +443,20 @@ function renderChat(){
    content.textContent=item.text;
   }else{
    content.innerHTML=formatAnswer(item.text);
+
+   const copyButton=document.createElement("button");
+   copyButton.className="copy-answer";
+   copyButton.textContent="Copy Answer";
+
+   copyButton.addEventListener("click",()=>{
+    copyAnswer(item.text,copyButton);
+   });
+
+   box.appendChild(label);
+   box.appendChild(content);
+   box.appendChild(copyButton);
+   chat.appendChild(box);
+   return;
   }
 
   box.appendChild(label);
@@ -438,35 +469,33 @@ function renderChat(){
 
 function buildPrompt(message){
  return `
-You are an assistant inside FutureMindNova AI.
+You are FutureMindNova AI.
 Selected tool: ${selectedTool}
 
 User question: ${message}
 
-IMPORTANT FORMATTING RULES:
+IMPORTANT RESPONSE RULES:
 
-1. Start every answer with a clear heading naming the topic.
-2. Use numbered steps: 1, 2, 3, 4 when explaining a process.
+1. Start with a clear heading naming the topic.
+2. Use numbered steps (1, 2, 3) for processes.
 3. Make every step title bold using **bold text**.
 4. Use bullet points for lists.
-5. Use short paragraphs and simple English.
-6. Explain difficult words in easy language.
-7. Give examples when useful.
-8. End educational explanations with a short summary.
-9. Never write the entire answer as one paragraph.
-10. Never show raw HTML.
-11. Do not use tables unless requested.
+5. Explain difficult words in simple English.
+6. Give useful examples when appropriate.
+7. Keep paragraphs short and organized.
+8. Give detailed answers when needed, but avoid unnecessary information.
+9. End educational explanations with a short summary.
+10. Do not use tables unless requested.
+11. Never show raw HTML.
 
 For Study Assistant:
-Explain topics step by step. Include definitions, examples and a short summary.
+Explain topics step by step with definitions, examples and summaries.
 
 For Content Creator:
-Use clear headings for ideas, captions and hashtags.
+Organize ideas, captions and hashtags under clear headings.
 
 For Business Assistant:
-Use clear headings for business ideas, marketing suggestions and practical next steps.
-
-Keep answers useful and avoid unnecessary long explanations.
+Give practical business ideas, marketing advice and actionable steps.
 `;
 }
 
@@ -495,7 +524,9 @@ async function showMessage(){
  document.getElementById("clearButton").disabled=true;
 
  button.textContent="Thinking...";
- status.textContent="FutureMindNova AI is thinking...";
+
+ status.innerHTML=
+  '<span class="loading-indicator">FutureMindNova AI is preparing your answer...</span>';
 
  session.messages.push({role:"You",text:message});
 

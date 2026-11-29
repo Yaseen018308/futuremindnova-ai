@@ -3,69 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b0e">
+<meta name="theme-color" content="#080a0d">
 <title>FutureMindNova AI</title>
 
 <style>
 :root {
-  --bg: #080b0e;
-  --panel: rgba(20, 25, 29, 0.76);
-  --panel-light: rgba(38, 45, 50, 0.62);
-  --border: rgba(190, 210, 220, 0.35);
   --silver: #dce8ed;
-  --cyan: #8eddea;
-  --text: #f1f5f7;
-  --muted: #aab5ba;
-  --shadow: 0 0 25px rgba(145, 205, 220, 0.12);
+  --silver-light: #f2fbff;
+  --cyan: #91d9e8;
+  --text: #edf2f5;
+  --muted: #aab5bb;
+  --panel: rgba(13, 18, 22, .76);
+  --border: rgba(195, 220, 230, .55);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
   font-family: Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 20%, rgba(90, 112, 123, 0.18), transparent 48%),
-    linear-gradient(135deg, #11171b, #050709 48%, #151b20);
+  background: #080a0d;
   overflow-x: hidden;
 }
 
-/* Geometric background */
-body::before {
+/* Crystal background */
+.crystal-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.7;
   background:
-    linear-gradient(145deg, transparent 49.7%, rgba(190,220,230,.13) 50%, transparent 50.3%) 0 0 / 330px 290px,
-    linear-gradient(35deg, transparent 49.7%, rgba(190,220,230,.10) 50%, transparent 50.3%) 0 0 / 390px 340px,
-    linear-gradient(110deg, transparent 49.7%, rgba(190,220,230,.07) 50%, transparent 50.3%) 0 0 / 270px 370px,
-    linear-gradient(25deg, #10161a, #080b0e 60%, #141b20);
+    radial-gradient(ellipse at 50% 40%, transparent 15%, rgba(0,0,0,.2) 75%),
+    linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.3));
 }
 
-button, select, textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button, select, textarea { font: inherit; }
+button { cursor: pointer; }
 
 /* Header */
 header {
   width: min(1200px, 100%);
   margin: auto;
-  padding: 24px 28px 15px;
+  padding: 25px 30px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 15px;
   position: relative;
   z-index: 5;
 }
@@ -73,140 +68,132 @@ header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
   min-width: 0;
 }
 
 .brain-logo {
-  width: 78px;
-  height: 78px;
+  width: 105px;
+  height: 105px;
   flex-shrink: 0;
-  filter: drop-shadow(0 0 12px rgba(174, 225, 238, .45));
+  filter: drop-shadow(0 0 12px rgba(190,235,248,.45));
 }
 
 .brand h1 {
   margin: 0;
-  font-size: clamp(22px, 4vw, 38px);
-  letter-spacing: -1.3px;
-  color: #e5eaed;
+  font-size: clamp(24px, 4.2vw, 43px);
+  letter-spacing: -1.4px;
+  color: #e5e9ec;
   font-weight: 700;
 }
 
-.brand h1 span {
-  color: var(--cyan);
-}
+.brand h1 span { color: #8dd9e8; }
 
 .brand p {
-  margin: 7px 0 0;
-  color: #b8c1c6;
-  font-size: clamp(13px, 2vw, 19px);
+  margin: 8px 0 0;
+  color: #b9c2c7;
+  font-size: clamp(15px, 2vw, 22px);
 }
 
-.menu-wrap {
-  position: relative;
-  flex-shrink: 0;
-}
+.menu-wrap { position: relative; }
 
 .menu-button {
   background: transparent;
   border: 0;
-  color: #d8e1e5;
-  font-size: 36px;
+  color: #d9e3e8;
+  font-size: 39px;
   line-height: 1;
-  padding: 7px 10px;
+  padding: 8px;
+  text-shadow: 0 0 10px rgba(220,245,255,.3);
 }
 
-.menu-button:hover {
-  color: var(--cyan);
-}
+.menu-button:hover { color: var(--cyan); }
 
 .menu-panel {
   display: none;
   position: absolute;
-  top: 52px;
+  top: 55px;
   right: 0;
-  width: 225px;
+  width: 230px;
   padding: 13px;
   border: 1px solid var(--border);
-  border-radius: 15px;
-  background: rgba(12, 17, 21, .97);
-  box-shadow: 0 15px 40px rgba(0,0,0,.5);
-  backdrop-filter: blur(18px);
+  border-radius: 14px;
+  background: rgba(8,12,16,.97);
+  box-shadow: 0 12px 35px #000;
+  backdrop-filter: blur(15px);
 }
 
-.menu-panel.open {
-  display: grid;
-  gap: 9px;
-}
+.menu-panel.open { display: grid; gap: 9px; }
 
 .menu-panel select,
 .menu-panel button {
   width: 100%;
   padding: 11px;
   color: var(--text);
-  border: 1px solid var(--border);
+  background: #171e23;
+  border: 1px solid #596b73;
   border-radius: 9px;
-  background: #182126;
   text-align: left;
 }
 
-.menu-panel .danger {
-  color: #ffc0c7;
-  border-color: rgba(255,120,140,.35);
-}
+.menu-panel .danger { color: #ffc0c7; }
 
-/* Main layout */
+/* Main screen */
 .app {
   width: min(1120px, 100%);
-  min-height: calc(100vh - 120px);
+  min-height: calc(100vh - 145px);
   margin: auto;
-  padding: 28px 24px 18px;
+  padding: 12px 24px 12px;
   display: flex;
   flex-direction: column;
 }
 
 .hero {
   text-align: center;
-  padding: 20px 10px 28px;
+  padding: 25px 10px 30px;
 }
 
 .hero h2 {
   margin: 0;
-  font-size: clamp(35px, 6vw, 58px);
+  font-size: clamp(38px, 6vw, 60px);
   letter-spacing: -1.8px;
-  font-weight: 700;
-  color: #e9eef1;
-  text-shadow: 0 3px 25px rgba(190, 225, 235, .12);
+  color: #e8edf0;
+  text-shadow: 0 2px 20px rgba(230,245,255,.12);
 }
 
 .hero p {
   margin: 12px 0 0;
-  color: #c1c9ce;
-  font-size: clamp(17px, 3vw, 27px);
+  color: #c5cdd1;
+  font-size: clamp(18px, 3vw, 29px);
 }
 
-/* Assistant cards */
+/* Metallic glass assistant cards */
 .tools {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin: 10px auto 22px;
+  gap: 27px;
+  margin: 10px auto 25px;
   width: 100%;
 }
 
 .tool {
-  min-height: 190px;
-  padding: 24px 12px;
-  color: #dce6eb;
-  border: 2px solid rgba(195, 218, 228, .48);
-  border-radius: 27px;
+  position: relative;
+  min-height: 205px;
+  padding: 25px 12px;
+  border: 2px solid #84969e;
+  border-radius: 32px;
+  color: #e1e9ed;
   background:
-    linear-gradient(145deg, rgba(105, 126, 137, .27), rgba(10, 15, 19, .82) 55%),
-    rgba(20, 27, 32, .7);
+    linear-gradient(145deg,
+      rgba(255,255,255,.19),
+      rgba(100,120,130,.10) 15%,
+      rgba(12,17,21,.84) 50%,
+      rgba(90,110,120,.22));
   box-shadow:
-    inset 0 1px 3px rgba(255,255,255,.3),
-    inset 0 -5px 15px rgba(0,0,0,.45),
-    0 0 15px rgba(170, 220, 235, .08);
+    inset 0 2px 4px rgba(255,255,255,.55),
+    inset 0 -4px 7px rgba(0,0,0,.8),
+    0 0 0 4px rgba(170,195,205,.09),
+    0 0 20px rgba(180,220,235,.09);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -215,70 +202,86 @@ header {
   transition: .25s ease;
 }
 
+.tool::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(210,235,245,.24);
+  border-radius: 25px;
+  pointer-events: none;
+}
+
+.tool::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 14%;
+  width: 70%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f1fbff, transparent);
+  filter: blur(1px);
+}
+
 .tool:hover {
   transform: translateY(-5px);
-  border-color: #bcebf4;
-  box-shadow: 0 0 25px rgba(135, 220, 238, .2);
+  border-color: #e3f5fb;
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,.6),
+    0 0 25px rgba(170,230,245,.24);
 }
 
 .tool.active {
-  border-color: #a9e7f1;
-  background:
-    linear-gradient(145deg, rgba(110, 160, 175, .3), rgba(13, 25, 30, .92));
+  border-color: #d8edf3;
   box-shadow:
-    inset 0 0 18px rgba(150, 220, 235, .1),
-    0 0 23px rgba(135, 220, 238, .19);
+    inset 0 2px 5px rgba(255,255,255,.55),
+    inset 0 -4px 7px rgba(0,0,0,.7),
+    0 0 0 4px rgba(190,225,235,.12),
+    0 0 25px rgba(160,225,240,.23);
 }
 
 .tool-icon {
-  font-size: 43px;
+  font-size: 48px;
   line-height: 1;
-  filter: drop-shadow(0 0 7px rgba(190, 235, 245, .25));
+  color: #dff5fc;
+  filter: drop-shadow(0 0 7px rgba(200,240,250,.5));
 }
 
 .tool-name {
-  font-size: clamp(16px, 2.5vw, 24px);
+  font-size: clamp(18px, 2.5vw, 26px);
   font-weight: 500;
   line-height: 1.35;
 }
 
-/* Chat area */
+/* Chat */
 .chat-panel {
   width: 100%;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-height: 180px;
+  min-height: 150px;
 }
 
-.chat-heading {
-  display: none;
-}
+.chat-heading { display: none; }
 
 #chat {
   width: 100%;
   flex: 1;
-  min-height: 100px;
-  max-height: 43vh;
+  min-height: 80px;
+  max-height: 38vh;
   overflow-y: auto;
   padding: 10px 5px 20px;
   scrollbar-width: thin;
-  scrollbar-color: #647981 transparent;
+  scrollbar-color: #81969f transparent;
 }
 
-.welcome {
-  display: none;
-}
+.welcome { display: none; }
 
 .message {
   margin: 14px 0;
   max-width: 850px;
 }
 
-.message.user {
-  margin-left: auto;
-}
+.message.user { margin-left: auto; }
 
 .message-top {
   display: flex;
@@ -290,13 +293,13 @@ header {
 }
 
 .message-role {
-  color: var(--cyan);
+  color: #bcebf5;
   font-size: 13px;
   font-weight: bold;
 }
 
 .message-time {
-  color: #87969d;
+  color: #9aa8ae;
   font-size: 11px;
 }
 
@@ -304,21 +307,21 @@ header {
   padding: 14px 17px;
   line-height: 1.7;
   overflow-wrap: anywhere;
-  border: 1px solid rgba(180, 210, 220, .23);
+  border: 1px solid rgba(190,220,230,.32);
   border-radius: 15px;
-  background: rgba(25, 34, 39, .88);
-  box-shadow: var(--shadow);
+  background: rgba(18,25,30,.92);
+  box-shadow: 0 0 17px rgba(170,220,235,.08);
 }
 
 .message.user .bubble {
-  background: rgba(49, 68, 76, .78);
-  border-color: rgba(155, 210, 225, .35);
+  background: rgba(48,62,69,.92);
+  border-color: rgba(190,225,235,.42);
 }
 
 .message-content h2 {
   font-size: 18px;
   margin: 12px 0 8px;
-  color: #bcebf4;
+  color: #c6edf5;
 }
 
 .message-content h3 {
@@ -326,9 +329,7 @@ header {
   margin: 12px 0 7px;
 }
 
-.message-content p {
-  margin: 7px 0;
-}
+.message-content p { margin: 7px 0; }
 
 .message-content ul,
 .message-content ol {
@@ -336,16 +337,12 @@ header {
   margin: 8px 0;
 }
 
-.message-content li {
-  margin: 5px 0;
-}
+.message-content li { margin: 5px 0; }
 
-.message-content strong {
-  color: #d4f3f8;
-}
+.message-content strong { color: #e0f7fc; }
 
 .message-content code {
-  background: #10191e;
+  background: #10181d;
   padding: 2px 5px;
   border-radius: 5px;
 }
@@ -355,16 +352,16 @@ header {
   padding: 8px 12px;
   font-size: 12px;
   color: #e5f5f8;
-  border: 1px solid var(--border);
+  border: 1px solid #71868e;
   border-radius: 8px;
-  background: #25343a;
+  background: #26343a;
 }
 
 .loading {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #bdcbd0;
+  color: #c1cdd2;
   font-size: 13px;
   padding: 12px 5px;
 }
@@ -372,8 +369,8 @@ header {
 .spinner {
   width: 18px;
   height: 18px;
-  border: 2px solid #53666e;
-  border-top-color: #a7e7f2;
+  border: 2px solid #60747c;
+  border-top-color: #c5f3fb;
   border-radius: 50%;
   animation: spin .8s linear infinite;
 }
@@ -382,35 +379,36 @@ header {
   to { transform: rotate(360deg); }
 }
 
-/* Bottom composer */
+/* Crystal chat input */
 .composer {
-  padding: 0 0 8px;
+  padding: 0 0 7px;
   margin-top: auto;
 }
 
 .input-shell {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 59px;
-  padding: 5px 7px 5px 17px;
-  border: 1.5px solid rgba(195, 225, 235, .55);
-  border-radius: 30px;
-  background: rgba(17, 24, 29, .88);
+  gap: 11px;
+  min-height: 61px;
+  padding: 5px 7px 5px 18px;
+  border: 1.5px solid #a8bac2;
+  border-radius: 35px;
+  background: rgba(12,17,21,.88);
   box-shadow:
-    inset 0 1px 7px rgba(255,255,255,.07),
-    0 0 17px rgba(150, 220, 235, .1);
+    inset 0 1px 5px rgba(255,255,255,.14),
+    0 0 0 2px rgba(190,220,230,.06),
+    0 0 17px rgba(170,220,235,.1);
   transition: .2s;
 }
 
 .input-shell:focus-within {
-  border-color: #a9e8f2;
-  box-shadow: 0 0 20px rgba(135, 220, 238, .18);
+  border-color: #e0f7fc;
+  box-shadow: 0 0 20px rgba(160,225,240,.2);
 }
 
 .input-symbol {
-  color: #aabdc4;
-  font-size: 21px;
+  color: #b7cbd2;
+  font-size: 22px;
   flex-shrink: 0;
 }
 
@@ -429,27 +427,27 @@ textarea {
   line-height: 1.4;
 }
 
-textarea::placeholder {
-  color: #8c9ba1;
-}
+textarea::placeholder { color: #89979d; }
 
 #sendButton {
-  width: 48px;
-  height: 48px;
+  width: 49px;
+  height: 49px;
   flex-shrink: 0;
-  border: 1px solid rgba(220, 245, 250, .75);
+  border: 2px solid #d9f4fa;
   border-radius: 50%;
-  color: #13232a;
-  font-size: 25px;
+  color: #13252c;
+  font-size: 26px;
   font-weight: bold;
-  background: linear-gradient(145deg, #f1fbfd, #8bd6e5 65%, #b6e8ef);
-  box-shadow: 0 0 15px rgba(160, 230, 245, .35);
+  background: linear-gradient(145deg, #f5fdff, #9de0ec 65%, #d7f5fa);
+  box-shadow:
+    inset 0 1px 4px white,
+    0 0 13px rgba(180,235,245,.5);
   transition: .2s;
 }
 
 #sendButton:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 22px rgba(160, 230, 245, .55);
+  transform: scale(1.07);
+  box-shadow: 0 0 23px rgba(180,235,245,.7);
 }
 
 #sendButton:disabled {
@@ -457,33 +455,34 @@ textarea::placeholder {
   cursor: wait;
 }
 
-.composer-hint {
-  display: none;
-}
+.composer-hint { display: none; }
 
-/* History bar */
+/* Chat history */
 .history-bar {
   display: flex;
   align-items: center;
   gap: 12px;
   min-height: 49px;
   margin-top: 3px;
-  padding: 5px 15px;
-  border: 1px solid rgba(180, 210, 220, .27);
-  border-radius: 28px;
-  background: rgba(16, 22, 26, .88);
+  padding: 5px 16px;
+  border: 1px solid rgba(180,210,220,.38);
+  border-radius: 30px;
+  background: rgba(12,17,21,.87);
+  box-shadow:
+    inset 0 1px 4px rgba(255,255,255,.07),
+    0 0 12px rgba(150,200,215,.06);
 }
 
 .history-icon {
-  color: #b8cbd1;
-  font-size: 19px;
+  color: #c0d1d7;
+  font-size: 20px;
 }
 
 #chatSelect {
   flex: 1;
   min-width: 0;
   padding: 8px 4px;
-  color: #c1cbd0;
+  color: #c5cfd3;
   background: transparent;
   border: 0;
   outline: none;
@@ -496,31 +495,28 @@ textarea::placeholder {
 }
 
 .history-arrow {
-  color: #b8cbd1;
-  font-size: 22px;
+  color: #c1d3d9;
+  font-size: 24px;
 }
 
 footer {
   text-align: center;
-  color: #78878d;
+  color: #849198;
   font-size: 11px;
-  padding: 10px 15px 15px;
+  padding: 9px 15px 14px;
 }
 
 /* Mobile */
 @media (max-width: 650px) {
   header {
-    padding: 17px 14px 10px;
-    gap: 8px;
+    padding: 17px 13px 8px;
   }
 
-  .brand {
-    gap: 10px;
-  }
+  .brand { gap: 10px; }
 
   .brain-logo {
-    width: 53px;
-    height: 53px;
+    width: 59px;
+    height: 59px;
   }
 
   .brand h1 {
@@ -533,21 +529,17 @@ footer {
     margin-top: 5px;
   }
 
-  .menu-button {
-    font-size: 30px;
-  }
+  .menu-button { font-size: 30px; }
 
   .app {
     min-height: calc(100vh - 85px);
-    padding: 15px 12px 10px;
+    padding: 12px 11px 8px;
   }
 
-  .hero {
-    padding: 24px 5px 20px;
-  }
+  .hero { padding: 27px 5px 22px; }
 
   .hero h2 {
-    font-size: clamp(32px, 9vw, 43px);
+    font-size: clamp(33px, 9vw, 45px);
   }
 
   .hero p {
@@ -557,27 +549,25 @@ footer {
 
   .tools {
     gap: 9px;
-    margin: 9px auto 14px;
+    margin: 8px auto 15px;
   }
 
   .tool {
-    min-height: 135px;
-    padding: 14px 5px;
-    border-radius: 19px;
-    gap: 9px;
+    min-height: 137px;
+    padding: 13px 4px;
+    border-radius: 21px;
+    gap: 10px;
   }
 
-  .tool-icon {
-    font-size: 31px;
-  }
+  .tool::before { border-radius: 16px; }
 
-  .tool-name {
-    font-size: 13px;
-  }
+  .tool-icon { font-size: 32px; }
+
+  .tool-name { font-size: 13px; }
 
   #chat {
-    max-height: 36vh;
-    min-height: 90px;
+    max-height: 35vh;
+    min-height: 75px;
     padding: 5px 2px 12px;
   }
 
@@ -587,57 +577,120 @@ footer {
   }
 
   .input-shell {
-    min-height: 54px;
+    min-height: 55px;
     padding-left: 13px;
   }
 
   #sendButton {
-    width: 43px;
-    height: 43px;
+    width: 44px;
+    height: 44px;
     font-size: 22px;
   }
 
-  .history-bar {
-    min-height: 45px;
-  }
+  .history-bar { min-height: 45px; }
 }
 
 @media (max-width: 370px) {
   .brain-logo {
-    width: 43px;
-    height: 43px;
+    width: 45px;
+    height: 45px;
   }
 
-  .brand h1 {
-    font-size: 17px;
-  }
-
-  .brand p {
-    font-size: 10px;
-  }
-
-  .tool {
-    min-height: 120px;
-  }
-
-  .tool-name {
-    font-size: 11px;
-  }
+  .brand h1 { font-size: 17px; }
+  .brand p { font-size: 10px; }
+  .tool { min-height: 120px; }
+  .tool-name { font-size: 11px; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- Faceted crystal background -->
+<svg class="crystal-bg" viewBox="0 0 1200 1200"
+  preserveAspectRatio="xMidYMid slice"
+  xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dark1" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#303a40"/>
+      <stop offset="1" stop-color="#080b0e"/>
+    </linearGradient>
+    <linearGradient id="dark2" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#222c32"/>
+      <stop offset="1" stop-color="#050709"/>
+    </linearGradient>
+    <linearGradient id="dark3" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#414c52"/>
+      <stop offset="1" stop-color="#101519"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1200" fill="#080b0e"/>
+
+  <g stroke="#8d9ba2" stroke-opacity=".23" stroke-width="1.5">
+    <polygon points="0,0 230,0 130,190" fill="url(#dark3)"/>
+    <polygon points="230,0 440,0 130,190" fill="#151d22"/>
+    <polygon points="440,0 650,0 520,170" fill="url(#dark1)"/>
+    <polygon points="650,0 900,0 780,160" fill="#20292f"/>
+    <polygon points="900,0 1200,0 1000,200" fill="url(#dark3)"/>
+
+    <polygon points="0,0 130,190 0,350" fill="#11191e"/>
+    <polygon points="130,190 440,0 520,170" fill="#090d10"/>
+    <polygon points="130,190 520,170 330,390" fill="url(#dark2)"/>
+    <polygon points="520,170 780,160 690,380" fill="#11181d"/>
+    <polygon points="780,160 1000,200 850,410" fill="#050709"/>
+    <polygon points="1000,200 1200,0 1200,380" fill="url(#dark2)"/>
+
+    <polygon points="0,350 130,190 330,390" fill="#252f35"/>
+    <polygon points="0,350 330,390 180,610" fill="#080c0f"/>
+    <polygon points="330,390 520,170 690,380" fill="url(#dark3)"/>
+    <polygon points="330,390 690,380 530,600" fill="#080c0f"/>
+    <polygon points="690,380 850,410 730,620" fill="#1d272d"/>
+    <polygon points="850,410 1000,200 1200,380" fill="#11191e"/>
+    <polygon points="850,410 1200,380 1020,620" fill="#050709"/>
+
+    <polygon points="0,350 180,610 0,780" fill="#151e23"/>
+    <polygon points="180,610 330,390 530,600" fill="url(#dark2)"/>
+    <polygon points="180,610 530,600 380,850" fill="#222c32"/>
+    <polygon points="530,600 730,620 600,840" fill="#080c0f"/>
+    <polygon points="730,620 1020,620 850,850" fill="url(#dark3)"/>
+    <polygon points="1020,620 1200,380 1200,780" fill="#192329"/>
+
+    <polygon points="0,780 180,610 380,850" fill="#080b0e"/>
+    <polygon points="0,780 380,850 200,1080" fill="#20292f"/>
+    <polygon points="380,850 600,840 520,1080" fill="#10171c"/>
+    <polygon points="600,840 850,850 730,1080" fill="#29343a"/>
+    <polygon points="850,850 1200,780 1020,1080" fill="#090d10"/>
+
+    <polygon points="0,780 200,1080 0,1200" fill="#11191e"/>
+    <polygon points="200,1080 520,1080 380,1200" fill="#080b0e"/>
+    <polygon points="520,1080 730,1080 850,1200" fill="#202a30"/>
+    <polygon points="730,1080 1020,1080 1200,1200" fill="#080b0e"/>
+  </g>
+
+  <!-- Bright crystal edges -->
+  <g fill="none" stroke="#d2e6ed" stroke-opacity=".34" stroke-width="2">
+    <path d="M130 190 L520 170 L780 160"/>
+    <path d="M780 160 L1000 200 L1200 380"/>
+    <path d="M0 350 L130 190"/>
+    <path d="M330 390 L520 170 L690 380"/>
+    <path d="M0 780 L180 610 L380 850"/>
+    <path d="M530 600 L730 620 L850 850"/>
+    <path d="M200 1080 L380 850 L520 1080"/>
+    <path d="M730 1080 L850 850 L1020 1080"/>
+  </g>
+</svg>
+
 <header>
   <div class="brand">
-    <svg class="brain-logo" viewBox="0 0 100 100" fill="none"
-      xmlns="http://www.w3.org/2000/svg" aria-label="AI brain logo">
+    <svg class="brain-logo" viewBox="0 0 100 100"
+      fill="none" xmlns="http://www.w3.org/2000/svg"
+      aria-label="FutureMindNova AI brain logo">
       <defs>
         <linearGradient id="brainGradient" x1="10" y1="5" x2="90" y2="95">
-          <stop stop-color="#f3fbff"/>
-          <stop offset=".5" stop-color="#8faab5"/>
-          <stop offset="1" stop-color="#e4f6fb"/>
+          <stop stop-color="#ffffff"/>
+          <stop offset=".5" stop-color="#9db6c0"/>
+          <stop offset="1" stop-color="#e9fbff"/>
         </linearGradient>
       </defs>
       <g stroke="url(#brainGradient)" stroke-width="3.2"
@@ -651,8 +704,6 @@ footer {
         <path d="M72 24 C62 26 61 35 67 41"/>
         <path d="M81 47 C72 42 64 48 63 56"/>
         <path d="M71 69 C63 63 56 68 55 77"/>
-        <path d="M34 34 L29 39 M66 34 L71 39"/>
-        <path d="M26 57 L33 61 M74 57 L67 61"/>
       </g>
     </svg>
 
@@ -668,7 +719,7 @@ footer {
 
     <div class="menu-panel" id="menuPanel">
       <select id="menuChatSelect" aria-label="Saved conversations">
-        <option value="">Saved conversations</option>
+        <option value="">Chat History</option>
       </select>
       <button id="newChatButton">＋ New Chat</button>
       <button id="clearButton" class="danger">Clear Chat</button>
@@ -677,20 +728,19 @@ footer {
 </header>
 
 <main class="app">
-
   <section class="hero" id="hero">
     <h2>Welcome Back!</h2>
     <p>Ask anything, get smart answers ✨</p>
   </section>
 
-  <section class="tools" aria-label="Choose an AI assistant">
+  <section class="tools" aria-label="Choose an assistant">
     <button class="tool active" data-tool="Study Assistant">
       <span class="tool-icon">🎓</span>
       <span class="tool-name">Study<br>Assistant</span>
     </button>
 
     <button class="tool" data-tool="Content Creator">
-      <span class="tool-icon">▷</span>
+      <span class="tool-icon">▶</span>
       <span class="tool-name">Content<br>Creator</span>
     </button>
 
@@ -706,28 +756,14 @@ footer {
       <p id="toolDescription">Ask questions and learn step by step.</p>
     </div>
 
-    <div id="chat" aria-live="polite">
-      <div class="welcome">
-        Welcome to FutureMindNova AI
-      </div>
-    </div>
+    <div id="chat" aria-live="polite"></div>
 
     <div class="composer">
       <div class="input-shell">
         <span class="input-symbol">☏</span>
-
-        <textarea
-          id="question"
-          placeholder="Type your message..."
-          rows="1"
-          aria-label="Your message"
-        ></textarea>
-
+        <textarea id="question" placeholder="Type your message..."
+          rows="1" aria-label="Your message"></textarea>
         <button id="sendButton" aria-label="Send message">➤</button>
-      </div>
-
-      <div class="composer-hint">
-        Enter to send · Shift + Enter for a new line
       </div>
     </div>
 
@@ -739,12 +775,9 @@ footer {
       <span class="history-arrow">›</span>
     </div>
   </section>
-
 </main>
 
-<footer>
-  FutureMindNova AI · Your Smart AI Assistant
-</footer>
+<footer>FutureMindNova AI · Your Smart AI Assistant</footer>
 
 <script>
 const API_URL = "https://soft-snow-dda8.swatihamdan70.workers.dev/api/ask";
@@ -822,7 +855,6 @@ function loadChats() {
 
 function newChat() {
   if (isLoading) return;
-
   createSession();
   question.value = "";
   resizeTextarea();
@@ -891,8 +923,8 @@ function chooseTool(tool) {
   if (isLoading) return;
 
   selectedTool = tool;
-
   const session = currentSession();
+
   if (session) {
     session.tool = tool;
     session.updated = Date.now();
@@ -935,12 +967,10 @@ function escapeHTML(value) {
 
 function formatInline(value) {
   let text = escapeHTML(value);
-
   text = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   text = text.replace(/__(.+?)__/g, "<strong>$1</strong>");
   text = text.replace(/\*(.+?)\*/g, "<em>$1</em>");
   text = text.replace(/`(.+?)`/g, "<code>$1</code>");
-
   return text;
 }
 
@@ -984,7 +1014,6 @@ function formatAnswer(text) {
       html += `<li>${formatInline(bullet[1])}</li>`;
     } else {
       closeList();
-
       if (firstContent && value.length < 100) {
         html += `<h2>${formatInline(value)}</h2>`;
       } else {
@@ -1107,7 +1136,6 @@ function setLoading(loading) {
 
 async function showMessage() {
   const message = question.value.trim();
-
   if (!message || isLoading) return;
 
   if (!currentSession()) createSession();
@@ -1140,9 +1168,7 @@ async function showMessage() {
   try {
     const response = await fetch(API_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         message: buildPrompt(message)
       })
@@ -1193,9 +1219,7 @@ menuButton.addEventListener("click", () => {
 });
 
 document.addEventListener("click", event => {
-  if (!event.target.closest(".menu-wrap")) {
-    closeMenu();
-  }
+  if (!event.target.closest(".menu-wrap")) closeMenu();
 });
 
 document.querySelectorAll(".tool").forEach(button => {

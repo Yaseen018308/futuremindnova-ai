@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#020914">
 <title>FutureMindNova AI</title>
 <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-
 <style>
 :root{--cyan:#8ceaff;--blue:#35bfff;--ice:#d9f8ff;--text:#eaf7ff;--muted:#9eb9cb;--line:rgba(161,226,255,.58);--glow:0 0 9px #70dfff,0 0 25px rgba(48,174,255,.5)}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#398fbd #03101d}
@@ -41,8 +40,6 @@ main{width:min(1250px,94%);margin:0 auto;padding:14px 0 125px}
 .composer-icon{width:29px;height:29px;flex:none;color:#c5f2ff}.composer textarea{display:block;flex:1;min-width:0;min-height:40px;max-height:140px;resize:none;padding:10px 0;border:0;outline:0;background:transparent;color:white;font:16px Arial;line-height:1.45}.composer textarea::placeholder{color:#9cb6c8}
 .send-button{width:58px;height:58px;flex:none;border:1px solid #c4f4ff;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#9beaff 45%,#198ac4);color:#06223a;font-size:27px;cursor:pointer;box-shadow:0 0 10px #8beaff,0 0 23px rgba(49,181,255,.6)}.send-button:disabled{opacity:.6;cursor:wait}
 .hint{text-align:center;color:#9db9cb;font-size:12px;margin-top:10px}.loading{display:flex;align-items:center;gap:10px;color:#b8d7e8;font-size:13px;padding:12px 2px}.spinner{width:17px;height:17px;border:2px solid #42647c;border-top-color:#a5edff;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-
-/* Shared tool panel styles */
 #pdfPanel,#presentationPanel,#resumePanel{width:min(1100px,100%);margin:28px auto 0;border:1px solid rgba(162,225,255,.65);border-radius:20px;background:rgba(2,14,26,.9);box-shadow:0 0 25px rgba(64,180,255,.22);overflow:hidden}
 .pdf-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(153,221,255,.2)}.pdf-heading h2{margin:0;color:#dff8ff}.pdf-heading p{margin:5px 0 0;color:#a9c9dc;font-size:14px}
 .pdf-back{padding:9px 13px;border:1px solid #8ceaff;border-radius:9px;background:rgba(17,72,105,.8);color:white;cursor:pointer;white-space:nowrap}
@@ -54,9 +51,8 @@ main{width:min(1250px,94%);margin:0 auto;padding:14px 0 125px}
 #pdfStatus,#presentationStatus,#resumeStatus{margin-top:16px;color:#bfeaff;font-size:13px;overflow-wrap:anywhere;padding:0 22px 16px}
 #pdfResult{display:none;margin:16px;background:rgba(13,39,59,.88);border:1px solid rgba(133,208,245,.3);border-radius:13px;padding:16px;line-height:1.65;overflow-wrap:anywhere}
 #pdfResult h2{color:#c4edff;font-size:18px}#pdfResult .copy-answer{display:block}.pdf-result-title{color:#9feaff;font-size:13px;font-weight:bold;margin-bottom:10px}
-
-/* Presentation Maker */
-.presentation-form{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.presentation-form label,.resume-form label{display:block;color:#c8edff;font-size:14px;margin-bottom:7px}
+.presentation-form{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.presentation-form label,.resume-form label{display:block;color:#c8edff;font-size:14px;margin-bottom:7px}
 .presentation-form input,.presentation-form select,.presentation-form textarea,.slide-editor textarea,.resume-form input,.resume-form select,.resume-form textarea{width:100%;padding:12px;border:1px solid rgba(140,234,255,.55);border-radius:10px;background:#061a2b;color:#fff;font:15px Arial;outline:none}
 .presentation-form textarea{min-height:90px;resize:vertical}.presentation-form .full{grid-column:1/-1}.presentation-form select option,.resume-form select option{background:#061a2b;color:white}
 .presentation-buttons{display:flex;gap:10px;flex-wrap:wrap}.primary-action,.secondary-action{padding:12px 17px;border:1px solid #a5eaff;border-radius:10px;background:linear-gradient(120deg,#168ac0,#12517c);color:white;font-weight:bold;cursor:pointer}.secondary-action{background:rgba(17,72,105,.8)}.primary-action:disabled,.secondary-action:disabled{opacity:.5;cursor:wait}
@@ -64,14 +60,11 @@ main{width:min(1250px,94%);margin:0 auto;padding:14px 0 125px}
 .slide-list{display:grid;grid-template-columns:1fr 1fr;gap:15px}.slide-card{border:1px solid rgba(140,234,255,.42);border-radius:13px;background:linear-gradient(145deg,rgba(13,43,66,.8),rgba(3,13,25,.9));padding:15px;min-width:0}
 .slide-card-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;color:#9feaff;font-size:13px}.slide-card h3{font-size:17px;color:#e5f8ff;margin:0 0 10px}.slide-card p{color:#d2e9f5;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .slide-editor textarea{min-height:145px;resize:vertical;line-height:1.5}.slide-editor label{display:block;color:#a9d8ef;font-size:12px;margin:9px 0 5px}.slide-count{color:#9db9cb;font-size:12px}.presentation-help{padding:0 22px 20px;color:#8faec2;font-size:12px;line-height:1.5}
-
-/* Resume Builder */
 .resume-form{padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .resume-form .full{grid-column:1/-1}.resume-form textarea{min-height:90px;resize:vertical;line-height:1.5}
 .resume-section-title{grid-column:1/-1;color:#9feaff;font-size:16px;font-weight:bold;padding-top:9px;border-top:1px solid rgba(140,234,255,.2)}
 .resume-form small{color:#9eb9cb;font-size:12px;display:block;margin-top:5px}
 .resume-actions{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1}
-#resumePreviewWrap{padding:0 22px 24px}
 .resume-preview{background:#fff;color:#233547;border-radius:12px;padding:35px 40px;min-height:400px;box-shadow:0 0 18px rgba(0,0,0,.2);font-family:Arial,sans-serif}
 .resume-preview h1{font-size:30px;color:#123d5a;margin:0 0 6px;overflow-wrap:anywhere}
 .resume-preview .resume-contact{color:#536b7b;font-size:13px;line-height:1.6;margin-bottom:22px;overflow-wrap:anywhere}
@@ -81,10 +74,14 @@ main{width:min(1250px,94%);margin:0 auto;padding:14px 0 125px}
 .resume-preview .resume-muted{font-size:12px;color:#63798a}
 .resume-preview ul{padding-left:20px;margin:7px 0}.resume-preview li{font-size:14px;line-height:1.55;margin:3px 0}
 .resume-preview.modern{border-top:9px solid #168ac0}.resume-preview.classic h1{font-family:Georgia,serif}.resume-preview.simple{border-radius:0;box-shadow:none}
-.resume-preview .empty-resume{color:#758b9b;font-style:italic}
+.resume-preview.executive{border-left:12px solid #173b56;border-top:5px solid #b18a4b}.resume-preview.executive h1{color:#173b56;font-family:Georgia,serif}
+.resume-preview.ats{border:0;border-radius:0;box-shadow:none;padding:25px 30px;font-family:Arial,sans-serif}.resume-preview.ats h1{font-size:26px;color:#111}.resume-preview.ats h2{color:#222;border-bottom:1px solid #555;letter-spacing:.5px}
+.resume-extra{padding:0 22px 22px}.resume-extra h3{color:#9feaff;margin:12px 0}.resume-extra textarea{width:100%;min-height:110px;padding:12px;border:1px solid rgba(140,234,255,.55);border-radius:10px;background:#061a2b;color:white;font:15px Arial;line-height:1.5;resize:vertical}
+.resume-extra input{width:100%;padding:12px;border:1px solid rgba(140,234,255,.55);border-radius:10px;background:#061a2b;color:white;font:15px Arial}
+.resume-tool-card{padding:15px;border:1px solid rgba(140,234,255,.3);border-radius:13px;background:rgba(8,31,49,.7);margin:12px 0}
+.resume-tool-card p{color:#a9c9dc;font-size:13px;line-height:1.5}
+#coverLetterPreview{display:none;background:white;color:#233547;padding:30px;border-radius:10px;white-space:pre-wrap;line-height:1.65;margin-top:15px}
 .footer{text-align:center;color:#a8c6d8;font-size:13px;padding:24px 12px 12px}.footer .tiny-diamond{display:inline-block;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#fff,#54bce9);margin:0 10px;box-shadow:0 0 8px #7bdfff}
-
-/* Menu and modal */
 .menu-backdrop{position:fixed;inset:0;background:rgba(0,5,12,.5);z-index:19;opacity:0;pointer-events:none;transition:opacity .2s}.menu-backdrop.open{opacity:1;pointer-events:auto}
 .side-menu{position:fixed;z-index:20;right:18px;top:94px;width:min(330px,calc(100vw - 36px));padding:15px;border:1px solid rgba(164,230,255,.75);border-radius:20px;background:linear-gradient(145deg,rgba(5,26,43,.97),rgba(2,10,20,.97));box-shadow:0 0 18px rgba(79,191,255,.35);transform:translateY(-10px) scale(.98);opacity:0;pointer-events:none;transition:.2s}.side-menu.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
 .menu-brand{padding:8px 7px 17px;border-bottom:1px solid rgba(151,218,255,.2);margin-bottom:12px}.menu-brand b{font-size:16px}.menu-brand small{display:block;color:#a8c7d9;margin-top:4px}
@@ -98,13 +95,13 @@ main{width:94%;padding-top:10px}.welcome{margin:5px auto 22px}.hero-diamond{widt
 .composer{margin-top:20px;padding:5px 6px 5px 13px;gap:8px}.composer textarea{font-size:14px}.send-button{width:48px;height:48px;font-size:23px}.composer-icon{width:24px}
 .chat-panel,#pdfPanel,#presentationPanel,#resumePanel{margin-top:20px}#chat{padding:14px;max-height:44vh}.pdf-content{padding:15px}.pdf-heading{padding:14px}.pdf-action{font-size:12px;padding:12px 3px}
 .presentation-form,.resume-form{grid-template-columns:1fr;padding:15px}.presentation-form .full,.resume-form .full,.resume-section-title{grid-column:auto}.slide-list{grid-template-columns:1fr}#slideResults{padding:0 15px 18px}#presentationStatus,#resumeStatus{padding:0 15px 15px}.presentation-help{padding:0 15px 15px}
-.resume-preview{padding:24px 20px}#resumePreviewWrap{padding:0 15px 18px}
+.resume-preview{padding:24px 20px}#resumePreviewWrap{padding:0 15px 18px}.resume-extra{padding:0 15px 18px}
 }
 @media print{
 body{background:white!important;color:#111!important}body:before,body:after,.crystal-glow,.topbar,main>.welcome,main>.tool-grid,.composer,.hint,.footer,.menu-backdrop,.side-menu,.modal-backdrop{display:none!important}
 main{width:100%;padding:0;margin:0}
 body.print-resume #resumePanel{display:block!important;width:100%;border:0;background:white;box-shadow:none;margin:0}
-body.print-resume #resumePanel .pdf-heading,body.print-resume .resume-form,body.print-resume #resumeStatus,body.print-resume .resume-actions{display:none!important}
+body.print-resume #resumePanel .pdf-heading,body.print-resume .resume-form,body.print-resume #resumeStatus,body.print-resume .resume-actions,body.print-resume .resume-extra{display:none!important}
 body.print-resume #resumePreviewWrap{padding:0}
 body.print-resume .resume-preview{box-shadow:none;border:0;border-radius:0}
 body.print-presentation #presentationPanel{display:block!important;width:100%;border:0;background:white;box-shadow:none;margin:0}
@@ -115,372 +112,191 @@ body.print-presentation .slide-card{page-break-after:always;break-after:page;bac
 }
 </style>
 </head>
-
 <body>
 <div class="crystal-glow"></div>
 <header class="topbar">
-  <div class="brand">
-    <svg class="brain-logo" viewBox="0 0 100 100" fill="none" aria-label="FutureMindNova brain logo"><path d="M48 17C37 5 20 13 21 27 8 29 7 45 16 52 7 64 16 79 29 78 34 91 47 88 49 77V20M52 17C63 5 80 13 79 27 92 29 93 45 84 52 93 64 84 79 71 78 66 91 53 88 51 77V20" stroke="#D8F6FF" stroke-width="3.2" stroke-linecap="round"/><path d="M48 23C39 18 33 26 38 34 27 34 25 44 33 49 25 56 31 67 41 65 39 74 45 77 49 73M52 23C61 18 67 26 62 34 73 34 75 44 67 49 75 56 69 67 59 65 61 74 55 77 51 73M50 13V87" stroke="#B9EEFF" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="50" r="46" stroke="#78DFFF" stroke-opacity=".38"/></svg>
-    <div><div class="brand-name">FutureMindNova <span>AI</span></div><div class="brand-sub">Your Smart AI Assistant</div></div>
-  </div>
-  <label class="search-wrap" aria-label="Search conversations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg><input id="searchInput" type="search" placeholder="Search conversations..."></label>
-  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<div class="brand">
+<svg class="brain-logo" viewBox="0 0 100 100" fill="none" aria-label="FutureMindNova brain logo"><path d="M48 17C37 5 20 13 21 27 8 29 7 45 16 52 7 64 16 79 29 78 34 91 47 88 49 77V20M52 17C63 5 80 13 79 27 92 29 93 45 84 52 93 64 84 79 71 78 66 91 53 88 51 77V20" stroke="#D8F6FF" stroke-width="3.2" stroke-linecap="round"/><path d="M48 23C39 18 33 26 38 34 27 34 25 44 33 49 25 56 31 67 41 65 39 74 45 77 49 73M52 23C61 18 67 26 62 34 73 34 75 44 67 49 75 56 69 67 59 65 61 74 55 77 51 73M50 13V87" stroke="#B9EEFF" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="50" r="46" stroke="#78DFFF" stroke-opacity=".38"/></svg>
+<div><div class="brand-name">FutureMindNova <span>AI</span></div><div class="brand-sub">Your Smart AI Assistant</div></div>
+</div>
+<label class="search-wrap" aria-label="Search conversations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg><input id="searchInput" type="search" placeholder="Search conversations..."></label>
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </header>
-
 <div class="menu-backdrop" id="menuBackdrop"></div>
 <nav class="side-menu" id="sideMenu" aria-label="Main menu">
-  <div class="menu-brand"><b>FutureMindNova AI</b><small>Your Smart AI Assistant</small></div>
-  <button class="menu-item primary-menu" id="menuNew">＋ New Conversation</button>
-  <button class="menu-item" id="menuHistory">◷ Chat History</button>
-  <button class="menu-item" id="menuSettings">⚙ Settings</button>
-  <button class="menu-item" id="menuHelp">? Help &amp; Support</button>
-  <div class="menu-separator"></div>
-  <button class="menu-item" id="menuAbout">ⓘ About Us</button>
-  <button class="menu-item" id="menuLogout">↪ Logout</button>
+<div class="menu-brand"><b>FutureMindNova AI</b><small>Your Smart AI Assistant</small></div>
+<button class="menu-item primary-menu" id="menuNew">＋ New Conversation</button>
+<button class="menu-item" id="menuHistory">◷ Chat History</button>
+<button class="menu-item" id="menuSettings">⚙ Settings</button>
+<button class="menu-item" id="menuHelp">? Help &amp; Support</button>
+<div class="menu-separator"></div><button class="menu-item" id="menuAbout">ⓘ About Us</button><button class="menu-item" id="menuLogout">↪ Logout</button>
 </nav>
-
 <main>
 <section class="welcome">
-  <svg class="hero-diamond" viewBox="0 0 120 95" fill="none"><path d="M8 31 28 8h64l20 23-52 57L8 31Z" fill="url(#dg)" stroke="#E5FAFF" stroke-width="2.5"/><path d="M8 31h104M28 8l12 23 20 57 20-57L92 8M40 31 60 8l20 23" stroke="#E8FAFF" stroke-width="1.6"/><defs><linearGradient id="dg" x1="20" y1="5" x2="100" y2="85"><stop stop-color="#fff"/><stop offset=".35" stop-color="#7BCFFF"/><stop offset=".62" stop-color="#E9FBFF"/><stop offset="1" stop-color="#247DB5"/></linearGradient></defs></svg>
-  <h1>Welcome Back!</h1><p>Ask anything, get smart answers ✨</p><div class="ornament"><span></span></div>
+<svg class="hero-diamond" viewBox="0 0 120 95" fill="none"><path d="M8 31 28 8h64l20 23-52 57L8 31Z" fill="url(#dg)" stroke="#E5FAFF" stroke-width="2.5"/><path d="M8 31h104M28 8l12 23 20 57 20-57L92 8M40 31 60 8l20 23" stroke="#E8FAFF" stroke-width="1.6"/><defs><linearGradient id="dg" x1="20" y1="5" x2="100" y2="85"><stop stop-color="#fff"/><stop offset=".35" stop-color="#7BCFFF"/><stop offset=".62" stop-color="#E9FBFF"/><stop offset="1" stop-color="#247DB5"/></linearGradient></defs></svg>
+<h1>Welcome Back!</h1><p>Ask anything, get smart answers ✨</p><div class="ornament"><span></span></div>
 </section>
-
 <section class="tool-grid" aria-label="Choose an assistant">
-  <button class="tool-card active" data-tool="Study Assistant"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M7 25 44 7l38 18-38 19L7 25Z" fill="#65bde8" stroke="#E9FBFF" stroke-width="2"/><path d="M19 34v18c16 13 38 13 53 0V34L45 48 19 34Z" fill="#6BB9E5" stroke="#DFF8FF" stroke-width="2"/></svg><strong>Study<br>Assistant</strong><span class="arrow">›</span></button>
-  <button class="tool-card" data-tool="Content Creator"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="m19 59 8-21L61 7l19 19-34 32-22 8-5-7Z" fill="#65bde8" stroke="#E8FAFF" stroke-width="2"/><path d="m27 38 19 19M61 7l19 19" stroke="#DDF8FF" stroke-width="2"/></svg><strong>Content<br>Creator</strong><span class="arrow">›</span></button>
-  <button class="tool-card" data-tool="Business Assistant"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M10 25h70v43H10z" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M32 25V14h26v11M10 40h70M39 38h12v8H39z" stroke="#E9FBFF" stroke-width="2"/></svg><strong>Business<br>Assistant</strong><span class="arrow">›</span></button>
-  <button class="tool-card" data-tool="PDF Genius"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M22 7h34l16 16v50H22z" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M56 7v17h16M32 38h30M32 47h30M32 56h22" stroke="#E9FBFF" stroke-width="3" stroke-linecap="round"/></svg><strong>PDF<br>Genius</strong><span class="arrow">›</span></button>
-  <button class="tool-card" data-tool="Presentation Maker"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><rect x="9" y="9" width="72" height="48" rx="5" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M45 57v12M29 69h32M22 22h46M22 32h28M22 42h38" stroke="#E9FBFF" stroke-width="3" stroke-linecap="round"/></svg><strong>Presentation<br>Maker</strong><span class="arrow">›</span></button>
-  <button class="tool-card" data-tool="Resume Builder"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><rect x="19" y="7" width="52" height="66" rx="5" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><circle cx="45" cy="27" r="9" stroke="#E9FBFF" stroke-width="2"/><path d="M30 48h30M30 57h30M30 65h20" stroke="#E9FBFF" stroke-width="2.5" stroke-linecap="round"/></svg><strong>Resume<br>Builder</strong><span class="arrow">›</span></button>
+<button class="tool-card active" data-tool="Study Assistant"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M7 25 44 7l38 18-38 19L7 25Z" fill="#65bde8" stroke="#E9FBFF" stroke-width="2"/><path d="M19 34v18c16 13 38 13 53 0V34L45 48 19 34Z" fill="#6BB9E5" stroke="#DFF8FF" stroke-width="2"/></svg><strong>Study<br>Assistant</strong><span class="arrow">›</span></button>
+<button class="tool-card" data-tool="Content Creator"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="m19 59 8-21L61 7l19 19-34 32-22 8-5-7Z" fill="#65bde8" stroke="#E8FAFF" stroke-width="2"/><path d="m27 38 19 19M61 7l19 19" stroke="#DDF8FF" stroke-width="2"/></svg><strong>Content<br>Creator</strong><span class="arrow">›</span></button>
+<button class="tool-card" data-tool="Business Assistant"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M10 25h70v43H10z" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M32 25V14h26v11M10 40h70M39 38h12v8H39z" stroke="#E9FBFF" stroke-width="2"/></svg><strong>Business<br>Assistant</strong><span class="arrow">›</span></button>
+<button class="tool-card" data-tool="PDF Genius"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M22 7h34l16 16v50H22z" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M56 7v17h16M32 38h30M32 47h30M32 56h22" stroke="#E9FBFF" stroke-width="3" stroke-linecap="round"/></svg><strong>PDF<br>Genius</strong><span class="arrow">›</span></button>
+<button class="tool-card" data-tool="Presentation Maker"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><rect x="9" y="9" width="72" height="48" rx="5" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M45 57v12M29 69h32M22 22h46M22 32h28M22 42h38" stroke="#E9FBFF" stroke-width="3" stroke-linecap="round"/></svg><strong>Presentation<br>Maker</strong><span class="arrow">›</span></button>
+<button class="tool-card" data-tool="Resume Builder"><svg class="tool-icon" viewBox="0 0 90 80" fill="none"><rect x="19" y="7" width="52" height="66" rx="5" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><circle cx="45" cy="27" r="9" stroke="#E9FBFF" stroke-width="2"/><path d="M30 48h30M30 57h30M30 65h20" stroke="#E9FBFF" stroke-width="2.5" stroke-linecap="round"/></svg><strong>Resume<br>Builder</strong><span class="arrow">›</span></button>
 </section>
+<section class="chat-panel visible" id="chatPanel"><div class="chat-heading"><h2 id="toolTitle">Study Assistant</h2><p id="toolDescription">Ask questions and learn step by step.</p></div><div id="chat" aria-live="polite"><div class="welcome-chat"><h2>Welcome to FutureMindNova AI</h2><p>Choose an assistant and ask your first question.</p></div></div></section>
 
-<section class="chat-panel visible" id="chatPanel">
-  <div class="chat-heading"><h2 id="toolTitle">Study Assistant</h2><p id="toolDescription">Ask questions and learn step by step.</p></div>
-  <div id="chat" aria-live="polite"><div class="welcome-chat"><h2>Welcome to FutureMindNova AI</h2><p>Choose an assistant and ask your first question.</p></div></div>
-</section>
-
-<!-- PDF GENIUS -->
 <section class="chat-panel" id="pdfPanel">
-  <div class="pdf-heading"><div><h2>PDF Genius</h2><p>Upload a PDF and let AI understand it for you.</p></div><button class="pdf-back" id="pdfBack">← Back</button></div>
-  <div class="pdf-content">
-    <label class="pdf-upload" for="pdfFile"><strong>📄 Choose your PDF file</strong><span>Tap here to select a PDF document · Maximum size: 5 MB</span></label>
-    <input type="file" id="pdfFile" accept=".pdf,application/pdf"><p id="pdfFileName">No PDF selected</p>
-    <div class="pdf-actions"><button class="pdf-action" data-action="summary">Summarize</button><button class="pdf-action" data-action="notes">Study Notes</button><button class="pdf-action" data-action="ask">Ask PDF</button></div>
-    <textarea id="pdfQuestion" placeholder="Ask a question about your PDF..."></textarea><button id="pdfSubmit">Ask Question</button>
-    <div id="pdfStatus" aria-live="polite"></div><div id="pdfResult"></div>
-  </div>
+<div class="pdf-heading"><div><h2>PDF Genius</h2><p>Upload a PDF and let AI understand it for you.</p></div><button class="pdf-back" id="pdfBack">← Back</button></div>
+<div class="pdf-content"><label class="pdf-upload" for="pdfFile"><strong>📄 Choose your PDF file</strong><span>Tap here to select a PDF document · Maximum size: 5 MB</span></label><input type="file" id="pdfFile" accept=".pdf,application/pdf"><p id="pdfFileName">No PDF selected</p>
+<div class="pdf-actions"><button class="pdf-action" data-action="summary">Summarize</button><button class="pdf-action" data-action="notes">Study Notes</button><button class="pdf-action" data-action="ask">Ask PDF</button></div>
+<textarea id="pdfQuestion" placeholder="Ask a question about your PDF..."></textarea><button id="pdfSubmit">Ask Question</button><div id="pdfStatus" aria-live="polite"></div><div id="pdfResult"></div></div>
 </section>
 
-<!-- PRESENTATION MAKER -->
 <section class="chat-panel" id="presentationPanel">
-  <div class="pdf-heading"><div><h2>Presentation Maker</h2><p>Create, edit and download AI-powered presentations.</p></div><button class="pdf-back" id="presentationBack">← Back</button></div>
-  <div class="presentation-form" id="presentationForm">
-    <div class="full"><label for="presentationTopic">Presentation topic</label><input id="presentationTopic" maxlength="180" placeholder="Example: The importance of artificial intelligence"></div>
-    <div><label for="slideCount">Number of slides</label><select id="slideCount"><option value="5">5 slides</option><option value="8" selected>8 slides</option><option value="10">10 slides</option><option value="15">15 slides</option></select></div>
-    <div><label for="slideStyle">Presentation style</label><select id="slideStyle"><option>Professional</option><option>Minimal</option><option>Creative</option><option>Educational</option></select></div>
-    <div class="full"><label for="presentationAudience">Who is this presentation for? (optional)</label><input id="presentationAudience" maxlength="120" placeholder="Example: College students, business owners"></div>
-    <div class="full presentation-buttons"><button class="primary-action" id="generatePresentation">✨ Generate Presentation</button><button class="secondary-action" id="clearPresentation">Clear</button></div>
-  </div>
-  <div id="presentationStatus" aria-live="polite"></div><div id="slideResults"></div>
-  <div class="presentation-help">Tip: Review AI-generated information before using your presentation. You can edit each slide before downloading.</div>
-</section>
-
-<!-- RESUME BUILDER -->
-<section class="chat-panel" id="resumePanel">
-  <div class="pdf-heading"><div><h2>Resume Builder</h2><p>Create a professional resume with AI assistance.</p></div><button class="pdf-back" id="resumeBack">← Back</button></div>
-
-  <div class="resume-form" id="resumeForm">
-    <div class="resume-section-title">1. Personal information</div>
-    <div><label for="resumeName">Full name *</label><input id="resumeName" maxlength="100" placeholder="Your full name"></div>
-    <div><label for="resumeTitle">Professional title</label><input id="resumeTitle" maxlength="100" placeholder="Example: Student, Graphic Designer"></div>
-    <div><label for="resumeEmail">Email address</label><input id="resumeEmail" type="email" maxlength="150" placeholder="your@email.com"></div>
-    <div><label for="resumePhone">Phone number</label><input id="resumePhone" maxlength="40" placeholder="Your phone number"></div>
-    <div class="full"><label for="resumeLocation">City / Location (optional)</label><input id="resumeLocation" maxlength="100" placeholder="City, Country"></div>
-
-    <div class="resume-section-title">2. Professional summary</div>
-    <div class="full"><label for="resumeSummary">About you</label><textarea id="resumeSummary" maxlength="1500" placeholder="Write a short introduction about your strengths, interests and career goals..."></textarea><small>Not sure what to write? Use the AI button below to create a summary.</small></div>
-    <div class="full"><button class="secondary-action" id="aiResumeSummary">✨ Write my summary with AI</button></div>
-
-    <div class="resume-section-title">3. Education</div>
-    <div><label for="resumeEducation">School / College / University</label><input id="resumeEducation" maxlength="160" placeholder="Institution name"></div>
-    <div><label for="resumeDegree">Qualification / Degree</label><input id="resumeDegree" maxlength="160" placeholder="Example: Intermediate, Bachelor's"></div>
-    <div><label for="resumeStudyDates">Study dates</label><input id="resumeStudyDates" maxlength="80" placeholder="Example: 2024 – 2026"></div>
-    <div><label for="resumeEducationDetails">Additional details</label><input id="resumeEducationDetails" maxlength="200" placeholder="Subjects, achievements (optional)"></div>
-
-    <div class="resume-section-title">4. Work experience</div>
-    <div><label for="resumeJobTitle">Job title</label><input id="resumeJobTitle" maxlength="120" placeholder="Example: Sales Assistant"></div>
-    <div><label for="resumeCompany">Company / Organization</label><input id="resumeCompany" maxlength="140" placeholder="Company name"></div>
-    <div><label for="resumeJobDates">Work dates</label><input id="resumeJobDates" maxlength="80" placeholder="Example: 2025 – Present"></div>
-    <div class="full"><label for="resumeJobDetails">What did you do?</label><textarea id="resumeJobDetails" maxlength="1200" placeholder="Describe your responsibilities, tasks or achievements. If you have no work experience, leave this blank."></textarea></div>
-
-    <div class="resume-section-title">5. Skills and additional information</div>
-    <div class="full"><label for="resumeSkills">Skills (separate with commas)</label><textarea id="resumeSkills" maxlength="1000" placeholder="Example: Communication, Microsoft Excel, Teamwork, English"></textarea></div>
-    <div class="full"><label for="resumeLanguages">Languages (optional)</label><input id="resumeLanguages" maxlength="300" placeholder="Example: English, Urdu"></div>
-    <div><label for="resumeTemplate">Resume style</label><select id="resumeTemplate"><option value="modern">Modern Blue</option><option value="classic">Classic</option><option value="simple">Simple and Clean</option></select></div>
-    <div class="resume-actions">
-      <button class="primary-action" id="updateResume">Update Preview</button>
-      <button class="secondary-action" id="clearResume">Clear Form</button>
-      <button class="secondary-action" id="printResume">Print / Save as PDF</button>
-      <button class="secondary-action" id="copyResume">Copy Resume</button>
-      <button class="secondary-action" id="downloadResume">Download TXT</button>
-    </div>
-  </div>
-
-  <div id="resumeStatus" aria-live="polite">Enter your information above. Your resume preview will update automatically.</div>
-  <div id="resumePreviewWrap">
-    <div id="resumePreview" class="resume-preview modern">
-      <h1 id="previewName">Your Name</h1>
-      <div class="resume-contact" id="previewContact">Your email · Phone · Location</div>
-      <h2>Professional Summary</h2><p id="previewSummary" class="empty-resume">Your professional summary will appear here.</p>
-      <h2>Education</h2><div id="previewEducation"><p class="empty-resume">Your education details will appear here.</p></div>
-      <h2>Work Experience</h2><div id="previewExperience"><p class="empty-resume">Your work experience will appear here.</p></div>
-      <h2>Skills</h2><div id="previewSkills"><p class="empty-resume">Your skills will appear here.</p></div>
-      <div id="previewLanguagesWrap"><h2>Languages</h2><p id="previewLanguages"></p></div>
-    </div>
-  </div>
-</section>
-
-<div class="composer">
-  <svg class="composer-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h13A3.5 3.5 0 0 1 24 5.5v11a3.5 3.5 0 0 1-3.5 3.5H12l-6 5v-5.4A3.5 3.5 0 0 1 4 16.5v-11Z"/><path d="M9 11h.01M14 11h.01M19 11h.01" stroke-width="2.5" stroke-linecap="round"/></svg>
-  <textarea id="question" rows="1" placeholder="Type your message here..." aria-label="Your message"></textarea>
-  <button id="sendButton" class="send-button" aria-label="Send message">➤</button>
+<div class="pdf-heading"><div><h2>Presentation Maker</h2><p>Create, edit and download AI-powered presentations.</p></div><button class="pdf-back" id="presentationBack">← Back</button></div>
+<div class="presentation-form" id="presentationForm">
+<div class="full"><label for="presentationTopic">Presentation topic</label><input id="presentationTopic" maxlength="180" placeholder="Example: The importance of artificial intelligence"></div>
+<div><label for="slideCount">Number of slides</label><select id="slideCount"><option value="5">5 slides</option><option value="8" selected>8 slides</option><option value="10">10 slides</option><option value="15">15 slides</option></select></div>
+<div><label for="slideStyle">Presentation style</label><select id="slideStyle"><option>Professional</option><option>Minimal</option><option>Creative</option><option>Educational</option></select></div>
+<div class="full"><label for="presentationAudience">Who is this presentation for? (optional)</label><input id="presentationAudience" maxlength="120" placeholder="Example: College students, business owners"></div>
+<div class="full presentation-buttons"><button class="primary-action" id="generatePresentation">✨ Generate Presentation</button><button class="secondary-action" id="clearPresentation">Clear</button></div>
 </div>
+<div id="presentationStatus" aria-live="polite"></div><div id="slideResults"></div><div class="presentation-help">Tip: Review AI-generated information before using your presentation. You can edit each slide before downloading.</div>
+</section>
+
+<section class="chat-panel" id="resumePanel">
+<div class="pdf-heading"><div><h2>AI Resume Studio</h2><p>Create a professional resume and cover letter with AI.</p></div><button class="pdf-back" id="resumeBack">← Back</button></div>
+
+<div class="resume-form" id="resumeForm">
+<div class="resume-section-title">1. Personal information</div>
+<div><label for="resumeName">Full name *</label><input id="resumeName" maxlength="100" placeholder="Your full name"></div>
+<div><label for="resumeTitle">Professional title</label><input id="resumeTitle" maxlength="100" placeholder="Example: Student, Graphic Designer"></div>
+<div><label for="resumeEmail">Email address</label><input id="resumeEmail" type="email" maxlength="150" placeholder="your@email.com"></div>
+<div><label for="resumePhone">Phone number</label><input id="resumePhone" maxlength="40" placeholder="Your phone number"></div>
+<div class="full"><label for="resumeLocation">City / Location (optional)</label><input id="resumeLocation" maxlength="100" placeholder="City, Country"></div>
+
+<div class="resume-section-title">2. Professional summary</div>
+<div class="full"><label for="resumeSummary">About you</label><textarea id="resumeSummary" maxlength="1500" placeholder="Write a short introduction about your strengths, interests and career goals..."></textarea><small>Use AI Resume Creator or AI Summary to help write this section.</small></div>
+<div class="full presentation-buttons"><button class="secondary-action" id="aiResumeSummary">✨ Write my summary with AI</button></div>
+
+<div class="resume-section-title">3. Education</div>
+<div><label for="resumeEducation">School / College / University</label><input id="resumeEducation" maxlength="160" placeholder="Institution name"></div>
+<div><label for="resumeDegree">Qualification / Degree</label><input id="resumeDegree" maxlength="160" placeholder="Example: Intermediate, Bachelor's"></div>
+<div><label for="resumeStudyDates">Study dates</label><input id="resumeStudyDates" maxlength="80" placeholder="Example: 2024 – 2026"></div>
+<div><label for="resumeEducationDetails">Additional details</label><input id="resumeEducationDetails" maxlength="200" placeholder="Subjects, achievements (optional)"></div>
+
+<div class="resume-section-title">4. Work experience</div>
+<div><label for="resumeJobTitle">Job title</label><input id="resumeJobTitle" maxlength="120" placeholder="Example: Sales Assistant"></div>
+<div><label for="resumeCompany">Company / Organization</label><input id="resumeCompany" maxlength="140" placeholder="Company name"></div>
+<div><label for="resumeJobDates">Work dates</label><input id="resumeJobDates" maxlength="80" placeholder="Example: 2025 – Present"></div>
+<div class="full"><label for="resumeJobDetails">What did you do?</label><textarea id="resumeJobDetails" maxlength="1200" placeholder="Describe your responsibilities, tasks or achievements. If you have no work experience, leave this blank."></textarea></div>
+
+<div class="resume-section-title">5. Skills and additional information</div>
+<div class="full"><label for="resumeSkills">Skills (separate with commas)</label><textarea id="resumeSkills" maxlength="1000" placeholder="Example: Communication, Microsoft Excel, Teamwork, English"></textarea></div>
+<div class="full"><label for="resumeLanguages">Languages (optional)</label><input id="resumeLanguages" maxlength="300" placeholder="Example: English, Urdu"></div>
+<div><label for="resumeTemplate">Resume style</label><select id="resumeTemplate"><option value="modern">Modern Blue</option><option value="classic">Classic</option><option value="simple">Simple and Clean</option><option value="executive">Executive Professional</option><option value="ats">ATS Friendly</option></select></div>
+<div class="resume-actions">
+<button class="primary-action" id="updateResume">Update Preview</button><button class="secondary-action" id="clearResume">Clear Form</button><button class="secondary-action" id="printResume">Print / Save as PDF</button><button class="secondary-action" id="copyResume">Copy Resume</button><button class="secondary-action" id="downloadResume">Download TXT</button>
+</div>
+</div>
+
+<div id="resumeStatus" aria-live="polite">Enter your information above. Your resume preview will update automatically.</div>
+<div class="resume-extra">
+<div class="resume-tool-card">
+<h3>✨ AI Resume Creator</h3>
+<p>Use the information you entered above to create a complete, professionally worded resume. AI will not invent qualifications or experience.</p>
+<button class="primary-action" id="aiCreateResume">Create My Complete Resume</button>
+</div>
+<div class="resume-tool-card">
+<h3>🚀 AI Resume Improver</h3>
+<p>Improve the wording and presentation of your existing resume while keeping your facts accurate.</p>
+<button class="primary-action" id="aiImproveResume">Improve My Resume</button>
+</div>
+<div class="resume-tool-card">
+<h3>✉️ Cover Letter Generator</h3>
+<p>Create a job-specific cover letter using your resume information.</p>
+<label for="coverJobTitle">Job title</label><input id="coverJobTitle" maxlength="120" placeholder="Example: Junior Data Entry Assistant">
+<label for="coverCompany" style="margin-top:12px">Company name</label><input id="coverCompany" maxlength="140" placeholder="Company name">
+<label for="coverJobDescription" style="margin-top:12px">Job description (optional)</label><textarea id="coverJobDescription" maxlength="900" placeholder="Paste the job requirements or description here..."></textarea>
+<div class="presentation-buttons" style="margin-top:12px"><button class="primary-action" id="generateCoverLetter">Generate Cover Letter</button><button class="secondary-action" id="copyCoverLetter">Copy Letter</button><button class="secondary-action" id="downloadCoverLetter">Download Letter</button></div>
+<div id="coverLetterPreview"></div>
+</div>
+</div>
+
+<div id="resumePreviewWrap"><div id="resumePreview" class="resume-preview modern">
+<h1 id="previewName">Your Name</h1><div class="resume-contact" id="previewContact">Your email · Phone · Location</div>
+<h2>Professional Summary</h2><p id="previewSummary" class="empty-resume">Your professional summary will appear here.</p>
+<h2>Education</h2><div id="previewEducation"><p class="empty-resume">Your education details will appear here.</p></div>
+<h2>Work Experience</h2><div id="previewExperience"><p class="empty-resume">Your work experience will appear here.</p></div>
+<h2>Skills</h2><div id="previewSkills"><p class="empty-resume">Your skills will appear here.</p></div>
+<div id="previewLanguagesWrap"><h2>Languages</h2><p id="previewLanguages"></p></div>
+</div></div>
+</section>
+
+<div class="composer"><svg class="composer-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h13A3.5 3.5 0 0 1 24 5.5v11a3.5 3.5 0 0 1-3.5 3.5H12l-6 5v-5.4A3.5 3.5 0 0 1 4 16.5v-11Z"/><path d="M9 11h.01M14 11h.01M19 11h.01" stroke-width="2.5" stroke-linecap="round"/></svg><textarea id="question" rows="1" placeholder="Type your message here..." aria-label="Your message"></textarea><button id="sendButton" class="send-button" aria-label="Send message">➤</button></div>
 <div class="hint">Enter to send · Shift + Enter for a new line</div>
 <footer class="footer">FutureMindNova AI <span class="tiny-diamond"></span> Your Smart AI Assistant</footer>
 </main>
-
 <div class="modal-backdrop" id="modalBackdrop"><section class="modal"><button class="modal-close" id="modalClose">Close</button><div id="modalContent"></div></section></div>
 
 <script>
-const API_URL="https://soft-snow-dda8.swatihamdan70.workers.dev/api/ask";
+  const API_URL="https://soft-snow-dda8.swatihamdan70.workers.dev/api/ask";
 const PDF_API_URL="https://soft-snow-dda8.swatihamdan70.workers.dev/api/pdf";
 const STORAGE_KEY="futuremindnova_chats_v2";
 const RESUME_KEY="futuremindnova_resume_v1";
-
 let selectedTool="Study Assistant",sessions=[],currentChatId=null,isLoading=false,pdfBusy=false,presentationBusy=false,resumeBusy=false;
-let selectedPdfAction="summary",presentationSlides=[];
-
+let selectedPdfAction="summary",presentationSlides=[],coverLetterText="";
 const chat=document.getElementById("chat"),question=document.getElementById("question"),sendButton=document.getElementById("sendButton"),searchInput=document.getElementById("searchInput");
 const chatPanel=document.getElementById("chatPanel"),pdfPanel=document.getElementById("pdfPanel"),presentationPanel=document.getElementById("presentationPanel"),resumePanel=document.getElementById("resumePanel");
 const pdfFile=document.getElementById("pdfFile"),pdfFileName=document.getElementById("pdfFileName"),pdfQuestion=document.getElementById("pdfQuestion"),pdfSubmit=document.getElementById("pdfSubmit"),pdfStatus=document.getElementById("pdfStatus"),pdfResult=document.getElementById("pdfResult");
 const composer=document.querySelector(".composer"),hint=document.querySelector(".hint");
-
-const descriptions={
- "Study Assistant":"Ask questions and learn step by step.",
- "Content Creator":"Create ideas, captions and written content.",
- "Business Assistant":"Get help with business planning and tasks.",
- "Presentation Maker":"Create professional presentations with AI.",
- "Resume Builder":"Create and improve your professional resume."
-};
-
+const descriptions={"Study Assistant":"Ask questions and learn step by step.","Content Creator":"Create ideas, captions and written content.","Business Assistant":"Get help with business planning and tasks.","Presentation Maker":"Create professional presentations with AI.","Resume Builder":"Create and improve your professional resume."};
 function createId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function currentSession(){return sessions.find(s=>s.id===currentChatId)}
-function saveChats(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(sessions))}catch(e){console.error("Could not save chats",e)}}
+function saveChats(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(sessions))}catch(e){console.error(e)}}
 function createSession(){const s={id:createId(),title:"New conversation",tool:selectedTool,messages:[],updated:Date.now()};sessions.unshift(s);currentChatId=s.id;saveChats();renderChat()}
-function loadChats(){
- try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");sessions=Array.isArray(saved)?saved:[]}catch(e){sessions=[]}
- sessions=sessions.filter(s=>s&&typeof s.id==="string"&&Array.isArray(s.messages));
- if(sessions.length){currentChatId=sessions[0].id;selectedTool=sessions[0].tool||"Study Assistant"}else createSession();
- updateToolButtons();renderChat();loadResume();
-}
+function loadChats(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");sessions=Array.isArray(saved)?saved:[]}catch(e){sessions=[]}sessions=sessions.filter(s=>s&&typeof s.id==="string"&&Array.isArray(s.messages));if(sessions.length){currentChatId=sessions[0].id;selectedTool=sessions[0].tool||"Study Assistant"}else createSession();updateToolButtons();renderChat();loadResume()}
 function newChat(){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePdfGenius();closePresentation();closeResume();createSession();closeMenu();question.value="";resizeTextarea();chatPanel.classList.add("visible");question.focus()}
-function clearChat(){if(isLoading)return;const s=currentSession();if(!s)return;s.messages=[];s.title="New conversation";s.updated=Date.now();saveChats();renderChat()}
-function switchChat(id){
- if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;const s=sessions.find(x=>x.id===id);if(!s)return;
- closePdfGenius();closePresentation();closeResume();currentChatId=id;selectedTool=s.tool||"Study Assistant";updateToolButtons();renderChat();closeModal();chatPanel.classList.add("visible");
-}
+function switchChat(id){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;const s=sessions.find(x=>x.id===id);if(!s)return;closePdfGenius();closePresentation();closeResume();currentChatId=id;selectedTool=s.tool||"Study Assistant";updateToolButtons();renderChat();closeModal();chatPanel.classList.add("visible")}
 function showMainPanel(){chatPanel.classList.add("visible");pdfPanel.classList.remove("visible");presentationPanel.classList.remove("visible");resumePanel.classList.remove("visible");composer.style.display="flex";hint.style.display="block"}
-function openPdfGenius(){
- if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePresentation();closeResume();selectedTool="PDF Genius";updateToolButtons();
- chatPanel.classList.remove("visible");presentationPanel.classList.remove("visible");resumePanel.classList.remove("visible");pdfPanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu();
-}
+function openPdfGenius(){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePresentation();closeResume();selectedTool="PDF Genius";updateToolButtons();chatPanel.classList.remove("visible");presentationPanel.classList.remove("visible");resumePanel.classList.remove("visible");pdfPanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu()}
 function closePdfGenius(){pdfPanel.classList.remove("visible");if(!presentationPanel.classList.contains("visible")&&!resumePanel.classList.contains("visible")){composer.style.display="flex";hint.style.display="block"}chatPanel.classList.add("visible")}
-function openPresentation(){
- if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePdfGenius();closeResume();selectedTool="Presentation Maker";updateToolButtons();
- chatPanel.classList.remove("visible");pdfPanel.classList.remove("visible");resumePanel.classList.remove("visible");presentationPanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu();
-}
+function openPresentation(){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePdfGenius();closeResume();selectedTool="Presentation Maker";updateToolButtons();chatPanel.classList.remove("visible");pdfPanel.classList.remove("visible");resumePanel.classList.remove("visible");presentationPanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu()}
 function closePresentation(){presentationPanel.classList.remove("visible");if(!pdfPanel.classList.contains("visible")&&!resumePanel.classList.contains("visible")){composer.style.display="flex";hint.style.display="block"}chatPanel.classList.add("visible")}
-function openResumeBuilder(){
- if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePdfGenius();closePresentation();selectedTool="Resume Builder";updateToolButtons();
- chatPanel.classList.remove("visible");pdfPanel.classList.remove("visible");presentationPanel.classList.remove("visible");resumePanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu();updateResumePreview();
-}
+function openResumeBuilder(){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePdfGenius();closePresentation();selectedTool="Resume Builder";updateToolButtons();chatPanel.classList.remove("visible");pdfPanel.classList.remove("visible");presentationPanel.classList.remove("visible");resumePanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu();updateResumePreview()}
 function closeResume(){resumePanel.classList.remove("visible");if(!pdfPanel.classList.contains("visible")&&!presentationPanel.classList.contains("visible")){composer.style.display="flex";hint.style.display="block"}chatPanel.classList.add("visible")}
-function chooseTool(tool){
- if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;
- if(tool==="PDF Genius"){openPdfGenius();return}
- if(tool==="Presentation Maker"){openPresentation();return}
- if(tool==="Resume Builder"){openResumeBuilder();return}
- closePdfGenius();closePresentation();closeResume();selectedTool=tool;
- const s=currentSession();if(s){s.tool=tool;s.updated=Date.now();saveChats()}
- updateToolButtons();chatPanel.classList.add("visible");renderChat();
-}
-function updateToolButtons(){
- document.querySelectorAll(".tool-card").forEach(b=>b.classList.toggle("active",b.dataset.tool===selectedTool));
- document.getElementById("toolTitle").textContent=selectedTool;
- document.getElementById("toolDescription").textContent=descriptions[selectedTool]||"How can I help you today?";
-}
+function chooseTool(tool){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;if(tool==="PDF Genius"){openPdfGenius();return}if(tool==="Presentation Maker"){openPresentation();return}if(tool==="Resume Builder"){openResumeBuilder();return}closePdfGenius();closePresentation();closeResume();selectedTool=tool;const s=currentSession();if(s){s.tool=tool;s.updated=Date.now();saveChats()}updateToolButtons();chatPanel.classList.add("visible");renderChat()}
+function updateToolButtons(){document.querySelectorAll(".tool-card").forEach(b=>b.classList.toggle("active",b.dataset.tool===selectedTool));document.getElementById("toolTitle").textContent=selectedTool;document.getElementById("toolDescription").textContent=descriptions[selectedTool]||"How can I help you today?"}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function formatInline(v){return escapeHTML(v).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/`(.+?)`/g,"<code>$1</code>")}
-function formatAnswer(text){
- const lines=String(text).replace(/\r/g,"").split("\n");let html="",list=null,first=true;
- function close(){if(list){html+=`</${list}>`;list=null}}
- for(const raw of lines){
-  const v=raw.trim();if(!v)continue;
-  const h=v.match(/^#{1,3}\s+(.+)$/),n=v.match(/^\d+[.)]\s+(.+)$/),b=v.match(/^[-*•]\s+(.+)$/);
-  if(h){close();html+=`<h2>${formatInline(h[1])}</h2>`}
-  else if(n){if(list!=="ol"){close();html+="<ol>";list="ol"}html+=`<li>${formatInline(n[1])}</li>`}
-  else if(b){if(list!=="ul"){close();html+="<ul>";list="ul"}html+=`<li>${formatInline(b[1])}</li>`}
-  else{close();html+=first&&v.length<100?`<h2>${formatInline(v)}</h2>`:`<p>${formatInline(v)}</p>`}
-  first=false;
- }
- close();return html;
-}
+function formatAnswer(text){const lines=String(text).replace(/\r/g,"").split("\n");let html="",list=null,first=true;function close(){if(list){html+=`</${list}>`;list=null}}for(const raw of lines){const v=raw.trim();if(!v)continue;const h=v.match(/^#{1,3}\s+(.+)$/),n=v.match(/^\d+[.)]\s+(.+)$/),b=v.match(/^[-*•]\s+(.+)$/);if(h){close();html+=`<h2>${formatInline(h[1])}</h2>`}else if(n){if(list!=="ol"){close();html+="<ol>";list="ol"}html+=`<li>${formatInline(n[1])}</li>`}else if(b){if(list!=="ul"){close();html+="<ul>";list="ul"}html+=`<li>${formatInline(b[1])}</li>`}else{close();html+=first&&v.length<100?`<h2>${formatInline(v)}</h2>`:`<p>${formatInline(v)}</p>`}first=false}close();return html}
 function formatTime(t){if(!t)return"";const d=new Date(t);return Number.isNaN(d.getTime())?"":d.toLocaleString([],{dateStyle:"medium",timeStyle:"short"})}
 function copyAnswer(text,button){navigator.clipboard.writeText(text).then(()=>{button.textContent="Copied!";setTimeout(()=>button.textContent="Copy Answer",1500)}).catch(()=>button.textContent="Copy unavailable")}
-function renderChat(){
- const s=currentSession();if(!s||!s.messages.length){chat.innerHTML='<div class="welcome-chat"><h2>Welcome to FutureMindNova AI</h2><p>Choose an assistant and ask your first question.</p></div>';return}
- chat.innerHTML="";
- s.messages.forEach(item=>{
-  const w=document.createElement("div");w.className="message "+(item.role==="You"?"user":"assistant");
-  const top=document.createElement("div");top.className="message-top";
-  const role=document.createElement("span");role.className="message-role";role.textContent=item.role||"FutureMindNova AI";
-  const time=document.createElement("span");time.className="message-time";time.textContent=formatTime(item.time);top.append(role,time);
-  const bubble=document.createElement("div");bubble.className="bubble";
-  if(item.role==="You")bubble.textContent=item.text||"";
-  else{const content=document.createElement("div");content.className="message-content";content.innerHTML=formatAnswer(item.text||"");bubble.append(content);const copy=document.createElement("button");copy.className="copy-answer";copy.textContent="Copy Answer";copy.addEventListener("click",()=>copyAnswer(item.text||"",copy));bubble.append(copy)}
-  w.append(top,bubble);chat.append(w);
- });
- chat.scrollTop=chat.scrollHeight;
-}
-function setLoading(on){
- isLoading=on;sendButton.disabled=on;sendButton.textContent=on?"…":"➤";
- if(on){const d=document.createElement("div");d.id="loadingIndicator";d.className="loading";d.innerHTML='<span class="spinner"></span><span>FutureMindNova AI is thinking...</span>';chat.append(d);chat.scrollTop=chat.scrollHeight}
- else document.getElementById("loadingIndicator")?.remove();
-}
-async function showMessage(){
- const message=question.value.trim();if(!message||isLoading)return;if(!currentSession())createSession();
- const s=currentSession();s.messages.push({role:"You",text:message,time:Date.now()});
- if(s.title==="New conversation")s.title=message.length>35?message.slice(0,35)+"...":message;
- s.tool=selectedTool;s.updated=Date.now();question.value="";resizeTextarea();saveChats();renderChat();setLoading(true);
- try{
-  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:selectedTool+": "+message})});
-  const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed. Please try again.");
-  s.messages.push({role:"FutureMindNova AI",text:data.answer||"I could not generate an answer.",time:Date.now()});
- }catch(e){s.messages.push({role:"FutureMindNova AI",text:"Sorry, something went wrong. Please try again.\n\nDetails: "+(e.message||"Unknown error"),time:Date.now()})}
- finally{s.updated=Date.now();saveChats();setLoading(false);renderChat()}
-}
+function renderChat(){const s=currentSession();if(!s||!s.messages.length){chat.innerHTML='<div class="welcome-chat"><h2>Welcome to FutureMindNova AI</h2><p>Choose an assistant and ask your first question.</p></div>';return}chat.innerHTML="";s.messages.forEach(item=>{const w=document.createElement("div");w.className="message "+(item.role==="You"?"user":"assistant");const top=document.createElement("div");top.className="message-top";const role=document.createElement("span");role.className="message-role";role.textContent=item.role||"FutureMindNova AI";const time=document.createElement("span");time.className="message-time";time.textContent=formatTime(item.time);top.append(role,time);const bubble=document.createElement("div");bubble.className="bubble";if(item.role==="You")bubble.textContent=item.text||"";else{const content=document.createElement("div");content.className="message-content";content.innerHTML=formatAnswer(item.text||"");bubble.append(content);const copy=document.createElement("button");copy.className="copy-answer";copy.textContent="Copy Answer";copy.addEventListener("click",()=>copyAnswer(item.text||"",copy));bubble.append(copy)}w.append(top,bubble);chat.append(w)});chat.scrollTop=chat.scrollHeight}
+function setLoading(on){isLoading=on;sendButton.disabled=on;sendButton.textContent=on?"…":"➤";if(on){const d=document.createElement("div");d.id="loadingIndicator";d.className="loading";d.innerHTML='<span class="spinner"></span><span>FutureMindNova AI is thinking...</span>';chat.append(d);chat.scrollTop=chat.scrollHeight}else document.getElementById("loadingIndicator")?.remove()}
+async function showMessage(){const message=question.value.trim();if(!message||isLoading)return;if(!currentSession())createSession();const s=currentSession();s.messages.push({role:"You",text:message,time:Date.now()});if(s.title==="New conversation")s.title=message.length>35?message.slice(0,35)+"...":message;s.tool=selectedTool;s.updated=Date.now();question.value="";resizeTextarea();saveChats();renderChat();setLoading(true);try{const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:selectedTool+": "+message})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed. Please try again.");s.messages.push({role:"FutureMindNova AI",text:data.answer||"I could not generate an answer.",time:Date.now()})}catch(e){s.messages.push({role:"FutureMindNova AI",text:"Sorry, something went wrong. Please try again.\n\nDetails: "+(e.message||"Unknown error"),time:Date.now()})}finally{s.updated=Date.now();saveChats();setLoading(false);renderChat()}}
 function resizeTextarea(){question.style.height="auto";question.style.height=Math.min(question.scrollHeight,140)+"px"}
 
 /* PDF GENIUS */
 function setPdfBusy(on){pdfBusy=on;document.querySelectorAll(".pdf-action").forEach(b=>b.disabled=on);pdfSubmit.disabled=on}
-pdfFile.addEventListener("change",()=>{
- const file=pdfFile.files[0];pdfResult.style.display="none";pdfStatus.textContent="";
- if(!file){pdfFileName.textContent="No PDF selected";return}
- if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){pdfFile.value="";pdfFileName.textContent="Invalid file. Please select a PDF.";return}
- if(file.size>5*1024*1024){pdfFile.value="";pdfFileName.textContent="File is larger than 5 MB. Please choose a smaller PDF.";return}
- if(file.size===0){pdfFile.value="";pdfFileName.textContent="This PDF is empty.";return}
- pdfFileName.textContent=file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)";
-});
-document.querySelectorAll(".pdf-action").forEach(button=>button.addEventListener("click",()=>{
- selectedPdfAction=button.dataset.action;pdfQuestion.style.display=selectedPdfAction==="ask"?"block":"none";pdfSubmit.style.display=selectedPdfAction==="ask"?"block":"none";pdfStatus.textContent="";
- if(selectedPdfAction!=="ask")processPdf(selectedPdfAction);else pdfQuestion.focus();
-}));
-pdfSubmit.addEventListener("click",()=>processPdf("ask"));
-pdfQuestion.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();processPdf("ask")}});
-async function processPdf(action){
- if(pdfBusy)return;const file=pdfFile.files[0];if(!file){pdfStatus.textContent="Please select a PDF first.";return}
- if(action==="ask"&&!pdfQuestion.value.trim()){pdfStatus.textContent="Please enter your question.";return}
- if(file.size>5*1024*1024){pdfStatus.textContent="PDF must be 5 MB or smaller.";return}
- setPdfBusy(true);pdfResult.style.display="none";pdfStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Processing your PDF. This may take a little time...';
- try{
-  const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=()=>reject(new Error("Could not read this PDF."));reader.readAsDataURL(file)});
-  const response=await fetch(PDF_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pdfBase64:base64,action:action,question:action==="ask"?pdfQuestion.value.trim():""})});
-  let data;try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}
-  if(!response.ok)throw new Error(data.error||"PDF processing failed.");if(!data.answer)throw new Error("The server did not return an answer.");
-  pdfResult.innerHTML='<div class="pdf-result-title">FUTUREMINDNOVA AI · PDF RESULT</div>'+formatAnswer(data.answer);
-  const copy=document.createElement("button");copy.className="copy-answer";copy.textContent="Copy Answer";copy.addEventListener("click",()=>copyAnswer(data.answer,copy));pdfResult.append(copy);
-  pdfResult.style.display="block";pdfStatus.textContent="PDF processed successfully!";pdfResult.scrollIntoView({behavior:"smooth",block:"start"});
- }catch(error){pdfStatus.textContent="Error: "+(error.message||"Please try again.")}
- finally{setPdfBusy(false)}
-}
+pdfFile.addEventListener("change",()=>{const file=pdfFile.files[0];pdfResult.style.display="none";pdfStatus.textContent="";if(!file){pdfFileName.textContent="No PDF selected";return}if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){pdfFile.value="";pdfFileName.textContent="Invalid file. Please select a PDF.";return}if(file.size>5*1024*1024){pdfFile.value="";pdfFileName.textContent="File is larger than 5 MB. Please choose a smaller PDF.";return}if(file.size===0){pdfFile.value="";pdfFileName.textContent="This PDF is empty.";return}pdfFileName.textContent=file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)"});
+document.querySelectorAll(".pdf-action").forEach(button=>button.addEventListener("click",()=>{selectedPdfAction=button.dataset.action;pdfQuestion.style.display=selectedPdfAction==="ask"?"block":"none";pdfSubmit.style.display=selectedPdfAction==="ask"?"block":"none";pdfStatus.textContent="";if(selectedPdfAction!=="ask")processPdf(selectedPdfAction);else pdfQuestion.focus()}));
+pdfSubmit.addEventListener("click",()=>processPdf("ask"));pdfQuestion.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();processPdf("ask")}});
+async function processPdf(action){if(pdfBusy)return;const file=pdfFile.files[0];if(!file){pdfStatus.textContent="Please select a PDF first.";return}if(action==="ask"&&!pdfQuestion.value.trim()){pdfStatus.textContent="Please enter your question.";return}if(file.size>5*1024*1024){pdfStatus.textContent="PDF must be 5 MB or smaller.";return}setPdfBusy(true);pdfResult.style.display="none";pdfStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Processing your PDF. This may take a little time...';try{const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=()=>reject(new Error("Could not read this PDF."));reader.readAsDataURL(file)});const response=await fetch(PDF_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pdfBase64:base64,action:action,question:action==="ask"?pdfQuestion.value.trim():""})});let data;try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}if(!response.ok)throw new Error(data.error||"PDF processing failed.");if(!data.answer)throw new Error("The server did not return an answer.");pdfResult.innerHTML='<div class="pdf-result-title">FUTUREMINDNOVA AI · PDF RESULT</div>'+formatAnswer(data.answer);const copy=document.createElement("button");copy.className="copy-answer";copy.textContent="Copy Answer";copy.addEventListener("click",()=>copyAnswer(data.answer,copy));pdfResult.append(copy);pdfResult.style.display="block";pdfStatus.textContent="PDF processed successfully!";pdfResult.scrollIntoView({behavior:"smooth",block:"start"})}catch(error){pdfStatus.textContent="Error: "+(error.message||"Please try again.")}finally{setPdfBusy(false)}}
 document.getElementById("pdfBack").addEventListener("click",()=>{if(pdfBusy)return;closePdfGenius();selectedTool=currentSession()?.tool||"Study Assistant";updateToolButtons();renderChat()});
 
 /* PRESENTATION MAKER */
 const presentationTopic=document.getElementById("presentationTopic"),slideCount=document.getElementById("slideCount"),slideStyle=document.getElementById("slideStyle"),presentationAudience=document.getElementById("presentationAudience"),presentationStatus=document.getElementById("presentationStatus"),slideResults=document.getElementById("slideResults"),generatePresentationButton=document.getElementById("generatePresentation");
 function setPresentationBusy(on){presentationBusy=on;generatePresentationButton.disabled=on;generatePresentationButton.textContent=on?"Generating...":"✨ Generate Presentation"}
 function cleanSlideData(data){if(Array.isArray(data))return data;if(data&&Array.isArray(data.slides))return data.slides;if(data&&data.presentation&&Array.isArray(data.presentation.slides))return data.presentation.slides;return null}
-function extractJSON(text){
- let cleaned=String(text||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"").trim();
- try{return JSON.parse(cleaned)}catch(e){}
- const start=cleaned.indexOf("{"),end=cleaned.lastIndexOf("}");
- if(start!==-1&&end>start){try{return JSON.parse(cleaned.slice(start,end+1))}catch(e){}}
- const a=cleaned.indexOf("["),b=cleaned.lastIndexOf("]");
- if(a!==-1&&b>a){try{return JSON.parse(cleaned.slice(a,b+1))}catch(e){}}
- throw new Error("The AI returned an unexpected format. Please try again.");
-}
-async function generatePresentation(){
- if(presentationBusy)return;const topic=presentationTopic.value.trim();if(!topic){presentationStatus.textContent="Please enter a presentation topic.";presentationTopic.focus();return}
- const count=Number(slideCount.value),style=slideStyle.value,audience=presentationAudience.value.trim()||"General audience";
- const prompt=`Create a useful ${count}-slide presentation about: ${topic}.\nAudience: ${audience}.\nStyle: ${style}.\nReturn ONLY valid JSON. Do not use markdown code fences or extra text.\nUse exactly this JSON structure:\n{"title":"Presentation title","slides":[{"title":"Slide title","content":["Point one","Point two","Point three"]}]}\nRules: Create exactly ${count} slides. Each slide must have a short title and 3 to 5 concise bullet points. Make the first slide an engaging introduction and the final slide a conclusion. Use clear, accurate information. Do not invent statistics, research, quotations or sources. JSON must be valid.`;
- setPresentationBusy(true);presentationStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Creating your presentation. Please wait...';slideResults.innerHTML="";
- try{
-  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Presentation Maker. Follow these instructions exactly:\n\n"+prompt})});
-  let data;try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}
-  if(!response.ok)throw new Error(data.error||"Presentation generation failed.");if(!data.answer)throw new Error("The AI did not return presentation content.");
-  const parsed=extractJSON(data.answer),slides=cleanSlideData(parsed);if(!slides||!slides.length)throw new Error("No slides were found in the AI response.");
-  if(slides.length>15)slides.length=15;
-  presentationSlides=slides.map((slide,index)=>({title:String(slide.title||("Slide "+(index+1))),content:Array.isArray(slide.content)?slide.content.map(x=>String(x)):String(slide.content||"").split(/\n/).filter(Boolean)}));
-  if(presentationSlides.some(s=>!s.content.length))throw new Error("Some slides have no content. Please generate again.");
-  renderSlides(parsed.title||topic);presentationStatus.textContent="Your presentation is ready! You can edit the slides below.";slideResults.scrollIntoView({behavior:"smooth",block:"start"});
- }catch(error){presentationStatus.textContent="Error: "+(error.message||"Please try again.")}
- finally{setPresentationBusy(false)}
-}
-function renderSlides(title){
- slideResults.innerHTML="";const toolbar=document.createElement("div");toolbar.className="slide-toolbar";
- const heading=document.createElement("h3");heading.textContent=title+" · "+presentationSlides.length+" slides";
- const buttons=document.createElement("div");buttons.className="presentation-buttons";
- const ppt=document.createElement("button");ppt.className="primary-action";ppt.textContent="⬇ Download PowerPoint";ppt.addEventListener("click",downloadPowerPoint);
- const print=document.createElement("button");print.className="secondary-action";print.textContent="Print / Save as PDF";print.addEventListener("click",printPresentation);
- const copy=document.createElement("button");copy.className="secondary-action";copy.textContent="Copy all slides";copy.addEventListener("click",copyPresentation);
- buttons.append(ppt,print,copy);toolbar.append(heading,buttons);const list=document.createElement("div");list.className="slide-list";
- presentationSlides.forEach((slide,index)=>{
-  const card=document.createElement("article");card.className="slide-card";const top=document.createElement("div");top.className="slide-card-top";
-  const number=document.createElement("span");number.textContent="SLIDE "+(index+1);const count=document.createElement("span");count.className="slide-count";count.textContent=slide.content.length+" points";top.append(number,count);
-  const titleLabel=document.createElement("label");titleLabel.textContent="Slide title";const titleInput=document.createElement("input");titleInput.value=slide.title;titleInput.maxLength=180;
-  const contentLabel=document.createElement("label");contentLabel.textContent="Slide content (one point per line)";const contentInput=document.createElement("textarea");contentInput.value=slide.content.join("\n");
-  const preview=document.createElement("div");preview.style.cssText="margin-top:15px;padding:12px;border-radius:9px;background:rgba(1,10,19,.65)";
-  const previewTitle=document.createElement("h3");previewTitle.textContent=slide.title;const previewContent=document.createElement("p");previewContent.textContent=slide.content.map(x=>"• "+x).join("\n");preview.append(previewTitle,previewContent);
-  titleInput.addEventListener("input",()=>{presentationSlides[index].title=titleInput.value;previewTitle.textContent=titleInput.value});
-  contentInput.addEventListener("input",()=>{presentationSlides[index].content=contentInput.value.split("\n").map(x=>x.trim()).filter(Boolean);previewContent.textContent=presentationSlides[index].content.map(x=>"• "+x).join("\n");count.textContent=presentationSlides[index].content.length+" points"});
-  const editor=document.createElement("div");editor.className="slide-editor";editor.append(titleLabel,titleInput,contentLabel,contentInput);card.append(top,editor,preview);list.append(card);
- });
- slideResults.append(toolbar,list);
-}
+function extractJSON(text){let cleaned=String(text||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"").trim();try{return JSON.parse(cleaned)}catch(e){}const start=cleaned.indexOf("{"),end=cleaned.lastIndexOf("}");if(start!==-1&&end>start){try{return JSON.parse(cleaned.slice(start,end+1))}catch(e){}}const a=cleaned.indexOf("["),b=cleaned.lastIndexOf("]");if(a!==-1&&b>a){try{return JSON.parse(cleaned.slice(a,b+1))}catch(e){}}throw new Error("The AI returned an unexpected format. Please try again.")}
+async function generatePresentation(){if(presentationBusy)return;const topic=presentationTopic.value.trim();if(!topic){presentationStatus.textContent="Please enter a presentation topic.";presentationTopic.focus();return}const count=Number(slideCount.value),style=slideStyle.value,audience=presentationAudience.value.trim()||"General audience";const prompt=`Create a useful ${count}-slide presentation about: ${topic}.\nAudience: ${audience}.\nStyle: ${style}.\nReturn ONLY valid JSON. Do not use markdown code fences or extra text.\nUse exactly this JSON structure:\n{"title":"Presentation title","slides":[{"title":"Slide title","content":["Point one","Point two","Point three"]}]}\nRules: Create exactly ${count} slides. Each slide must have a short title and 3 to 5 concise bullet points. Make the first slide an engaging introduction and the final slide a conclusion. Use clear, accurate information. Do not invent statistics, research, quotations or sources. JSON must be valid.`;setPresentationBusy(true);presentationStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Creating your presentation. Please wait...';slideResults.innerHTML="";try{const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Presentation Maker. Follow these instructions exactly:\n\n"+prompt})});let data;try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}if(!response.ok)throw new Error(data.error||"Presentation generation failed.");if(!data.answer)throw new Error("The AI did not return presentation content.");const parsed=extractJSON(data.answer),slides=cleanSlideData(parsed);if(!slides||!slides.length)throw new Error("No slides were found in the AI response.");if(slides.length>15)slides.length=15;presentationSlides=slides.map((slide,index)=>({title:String(slide.title||("Slide "+(index+1))),content:Array.isArray(slide.content)?slide.content.map(x=>String(x)):String(slide.content||"").split(/\n/).filter(Boolean)}));if(presentationSlides.some(s=>!s.content.length))throw new Error("Some slides have no content. Please generate again.");renderSlides(parsed.title||topic);presentationStatus.textContent="Your presentation is ready! You can edit the slides below.";slideResults.scrollIntoView({behavior:"smooth",block:"start"})}catch(error){presentationStatus.textContent="Error: "+(error.message||"Please try again.")}finally{setPresentationBusy(false)}}
+function renderSlides(title){slideResults.innerHTML="";const toolbar=document.createElement("div");toolbar.className="slide-toolbar";const heading=document.createElement("h3");heading.textContent=title+" · "+presentationSlides.length+" slides";const buttons=document.createElement("div");buttons.className="presentation-buttons";const ppt=document.createElement("button");ppt.className="primary-action";ppt.textContent="⬇ Download PowerPoint";ppt.addEventListener("click",downloadPowerPoint);const print=document.createElement("button");print.className="secondary-action";print.textContent="Print / Save as PDF";print.addEventListener("click",printPresentation);const copy=document.createElement("button");copy.className="secondary-action";copy.textContent="Copy all slides";copy.addEventListener("click",copyPresentation);buttons.append(ppt,print,copy);toolbar.append(heading,buttons);const list=document.createElement("div");list.className="slide-list";presentationSlides.forEach((slide,index)=>{const card=document.createElement("article");card.className="slide-card";const top=document.createElement("div");top.className="slide-card-top";const number=document.createElement("span");number.textContent="SLIDE "+(index+1);const count=document.createElement("span");count.className="slide-count";count.textContent=slide.content.length+" points";top.append(number,count);const titleLabel=document.createElement("label");titleLabel.textContent="Slide title";const titleInput=document.createElement("input");titleInput.value=slide.title;titleInput.maxLength=180;const contentLabel=document.createElement("label");contentLabel.textContent="Slide content (one point per line)";const contentInput=document.createElement("textarea");contentInput.value=slide.content.join("\n");const preview=document.createElement("div");preview.style.cssText="margin-top:15px;padding:12px;border-radius:9px;background:rgba(1,10,19,.65)";const previewTitle=document.createElement("h3");previewTitle.textContent=slide.title;const previewContent=document.createElement("p");previewContent.textContent=slide.content.map(x=>"• "+x).join("\n");preview.append(previewTitle,previewContent);titleInput.addEventListener("input",()=>{presentationSlides[index].title=titleInput.value;previewTitle.textContent=titleInput.value});contentInput.addEventListener("input",()=>{presentationSlides[index].content=contentInput.value.split("\n").map(x=>x.trim()).filter(Boolean);previewContent.textContent=presentationSlides[index].content.map(x=>"• "+x).join("\n");count.textContent=presentationSlides[index].content.length+" points"});const editor=document.createElement("div");editor.className="slide-editor";editor.append(titleLabel,titleInput,contentLabel,contentInput);card.append(top,editor,preview);list.append(card)});slideResults.append(toolbar,list)}
 function presentationPlainText(){return presentationSlides.map((s,i)=>"SLIDE "+(i+1)+"\n"+s.title+"\n"+s.content.map(x=>"• "+x).join("\n")).join("\n\n")}
 async function copyPresentation(){if(!presentationSlides.length)return;try{await navigator.clipboard.writeText(presentationPlainText());presentationStatus.textContent="Presentation copied to clipboard!"}catch(e){presentationStatus.textContent="Copy was unavailable in this browser."}}
-function printPresentation(){
- if(!presentationSlides.length)return;const win=window.open("","_blank");if(!win){presentationStatus.textContent="Please allow pop-ups to print your presentation.";return}
- const slidesHTML=presentationSlides.map((s,i)=>`<section class="slide"><small>SLIDE ${i+1}</small><h1>${escapeHTML(s.title)}</h1><ul>${s.content.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")}</ul><footer>FutureMindNova AI</footer></section>`).join("");
- win.document.write(`<!DOCTYPE html><html><head><title>Presentation</title><meta charset="UTF-8"><style>body{font-family:Arial;color:#142536;margin:0}.slide{min-height:90vh;padding:9vh 9vw;box-sizing:border-box;page-break-after:always;position:relative}small{color:#1685b8;letter-spacing:2px;font-weight:bold}h1{font-size:34px;color:#123d5a;margin:35px 0}li{font-size:21px;line-height:1.6;margin:18px 0}footer{position:absolute;bottom:30px;color:#789}@media print{.slide{height:100vh;min-height:0}}</style></head><body>${slidesHTML}<script>window.onload=()=>window.print();<\/script></body></html>`);
- win.document.close();
-}
-async function downloadPowerPoint(){
- if(!presentationSlides.length)return;if(!window.PptxGenJS){presentationStatus.textContent="PowerPoint library did not load. Check your internet connection and refresh.";return}
- try{
-  const pptx=new window.PptxGenJS();pptx.layout="LAYOUT_WIDE";pptx.author="FutureMindNova AI";pptx.subject="AI-generated presentation";pptx.title=presentationTopic.value.trim()||"FutureMindNova Presentation";pptx.company="FutureMindNova AI";pptx.theme={headFontFace:"Aptos Display",bodyFontFace:"Aptos",lang:"en-US"};
-  presentationSlides.forEach((slide,index)=>{
-   const page=pptx.addSlide();page.background={color:"06182A"};
-   page.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.333,h:.16,line:{color:"35BFFF",transparency:100},fill:{color:"35BFFF"}});
-   page.addText("FUTUREMINDNOVA AI",{x:.65,y:.42,w:5,h:.25,fontFace:"Aptos",fontSize:10,bold:true,color:"8CEAFF",charSpacing:2,margin:0});
-   page.addText(slide.title,{x:.75,y:1.25,w:11.8,h:1.15,fontFace:"Aptos Display",fontSize:30,bold:true,color:"FFFFFF",margin:.04,fit:"shrink"});
-   const bullets=slide.content.map(text=>({text,options:{bullet:{indent:18},hanging:4,breakLine:true}}));
-   page.addText(bullets,{x:1,y:2.75,w:11,h:3.8,fontFace:"Aptos",fontSize:20,color:"D9F3FF",paraSpaceAfterPt:16,fit:"shrink",margin:.08,valign:"mid"});
-   page.addText((index+1)+" / "+presentationSlides.length,{x:11.8,y:7.05,w:.8,h:.2,fontSize:9,color:"9EB9CB",align:"right",margin:0});
-  });
-  const filename=(presentationTopic.value.trim()||"FutureMindNova-Presentation").replace(/[^a-z0-9\- ]/gi,"").trim().replace(/\s+/g,"-").slice(0,55)||"FutureMindNova-Presentation";
-  await pptx.writeFile({fileName:filename+".pptx"});presentationStatus.textContent="PowerPoint downloaded successfully!";
- }catch(error){presentationStatus.textContent="PowerPoint export error: "+(error.message||"Please try again.")}
-}
+function printPresentation(){if(!presentationSlides.length)return;const win=window.open("","_blank");if(!win){presentationStatus.textContent="Please allow pop-ups to print your presentation.";return}const slidesHTML=presentationSlides.map((s,i)=>`<section class="slide"><small>SLIDE ${i+1}</small><h1>${escapeHTML(s.title)}</h1><ul>${s.content.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")}</ul><footer>FutureMindNova AI</footer></section>`).join("");win.document.write(`<!DOCTYPE html><html><head><title>Presentation</title><meta charset="UTF-8"><style>body{font-family:Arial;color:#142536;margin:0}.slide{min-height:90vh;padding:9vh 9vw;box-sizing:border-box;page-break-after:always;position:relative}small{color:#1685b8;letter-spacing:2px;font-weight:bold}h1{font-size:34px;color:#123d5a;margin:35px 0}li{font-size:21px;line-height:1.6;margin:18px 0}footer{position:absolute;bottom:30px;color:#789}@media print{.slide{height:100vh;min-height:0}}</style></head><body>${slidesHTML}<script>window.onload=()=>window.print();<\/script></body></html>`);win.document.close()}
+async function downloadPowerPoint(){if(!presentationSlides.length)return;if(!window.PptxGenJS){presentationStatus.textContent="PowerPoint library did not load. Check your internet connection and refresh.";return}try{const pptx=new window.PptxGenJS();pptx.layout="LAYOUT_WIDE";pptx.author="FutureMindNova AI";pptx.subject="AI-generated presentation";pptx.title=presentationTopic.value.trim()||"FutureMindNova Presentation";pptx.company="FutureMindNova AI";pptx.theme={headFontFace:"Aptos Display",bodyFontFace:"Aptos",lang:"en-US"};presentationSlides.forEach((slide,index)=>{const page=pptx.addSlide();page.background={color:"06182A"};page.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.333,h:.16,line:{color:"35BFFF",transparency:100},fill:{color:"35BFFF"}});page.addText("FUTUREMINDNOVA AI",{x:.65,y:.42,w:5,h:.25,fontFace:"Aptos",fontSize:10,bold:true,color:"8CEAFF",charSpacing:2,margin:0});page.addText(slide.title,{x:.75,y:1.25,w:11.8,h:1.15,fontFace:"Aptos Display",fontSize:30,bold:true,color:"FFFFFF",margin:.04,fit:"shrink"});const bullets=slide.content.map(text=>({text,options:{bullet:{indent:18},hanging:4,breakLine:true}}));page.addText(bullets,{x:1,y:2.75,w:11,h:3.8,fontFace:"Aptos",fontSize:20,color:"D9F3FF",paraSpaceAfterPt:16,fit:"shrink",margin:.08,valign:"mid"});page.addText((index+1)+" / "+presentationSlides.length,{x:11.8,y:7.05,w:.8,h:.2,fontSize:9,color:"9EB9CB",align:"right",margin:0})});const filename=(presentationTopic.value.trim()||"FutureMindNova-Presentation").replace(/[^a-z0-9\- ]/gi,"").trim().replace(/\s+/g,"-").slice(0,55)||"FutureMindNova-Presentation";await pptx.writeFile({fileName:filename+".pptx"});presentationStatus.textContent="PowerPoint downloaded successfully!"}catch(error){presentationStatus.textContent="PowerPoint export error: "+(error.message||"Please try again.")}}
 generatePresentationButton.addEventListener("click",generatePresentation);
 document.getElementById("clearPresentation").addEventListener("click",()=>{if(presentationBusy)return;presentationTopic.value="";presentationAudience.value="";slideCount.value="8";slideStyle.value="Professional";presentationSlides=[];slideResults.innerHTML="";presentationStatus.textContent=""});
 document.getElementById("presentationBack").addEventListener("click",()=>{if(presentationBusy)return;closePresentation();selectedTool=currentSession()?.tool||"Study Assistant";updateToolButtons();renderChat()});
@@ -488,65 +304,56 @@ document.getElementById("presentationBack").addEventListener("click",()=>{if(pre
 /* RESUME BUILDER */
 const resumeFieldIds=["resumeName","resumeTitle","resumeEmail","resumePhone","resumeLocation","resumeSummary","resumeEducation","resumeDegree","resumeStudyDates","resumeEducationDetails","resumeJobTitle","resumeCompany","resumeJobDates","resumeJobDetails","resumeSkills","resumeLanguages","resumeTemplate"];
 const resumeStatus=document.getElementById("resumeStatus"),resumePreview=document.getElementById("resumePreview");
-function getResumeData(){const data={};resumeFieldIds.forEach(id=>{data[id]=document.getElementById(id).value});return data}
+function getResumeData(){const data={};resumeFieldIds.forEach(id=>data[id]=document.getElementById(id).value);return data}
 function setResumeData(data){resumeFieldIds.forEach(id=>{if(data&&typeof data[id]==="string")document.getElementById(id).value=data[id]})}
 function saveResume(){try{localStorage.setItem(RESUME_KEY,JSON.stringify(getResumeData()))}catch(e){resumeStatus.textContent="Could not save resume data in this browser."}}
 function loadResume(){try{const saved=JSON.parse(localStorage.getItem(RESUME_KEY)||"null");if(saved)setResumeData(saved)}catch(e){}updateResumePreview()}
 function setPreviewText(id,value,placeholder){const el=document.getElementById(id);el.textContent=value||placeholder;if(!value)el.classList.add("empty-resume");else el.classList.remove("empty-resume")}
-function updateResumePreview(){
- const d=getResumeData(),name=d.resumeName.trim(),contact=[d.resumeEmail,d.resumePhone,d.resumeLocation].filter(Boolean).join("  |  ");
- resumePreview.className="resume-preview "+(d.resumeTemplate||"modern");
- setPreviewText("previewName",name,"Your Name");setPreviewText("previewContact",contact,"Your email · Phone · Location");
- setPreviewText("previewSummary",d.resumeSummary.trim(),"Your professional summary will appear here.");
- const edu=document.getElementById("previewEducation");edu.innerHTML="";
- if(d.resumeEducation||d.resumeDegree||d.resumeStudyDates||d.resumeEducationDetails){
-  const title=document.createElement("p");title.className="resume-entry-title";title.textContent=[d.resumeDegree,d.resumeEducation].filter(Boolean).join(" — ")||"Education";edu.append(title);
-  const date=document.createElement("p");date.className="resume-muted";date.textContent=d.resumeStudyDates;edu.append(date);
-  if(d.resumeEducationDetails){const detail=document.createElement("p");detail.textContent=d.resumeEducationDetails;edu.append(detail)}
- }else edu.innerHTML='<p class="empty-resume">Your education details will appear here.</p>';
- const exp=document.getElementById("previewExperience");exp.innerHTML="";
- if(d.resumeJobTitle||d.resumeCompany||d.resumeJobDates||d.resumeJobDetails){
-  const title=document.createElement("p");title.className="resume-entry-title";title.textContent=[d.resumeJobTitle,d.resumeCompany].filter(Boolean).join(" — ")||"Work Experience";exp.append(title);
-  const date=document.createElement("p");date.className="resume-muted";date.textContent=d.resumeJobDates;exp.append(date);
-  if(d.resumeJobDetails){const detail=document.createElement("p");detail.textContent=d.resumeJobDetails;exp.append(detail)}
- }else exp.innerHTML='<p class="empty-resume">Your work experience will appear here.</p>';
- const skills=document.getElementById("previewSkills");skills.innerHTML="";
- const skillItems=d.resumeSkills.split(",").map(x=>x.trim()).filter(Boolean);
- if(skillItems.length){const ul=document.createElement("ul");skillItems.forEach(skill=>{const li=document.createElement("li");li.textContent=skill;ul.append(li)});skills.append(ul)}
- else skills.innerHTML='<p class="empty-resume">Your skills will appear here.</p>';
- const langWrap=document.getElementById("previewLanguagesWrap");langWrap.style.display=d.resumeLanguages.trim()?"block":"none";document.getElementById("previewLanguages").textContent=d.resumeLanguages;
- saveResume();
-}
+function updateResumePreview(){const d=getResumeData(),name=d.resumeName.trim(),contact=[d.resumeEmail,d.resumePhone,d.resumeLocation].filter(Boolean).join("  |  ");resumePreview.className="resume-preview "+(d.resumeTemplate||"modern");setPreviewText("previewName",name,"Your Name");setPreviewText("previewContact",contact,"Your email · Phone · Location");setPreviewText("previewSummary",d.resumeSummary.trim(),"Your professional summary will appear here.");const edu=document.getElementById("previewEducation");edu.innerHTML="";if(d.resumeEducation||d.resumeDegree||d.resumeStudyDates||d.resumeEducationDetails){const title=document.createElement("p");title.className="resume-entry-title";title.textContent=[d.resumeDegree,d.resumeEducation].filter(Boolean).join(" — ")||"Education";edu.append(title);const date=document.createElement("p");date.className="resume-muted";date.textContent=d.resumeStudyDates;edu.append(date);if(d.resumeEducationDetails){const detail=document.createElement("p");detail.textContent=d.resumeEducationDetails;edu.append(detail)}}else edu.innerHTML='<p class="empty-resume">Your education details will appear here.</p>';const exp=document.getElementById("previewExperience");exp.innerHTML="";if(d.resumeJobTitle||d.resumeCompany||d.resumeJobDates||d.resumeJobDetails){const title=document.createElement("p");title.className="resume-entry-title";title.textContent=[d.resumeJobTitle,d.resumeCompany].filter(Boolean).join(" — ")||"Work Experience";exp.append(title);const date=document.createElement("p");date.className="resume-muted";date.textContent=d.resumeJobDates;exp.append(date);if(d.resumeJobDetails){const detail=document.createElement("p");detail.textContent=d.resumeJobDetails;exp.append(detail)}}else exp.innerHTML='<p class="empty-resume">Your work experience will appear here.</p>';const skills=document.getElementById("previewSkills");skills.innerHTML="";const skillItems=d.resumeSkills.split(",").map(x=>x.trim()).filter(Boolean);if(skillItems.length){const ul=document.createElement("ul");skillItems.forEach(skill=>{const li=document.createElement("li");li.textContent=skill;ul.append(li)});skills.append(ul)}else skills.innerHTML='<p class="empty-resume">Your skills will appear here.</p>';document.getElementById("previewLanguagesWrap").style.display=d.resumeLanguages.trim()?"block":"none";document.getElementById("previewLanguages").textContent=d.resumeLanguages;saveResume()}
 resumeFieldIds.forEach(id=>document.getElementById(id).addEventListener("input",updateResumePreview));
 document.getElementById("updateResume").addEventListener("click",()=>{updateResumePreview();resumeStatus.textContent="Resume preview updated and saved in this browser."});
-document.getElementById("clearResume").addEventListener("click",()=>{
- if(!confirm("Clear all your resume information?"))return;
- resumeFieldIds.forEach(id=>document.getElementById(id).value="");document.getElementById("resumeTemplate").value="modern";
- updateResumePreview();resumeStatus.textContent="Resume form cleared.";
-});
-function resumePlainText(){
- const d=getResumeData();
- return `${d.resumeName}\n${d.resumeTitle}\n${[d.resumeEmail,d.resumePhone,d.resumeLocation].filter(Boolean).join(" | ")}\n\nPROFESSIONAL SUMMARY\n${d.resumeSummary}\n\nEDUCATION\n${[d.resumeDegree,d.resumeEducation,d.resumeStudyDates,d.resumeEducationDetails].filter(Boolean).join("\n")}\n\nWORK EXPERIENCE\n${[d.resumeJobTitle,d.resumeCompany,d.resumeJobDates,d.resumeJobDetails].filter(Boolean).join("\n")}\n\nSKILLS\n${d.resumeSkills}\n\nLANGUAGES\n${d.resumeLanguages}`.trim();
-}
-document.getElementById("printResume").addEventListener("click",()=>{
- if(!document.getElementById("resumeName").value.trim()){resumeStatus.textContent="Please enter your name before printing your resume.";return}
- updateResumePreview();document.body.classList.add("print-resume");window.print();setTimeout(()=>document.body.classList.remove("print-resume"),700);
-});
-document.getElementById("copyResume").addEventListener("click",async()=>{
- if(!document.getElementById("resumeName").value.trim()){resumeStatus.textContent="Please enter your name first.";return}
- try{await navigator.clipboard.writeText(resumePlainText());resumeStatus.textContent="Resume copied to clipboard!"}catch(e){resumeStatus.textContent="Copy is unavailable in this browser."}
-});
-document.getElementById("downloadResume").addEventListener("click",()=>{
- if(!document.getElementById("resumeName").value.trim()){resumeStatus.textContent="Please enter your name first.";return}
- const blob=new Blob([resumePlainText()],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download=(document.getElementById("resumeName").value.trim().replace(/[^a-z0-9]/gi,"_")||"My_Resume")+".txt";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);resumeStatus.textContent="Your resume text file has been downloaded.";
-});
-document.getElementById("aiResumeSummary").addEventListener("click",async()=>{
- if(resumeBusy)return;const d=getResumeData();
- if(!d.resumeName.trim()){resumeStatus.textContent="Please enter your name first.";document.getElementById("resumeName").focus();return}
- const details=`Name: ${d.resumeName}\nProfessional title: ${d.resumeTitle}\nEducation: ${d.resumeDegree} at ${d.resumeEducation}\nEducation details: ${d.resumeEducationDetails}\nWork: ${d.resumeJobTitle} at ${d.resumeCompany}\nWork details: ${d.resumeJobDetails}\nSkills: ${d.resumeSkills}\nCareer location: ${d.resumeLocation}`;
- const prompt=`Write a concise, professional resume summary (3 to 5 sentences) using only the facts below. Do not invent experience, qualifications, achievements, skills or personal details. If the person has limited experience, present their education, genuine skills, interests and career goals positively. Return only the summary text.\n\n${details}`;
- const button=document.getElementById("aiResumeSummary");resumeBusy=true;button.disabled=true;button.textContent="Writing summary...";
- resumeStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> AI is writing your professional summary...';
- try{
-  const response=await 
+document.getElementById("clearResume").addEventListener("click",()=>{if(!confirm("Clear all your resume information?"))return;resumeFieldIds.forEach(id=>document.getElementById(id).value="");document.getElementById("resumeTemplate").value="modern";updateResumePreview();resumeStatus.textContent="Resume form cleared."});
+function resumePlainText(){const d=getResumeData();return `${d.resumeName}\n${d.resumeTitle}\n${[d.resumeEmail,d.resumePhone,d.resumeLocation].filter(Boolean).join(" | ")}\n\nPROFESSIONAL SUMMARY\n${d.resumeSummary}\n\nEDUCATION\n${[d.resumeDegree,d.resumeEducation,d.resumeStudyDates,d.resumeEducationDetails].filter(Boolean).join("\n")}\n\nWORK EXPERIENCE\n${[d.resumeJobTitle,d.resumeCompany,d.resumeJobDates,d.resumeJobDetails].filter(Boolean).join("\n")}\n\nSKILLS\n${d.resumeSkills}\n\nLANGUAGES\n${d.resumeLanguages}`.trim()}
+function requireResumeName(){if(!document.getElementById("resumeName").value.trim()){resumeStatus.textContent="Please enter your name first.";document.getElementById("resumeName").focus();return false}return true}
+document.getElementById("printResume").addEventListener("click",()=>{if(!requireResumeName())return;updateResumePreview();document.body.classList.add("print-resume");window.print();setTimeout(()=>document.body.classList.remove("print-resume"),700)});
+document.getElementById("copyResume").addEventListener("click",async()=>{if(!requireResumeName())return;try{await navigator.clipboard.writeText(resumePlainText());resumeStatus.textContent="Resume copied to clipboard!"}catch(e){resumeStatus.textContent="Copy is unavailable in this browser."}});
+document.getElementById("downloadResume").addEventListener("click",()=>{if(!requireResumeName())return;downloadText(resumePlainText(),(document.getElementById("resumeName").value.trim().replace(/[^a-z0-9]/gi,"_")||"My_Resume")+".txt");resumeStatus.textContent="Your resume text file has been downloaded."});
+function downloadText(text,filename){const blob=new Blob([text],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function resumeFacts(){const d=getResumeData();return `PERSONAL INFORMATION\nName: ${d.resumeName}\nProfessional title: ${d.resumeTitle}\nEmail: ${d.resumeEmail}\nPhone: ${d.resumePhone}\nLocation: ${d.resumeLocation}\nSUMMARY: ${d.resumeSummary}\nEDUCATION: ${d.resumeDegree} at ${d.resumeEducation}; Dates: ${d.resumeStudyDates}; Details: ${d.resumeEducationDetails}\nWORK: ${d.resumeJobTitle} at ${d.resumeCompany}; Dates: ${d.resumeJobDates}; Details: ${d.resumeJobDetails}\nSKILLS: ${d.resumeSkills}\nLANGUAGES: ${d.resumeLanguages}`.slice(0,2600)}
+async function callResumeAI(prompt){const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Resume Builder: "+prompt})});let data;try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}if(!response.ok)throw new Error(data.error||"AI request failed.");if(!data.answer)throw new Error("AI did not return an answer.");return String(data.answer).trim()}
+function setResumeBusy(on,button,label){resumeBusy=on;if(button){button.disabled=on;button.textContent=on?"Working...":label}}
+document.getElementById("aiResumeSummary").addEventListener("click",async()=>{if(resumeBusy)return;if(!requireResumeName())return;const button=document.getElementById("aiResumeSummary"),label="✨ Write my summary with AI";setResumeBusy(true,button,label);resumeStatus.textContent="AI is writing your professional summary...";try{const answer=await callResumeAI(`Write a concise professional resume summary in 3 to 5 sentences. Use ONLY the facts below. Never invent qualifications, work experience, skills, achievements or personal details. If the person has limited experience, present their education and genuine skills positively. Return only the summary.\n${resumeFacts()}`);document.getElementById("resumeSummary").value=answer.slice(0,1500);updateResumePreview();resumeStatus.textContent="AI summary created. Please review it."}catch(e){resumeStatus.textContent="Error: "+e.message}finally{setResumeBusy(false,button,label)}});
+document.getElementById("aiCreateResume").addEventListener("click",async()=>{if(resumeBusy)return;if(!requireResumeName())return;const button=document.getElementById("aiCreateResume"),label="Create My Complete Resume";setResumeBusy(true,button,label);resumeStatus.textContent="AI is creating your complete resume...";try{const prompt=`Create a complete, professional resume using only the information supplied below. Improve wording and organize the information. Never invent facts, skills, qualifications, dates, achievements, employers or contact information. Keep blank fields blank. For someone without work experience, do not create fake experience. Return ONLY valid JSON with these keys: {"summary":"","educationDetails":"","jobDetails":"","skills":""}. Values must be strings. Keep summary under 100 words, educationDetails under 60 words, jobDetails under 100 words, skills as a comma-separated list of only supplied skills. Facts:\n${resumeFacts()}`;const answer=await callResumeAI(prompt);const result=extractJSON(answer);if(result.summary)document.getElementById("resumeSummary").value=String(result.summary).slice(0,1500);if(result.educationDetails)document.getElementById("resumeEducationDetails").value=String(result.educationDetails).slice(0,200);if(result.jobDetails)document.getElementById("resumeJobDetails").value=String(result.jobDetails).slice(0,1200);if(result.skills)document.getElementById("resumeSkills").value=String(result.skills).slice(0,1000);updateResumePreview();resumeStatus.textContent="Your resume has been created! Review every detail and correct anything needed.";document.getElementById("resumePreviewWrap").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){resumeStatus.textContent="Error: "+e.message}finally{setResumeBusy(false,button,label)}});
+document.getElementById("aiImproveResume").addEventListener("click",async()=>{if(resumeBusy)return;if(!requireResumeName())return;const button=document.getElementById("aiImproveResume"),label="Improve My Resume";setResumeBusy(true,button,label);resumeStatus.textContent="AI is improving your resume wording...";try{const prompt=`Improve the wording and professionalism of this resume. Do not add or invent any facts, qualifications, skills, achievements, dates, employers or experience. Preserve the exact meaning. Keep blank fields blank. Return ONLY valid JSON with keys {"summary":"","educationDetails":"","jobDetails":"","skills":""}. Do not change contact details, school, degree, job title, employer or dates. Keep each value concise. Resume facts:\n${resumeFacts()}`;const result=extractJSON(await callResumeAI(prompt));if(typeof result.summary==="string")document.getElementById("resumeSummary").value=result.summary.slice(0,1500);if(typeof result.educationDetails==="string")document.getElementById("resumeEducationDetails").value=result.educationDetails.slice(0,200);if(typeof result.jobDetails==="string")document.getElementById("resumeJobDetails").value=result.jobDetails.slice(0,1200);if(typeof result.skills==="string")document.getElementById("resumeSkills").value=result.skills.slice(0,1000);updateResumePreview();resumeStatus.textContent="Resume wording improved. Please check the updated details."}catch(e){resumeStatus.textContent="Error: "+e.message}finally{setResumeBusy(false,button,label)}});
+document.getElementById("generateCoverLetter").addEventListener("click",async()=>{if(resumeBusy)return;if(!requireResumeName())return;const job=document.getElementById("coverJobTitle").value.trim(),company=document.getElementById("coverCompany").value.trim(),description=document.getElementById("coverJobDescription").value.trim();if(!job){resumeStatus.textContent="Please enter the job title for your cover letter.";document.getElementById("coverJobTitle").focus();return}const button=document.getElementById("generateCoverLetter"),label="Generate Cover Letter";setResumeBusy(true,button,label);resumeStatus.textContent="AI is preparing your cover letter...";try{const answer=await callResumeAI(`Write a professional, clear cover letter for this applicant. Target job: ${job}. Company: ${company||"Not specified"}. Job description: ${description.slice(0,850)||"Not supplied"}. Use only the applicant's real information below. Never claim experience, skills, education, achievements or qualifications not supplied. If experience is missing, emphasize genuine transferable skills and willingness to learn without pretending they have worked before. Do not invent an address or date. Return only the letter text, approximately 180 to 250 words.\n${resumeFacts()}`);coverLetterText=answer;const preview=document.getElementById("coverLetterPreview");preview.textContent=answer;preview.style.display="block";resumeStatus.textContent="Cover letter generated. Review it before sending.";preview.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){resumeStatus.textContent="Error: "+e.message}finally{setResumeBusy(false,button,label)}});
+document.getElementById("copyCoverLetter").addEventListener("click",async()=>{if(!coverLetterText){resumeStatus.textContent="Generate a cover letter first.";return}try{await navigator.clipboard.writeText(coverLetterText);resumeStatus.textContent="Cover letter copied!"}catch(e){resumeStatus.textContent="Copy unavailable in this browser."}});
+document.getElementById("downloadCoverLetter").addEventListener("click",()=>{if(!coverLetterText){resumeStatus.textContent="Generate a cover letter first.";return}downloadText(coverLetterText,"FutureMindNova-Cover-Letter.txt");resumeStatus.textContent="Cover letter downloaded."});
+document.getElementById("resumeBack").addEventListener("click",()=>{if(resumeBusy)return;closeResume();selectedTool=currentSession()?.tool||"Study Assistant";updateToolButtons();renderChat()});
+
+/* MENU AND HISTORY */
+const sideMenu=document.getElementById("sideMenu"),menuToggle=document.getElementById("menuToggle"),menuBackdrop=document.getElementById("menuBackdrop");
+function openMenu(){sideMenu.classList.add("open");menuBackdrop.classList.add("open");menuToggle.setAttribute("aria-expanded","true")}
+function closeMenu(){sideMenu.classList.remove("open");menuBackdrop.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}
+menuToggle.addEventListener("click",()=>sideMenu.classList.contains("open")?closeMenu():openMenu());menuBackdrop.addEventListener("click",closeMenu);
+const modalBackdrop=document.getElementById("modalBackdrop"),modalContent=document.getElementById("modalContent");
+function showModal(html){modalContent.innerHTML=html;modalBackdrop.classList.add("open");closeMenu()}
+function closeModal(){modalBackdrop.classList.remove("open")}
+document.getElementById("modalClose").addEventListener("click",closeModal);
+modalBackdrop.addEventListener("click",e=>{if(e.target===modalBackdrop)closeModal()});
+function showHistory(query=""){const q=query.trim().toLowerCase(),found=sessions.filter(s=>(s.title||"New conversation").toLowerCase().includes(q)||s.messages.some(m=>(m.text||"").toLowerCase().includes(q)));let html='<h2>Chat History</h2><p>Your saved conversations are stored in this browser.</p><div class="history-list">';if(!found.length)html+="<p>No matching conversations found.</p>";found.forEach(s=>{html+=`<button class="history-entry" data-chat-id="${escapeHTML(s.id)}">${escapeHTML(s.title||"New conversation")}<small>${escapeHTML(s.tool||"Assistant")} · ${escapeHTML(formatTime(s.updated))} · ${s.messages.length} messages</small></button>`});html+="</div>";showModal(html);modalContent.querySelectorAll("[data-chat-id]").forEach(b=>b.addEventListener("click",()=>switchChat(b.dataset.chatId)))}
+searchInput.addEventListener("input",()=>{if(searchInput.value.trim())showHistory(searchInput.value);else if(modalBackdrop.classList.contains("open"))closeModal()});
+document.getElementById("menuNew").addEventListener("click",newChat);
+document.getElementById("menuHistory").addEventListener("click",()=>showHistory());
+document.getElementById("menuSettings").addEventListener("click",()=>showModal('<h2>Settings</h2><p>FutureMindNova AI saves chat history and resume information in this browser.</p>'));
+document.getElementById("menuHelp").addEventListener("click",()=>showModal('<h2>Help &amp; Support</h2><p><b>How to use:</b> Choose Study Assistant, Content Creator, Business Assistant, PDF Genius, Presentation Maker or Resume Builder.</p><p>PDF Genius can summarize, create study notes and answer questions about PDFs.</p><p>Presentation Maker creates editable slides and exports PowerPoint or PDF.</p><p>Resume Builder can create and improve a resume, generate a cover letter, and export your work.</p><p>Press Enter to send messages. Use Chat History to reopen saved conversations.</p>'));
+document.getElementById("menuAbout").addEventListener("click",()=>showModal('<h2>About FutureMindNova AI</h2><p>FutureMindNova AI is a smart assistant designed to help with learning, content creation, business tasks, PDF documents, presentations and resumes.</p><p>Your Smart AI Assistant.</p>'));
+document.getElementById("menuLogout").addEventListener("click",()=>showModal('<h2>Logout</h2><p>There is no account sign-in system connected yet, so logout is not available. Your saved conversations remain in this browser.</p>'));
+document.querySelectorAll(".tool-card").forEach(b=>b.addEventListener("click",()=>chooseTool(b.dataset.tool)));
+document.getElementById("sendButton").addEventListener("click",showMessage);
+question.addEventListener("input",resizeTextarea);
+question.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();showMessage()}});
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-resume","print-presentation"));
+loadChats();
+</script>
+</body>
+</html>

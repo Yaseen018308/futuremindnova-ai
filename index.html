@@ -5,32 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#020914">
 <title>FutureMindNova AI</title>
+
+<!-- Free browser library for PowerPoint export -->
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
 <style>
 :root{--cyan:#8ceaff;--blue:#35bfff;--ice:#d9f8ff;--text:#eaf7ff;--muted:#9eb9cb;--glass:rgba(4,18,32,.68);--line:rgba(161,226,255,.58);--glow:0 0 9px #70dfff,0 0 25px rgba(48,174,255,.5)}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:rgba(75,180,235,.65) rgba(3,16,29,.35)}
 *::-webkit-scrollbar{width:7px;height:7px}
 *::-webkit-scrollbar-track{background:rgba(3,16,29,.35);border-radius:10px}
 *::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#48bfff,#176b9d);border-radius:10px;border:1px solid rgba(160,230,255,.25)}
-*::-webkit-scrollbar-thumb:hover{background:#80dcff}
 html{min-height:100%;scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:var(--text);font-family:Arial,Helvetica,sans-serif;background:#020711;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 48%,rgba(18,74,119,.38),transparent 48%),radial-gradient(ellipse at 12% 80%,rgba(12,78,126,.26),transparent 36%),linear-gradient(135deg,#02060d 0%,#071522 48%,#01050b 100%)}
-body:after{content:"";position:fixed;inset:-5%;z-index:-2;opacity:.88;background-image:linear-gradient(33deg,transparent 48.8%,rgba(139,218,255,.17) 49%,transparent 49.25%),linear-gradient(147deg,transparent 48.8%,rgba(139,218,255,.14) 49%,transparent 49.25%),linear-gradient(80deg,transparent 49.2%,rgba(173,226,255,.10) 49.4%,transparent 49.7%),linear-gradient(12deg,transparent 49%,rgba(126,206,255,.12) 49.2%,transparent 49.5%),conic-gradient(from 40deg at 12% 22%,rgba(73,151,204,.18),transparent 18%,rgba(160,221,255,.10) 30%,transparent 52%),conic-gradient(from 190deg at 80% 74%,rgba(82,170,225,.18),transparent 22%,rgba(159,222,255,.09) 40%,transparent 65%);background-size:100% 100%;pointer-events:none}
+body:after{content:"";position:fixed;inset:-5%;z-index:-2;opacity:.88;background-image:linear-gradient(33deg,transparent 48.8%,rgba(139,218,255,.17) 49%,transparent 49.25%),linear-gradient(147deg,transparent 48.8%,rgba(139,218,255,.14) 49%,transparent 49.25%),linear-gradient(80deg,transparent 49.2%,rgba(173,226,255,.10) 49.4%,transparent 49.7%),linear-gradient(12deg,transparent 49%,rgba(126,206,255,.12) 49.2%,transparent 49.5%),conic-gradient(from 40deg at 12% 22%,rgba(73,151,204,.18),transparent 18%,rgba(160,221,255,.10) 30%,transparent 52%),conic-gradient(from 190deg at 80% 74%,rgba(82,170,225,.18),transparent 22%,rgba(159,222,255,.09) 40%,transparent 65%);pointer-events:none}
 .crystal-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 8% 24%,rgba(93,204,255,.22),transparent 2px),radial-gradient(circle at 67% 18%,rgba(118,219,255,.42),transparent 4px),radial-gradient(circle at 90% 57%,rgba(100,210,255,.28),transparent 3px),radial-gradient(circle at 22% 79%,rgba(96,205,255,.24),transparent 3px)}
 .topbar{height:112px;padding:17px 3.2%;display:grid;grid-template-columns:minmax(260px,1fr) minmax(240px,440px) 64px;align-items:center;gap:24px;position:relative;z-index:5}
 .brand{display:flex;align-items:center;gap:18px;min-width:0}.brain-logo{width:92px;height:92px;filter:drop-shadow(0 0 9px #66d9ff);flex:none}.brand-name{font-size:clamp(22px,2.7vw,36px);font-weight:700;letter-spacing:-1px;white-space:nowrap;text-shadow:0 0 15px rgba(121,220,255,.35)}.brand-name span{color:#72eaff}.brand-sub{color:#c1d9e9;font-size:16px;margin-top:5px}
 .search-wrap{height:58px;border:1.5px solid var(--line);border-radius:40px;background:linear-gradient(110deg,rgba(5,20,34,.88),rgba(14,37,55,.54));box-shadow:inset 0 0 15px rgba(110,202,255,.12),0 0 12px rgba(87,197,255,.14);display:flex;align-items:center;padding:0 20px;gap:13px}.search-wrap svg{width:23px;flex:none;color:#bcefff}.search-wrap input{width:100%;border:0;outline:0;background:transparent;color:white;font-size:16px}.search-wrap input::placeholder{color:#9cb5c7}
 .menu-toggle{width:58px;height:58px;border-radius:50%;border:1.5px solid #9ceaff;background:rgba(2,15,27,.65);color:#e5faff;box-shadow:var(--glow);display:grid;place-items:center;cursor:pointer}.menu-toggle svg{width:29px;height:29px}
 main{width:min(1250px,94%);margin:0 auto;padding:14px 0 125px}
-.welcome{text-align:center;margin:8px auto 32px}.hero-diamond{width:112px;height:92px;margin:0 auto 2px;filter:drop-shadow(0 0 12px rgba(98,205,255,.85))}.welcome h1{font-family:Georgia,serif;font-size:clamp(43px,6vw,72px);font-weight:600;letter-spacing:1px;margin:0;background:linear-gradient(180deg,#fff 5%,#bfeaff 34%,#fff 52%,#77bce3 74%,#f2fdff 95%);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 0 18px rgba(112,210,255,.25)}.welcome p{font-size:clamp(17px,2vw,25px);margin:5px 0 0;color:#d8f2ff}.ornament{width:min(360px,65%);height:15px;margin:15px auto 0;display:flex;align-items:center;gap:10px}.ornament:before,.ornament:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#a9eaff,transparent);box-shadow:0 0 7px #6bd8ff}.ornament span{width:11px;height:11px;transform:rotate(45deg);border:1px solid #d8f8ff;background:linear-gradient(135deg,#fff,#4da8d9);box-shadow:var(--glow)}
-.tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:26px auto 36px}
-.tool-card{position:relative;min-height:220px;border:1px solid rgba(164,226,255,.72);border-radius:24px;background:linear-gradient(145deg,rgba(13,43,66,.78),rgba(3,13,25,.78) 55%,rgba(13,46,69,.72));color:#e9f9ff;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 12px;box-shadow:inset 0 0 22px rgba(116,207,255,.12),0 0 12px rgba(70,184,255,.18);transition:transform .22s,border-color .22s,box-shadow .22s}
+.welcome{text-align:center;margin:8px auto 32px}.hero-diamond{width:112px;height:92px;margin:0 auto 2px;filter:drop-shadow(0 0 12px rgba(98,205,255,.85))}.welcome h1{font-family:Georgia,serif;font-size:clamp(43px,6vw,72px);font-weight:600;letter-spacing:1px;margin:0;background:linear-gradient(180deg,#fff 5%,#bfeaff 34%,#fff 52%,#77bce3 74%,#f2fdff 95%);color:transparent;background-clip:text;-webkit-background-clip:text}.welcome p{font-size:clamp(17px,2vw,25px);margin:5px 0 0;color:#d8f2ff}.ornament{width:min(360px,65%);height:15px;margin:15px auto 0;display:flex;align-items:center;gap:10px}.ornament:before,.ornament:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#a9eaff,transparent);box-shadow:0 0 7px #6bd8ff}.ornament span{width:11px;height:11px;transform:rotate(45deg);border:1px solid #d8f8ff;background:linear-gradient(135deg,#fff,#4da8d9);box-shadow:var(--glow)}
+.tool-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:26px auto 36px}
+.tool-card{position:relative;min-height:190px;border:1px solid rgba(164,226,255,.72);border-radius:24px;background:linear-gradient(145deg,rgba(13,43,66,.78),rgba(3,13,25,.78) 55%,rgba(13,46,69,.72));color:#e9f9ff;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 12px;box-shadow:inset 0 0 22px rgba(116,207,255,.12),0 0 12px rgba(70,184,255,.18);transition:transform .22s,border-color .22s,box-shadow .22s}
 .tool-card:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 12%,rgba(177,232,255,.14) 12.3%,transparent 13%),linear-gradient(35deg,transparent 27%,rgba(142,218,255,.11) 27.3%,transparent 27.7%),linear-gradient(155deg,transparent 73%,rgba(153,225,255,.15) 73.3%,transparent 73.7%);pointer-events:none}
 .tool-card:after{content:"";position:absolute;inset:5px;border:1px solid rgba(205,242,255,.23);border-radius:19px;pointer-events:none}
 .tool-card:hover,.tool-card.active{transform:translateY(-5px);border-color:#d6f7ff;box-shadow:inset 0 0 28px rgba(108,207,255,.2),0 0 10px #8ceaff,0 0 28px rgba(43,170,255,.48)}
 .tool-card.active{background:linear-gradient(145deg,rgba(22,76,111,.82),rgba(4,20,37,.84) 60%,rgba(20,68,99,.8))}
-.tool-icon{width:72px;height:68px;filter:drop-shadow(0 0 9px rgba(95,205,255,.75));position:relative;z-index:1}
-.tool-card strong{font-family:Georgia,serif;font-size:clamp(17px,1.7vw,24px);line-height:1.18;text-shadow:0 0 12px rgba(144,220,255,.32);position:relative;z-index:1}
+.tool-icon{width:65px;height:62px;filter:drop-shadow(0 0 9px rgba(95,205,255,.75));position:relative;z-index:1}
+.tool-card strong{font-family:Georgia,serif;font-size:clamp(15px,1.5vw,21px);line-height:1.18;text-shadow:0 0 12px rgba(144,220,255,.32);position:relative;z-index:1}
 .tool-card .arrow{position:absolute;right:15px;bottom:15px;width:32px;height:32px;border:2px solid #a9edff;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#dffaff;box-shadow:0 0 10px rgba(97,210,255,.7);z-index:1}
 .chat-panel{display:none;width:min(1000px,100%);margin:28px auto 0;border:1px solid rgba(162,225,255,.55);border-radius:20px;background:rgba(2,14,26,.78);box-shadow:0 0 22px rgba(64,180,255,.18);overflow:hidden}
 .chat-panel.visible{display:block}
@@ -64,7 +67,7 @@ main{width:min(1250px,94%);margin:0 auto;padding:14px 0 125px}
 .spinner{width:17px;height:17px;border:2px solid #42647c;border-top-color:#a5edff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* PDF Genius */
+/* PDF GENIUS */
 #pdfPanel{width:min(1000px,100%);margin:28px auto 0;border:1px solid rgba(162,225,255,.65);border-radius:20px;background:rgba(2,14,26,.86);box-shadow:0 0 25px rgba(64,180,255,.22);overflow:hidden}
 .pdf-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(153,221,255,.2)}
 .pdf-heading h2{margin:0;color:#dff8ff}
@@ -90,10 +93,36 @@ main{width:min(1250px,94%);margin:0 auto;padding:14px 0 125px}
 #pdfResult li{margin:5px 0}
 .pdf-result-title{color:#9feaff;font-size:13px;font-weight:bold;margin-bottom:10px}
 #pdfResult .copy-answer{display:block}
+
+/* PRESENTATION MAKER */
+#presentationPanel{width:min(1100px,100%);margin:28px auto 0;border:1px solid rgba(162,225,255,.65);border-radius:20px;background:rgba(2,14,26,.9);box-shadow:0 0 25px rgba(64,180,255,.22);overflow:hidden}
+.presentation-form{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.presentation-form label{display:block;color:#c8edff;font-size:14px;margin-bottom:7px}
+.presentation-form input,.presentation-form select,.presentation-form textarea,.slide-editor textarea{width:100%;padding:12px;border:1px solid rgba(140,234,255,.55);border-radius:10px;background:#061a2b;color:#fff;font:15px Arial;outline:none}
+.presentation-form textarea{min-height:90px;resize:vertical}
+.presentation-form .full{grid-column:1/-1}
+.presentation-form select option{background:#061a2b;color:white}
+.presentation-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.primary-action,.secondary-action{padding:12px 17px;border:1px solid #a5eaff;border-radius:10px;background:linear-gradient(120deg,#168ac0,#12517c);color:white;font-weight:bold;cursor:pointer}
+.secondary-action{background:rgba(17,72,105,.8)}
+.primary-action:disabled,.secondary-action:disabled{opacity:.5;cursor:wait}
+#presentationStatus{padding:0 22px 18px;color:#bfeaff;font-size:13px}
+#slideResults{padding:0 22px 24px}
+.slide-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.slide-toolbar h3{margin:0;color:#d9f8ff}
+.slide-list{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.slide-card{border:1px solid rgba(140,234,255,.42);border-radius:13px;background:linear-gradient(145deg,rgba(13,43,66,.8),rgba(3,13,25,.9));padding:15px;min-width:0}
+.slide-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#9feaff;font-size:13px}
+.slide-card h3{font-size:17px;color:#e5f8ff;margin:0 0 10px}
+.slide-card p{color:#d2e9f5;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.slide-editor textarea{min-height:145px;resize:vertical;line-height:1.5}
+.slide-editor label{display:block;color:#a9d8ef;font-size:12px;margin:9px 0 5px}
+.slide-count{color:#9db9cb;font-size:12px}
+.presentation-help{padding:0 22px 20px;color:#8faec2;font-size:12px;line-height:1.5}
 .footer{text-align:center;color:#a8c6d8;font-size:13px;padding:24px 12px 12px}
 .footer .tiny-diamond{display:inline-block;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#fff,#54bce9);margin:0 10px;box-shadow:0 0 8px #7bdfff}
 
-/* Side navigation */
+/* SIDE MENU AND MODAL */
 .menu-backdrop{position:fixed;inset:0;background:rgba(0,5,12,.5);z-index:19;opacity:0;pointer-events:none;transition:opacity .2s}
 .menu-backdrop.open{opacity:1;pointer-events:auto}
 .side-menu{position:fixed;z-index:20;right:18px;top:94px;width:min(330px,calc(100vw - 36px));padding:15px;border:1px solid rgba(164,230,255,.75);border-radius:20px;background:linear-gradient(145deg,rgba(5,26,43,.97),rgba(2,10,20,.97));box-shadow:0 0 18px rgba(79,191,255,.35),inset 0 0 22px rgba(100,198,255,.09);transform:translateY(-10px) scale(.98);opacity:0;pointer-events:none;transition:.2s}
@@ -116,7 +145,7 @@ main{width:min(1250px,94%);margin:0 auto;padding:14px 0 125px}
 .history-entry{display:block;width:100%;text-align:left;padding:11px;margin:6px 0;border:1px solid rgba(141,216,255,.25);border-radius:9px;background:rgba(13,47,69,.65);color:#eaf8ff;cursor:pointer}
 .history-entry small{display:block;color:#9ebaca;margin-top:4px}
 .modal-close{float:right}
-@media(max-width:900px){.tool-grid{gap:12px}.tool-card{min-height:190px}}
+@media(max-width:1050px){.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
 .topbar{height:auto;min-height:88px;padding:12px 14px;grid-template-columns:1fr 52px;gap:10px}
 .brand{gap:10px}.brain-logo{width:62px;height:62px}
@@ -131,56 +160,76 @@ main{width:94%;padding-top:10px}
 .welcome h1{font-size:clamp(36px,10vw,53px)}
 .welcome p{font-size:16px}
 .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px auto 25px}
-.tool-card{min-height:155px;padding:14px 5px;border-radius:17px;gap:7px}
-.tool-icon{width:57px;height:54px}
+.tool-card{min-height:145px;padding:14px 5px;border-radius:17px;gap:7px}
+.tool-icon{width:53px;height:51px}
 .tool-card strong{font-size:clamp(14px,3.7vw,19px)}
 .tool-card .arrow{width:26px;height:26px;font-size:17px;right:8px;bottom:9px}
 .composer{margin-top:20px;padding:5px 6px 5px 13px;gap:8px}
 .composer textarea{font-size:14px}
 .send-button{width:48px;height:48px;font-size:23px}
 .composer-icon{width:24px}
-.chat-panel,#pdfPanel{margin-top:20px}
+.chat-panel,#pdfPanel,#presentationPanel{margin-top:20px}
 #chat{padding:14px;max-height:44vh}
 .footer{padding-top:19px}
 .pdf-content{padding:15px}
 .pdf-heading{padding:14px}
 .pdf-action{font-size:12px;padding:12px 3px}
+.presentation-form{grid-template-columns:1fr;padding:15px}
+.presentation-form .full{grid-column:auto}
+.slide-list{grid-template-columns:1fr}
+#slideResults{padding:0 15px 18px}
+#presentationStatus{padding:0 15px 15px}
+.presentation-help{padding:0 15px 15px}
 }
 @media(max-width:390px){
 .tool-grid{gap:7px}
-.tool-card{min-height:140px}
+.tool-card{min-height:135px}
 .tool-card strong{font-size:13px}
-.tool-icon{width:49px;height:48px}
+.tool-icon{width:47px;height:46px}
 .brand-name{font-size:18px}
 .pdf-actions{gap:6px}
 }
+@media print{
+body{background:white!important;color:#111!important}
+body:before,body:after,.crystal-glow,header,main>.welcome,main>.tool-grid,.composer,.hint,.footer,.pdf-panel,.menu-backdrop,.side-menu,.modal-backdrop,.pdf-back,#presentationForm,#presentationStatus,.slide-toolbar button,.slide-editor{display:none!important}
+main{width:100%;padding:0;margin:0}
+#presentationPanel{display:block!important;width:100%;border:0;background:white;box-shadow:none;margin:0}
+#presentationPanel .pdf-heading{display:none}
+#slideResults{padding:0}
+.slide-list{display:block}
+.slide-card{page-break-after:always;break-after:page;border:1px solid #bbb;background:white;color:#111;margin:0 0 20px;min-height:90vh;padding:35px}
+.slide-card h3,.slide-card p,.slide-card-top{color:#111!important}
+}
 </style>
 </head>
+
 <body>
 <div class="crystal-glow"></div>
+
 <header class="topbar">
   <div class="brand">
-    <svg class="brain-logo" viewBox="0 0 100 100" fill="none" aria-label="FutureMindNova brain logo"><path d="M48 17C37 5 20 13 21 27 8 29 7 45 16 52 7 64 16 79 29 78 34 91 47 88 49 77V20M52 17C63 5 80 13 79 27 92 29 93 45 84 52 93 64 84 79 71 78 66 91 53 88 51 77V20" stroke="#D8F6FF" stroke-width="3.2" stroke-linecap="round"/><path d="M48 23C39 18 33 26 38 34 27 34 25 44 33 49 25 56 31 67 41 65 39 74 45 77 49 73M52 23C61 18 67 26 62 34 73 34 75 44 67 49 75 56 69 67 59 65 61 74 55 77 51 73M50 13V87M28 29l9 7m-18 9 13 3m-9 19 12-5m-1 19 9-9m40-43-9 7m18 9-13 3m9 19-12-5m1 19-9-9" stroke="#B9EEFF" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="50" r="46" stroke="#78DFFF" stroke-opacity=".38"/></svg>
+    <svg class="brain-logo" viewBox="0 0 100 100" fill="none" aria-label="FutureMindNova brain logo"><path d="M48 17C37 5 20 13 21 27 8 29 7 45 16 52 7 64 16 79 29 78 34 91 47 88 49 77V20M52 17C63 5 80 13 79 27 92 29 93 45 84 52 93 64 84 79 71 78 66 91 53 88 51 77V20" stroke="#D8F6FF" stroke-width="3.2" stroke-linecap="round"/><path d="M48 23C39 18 33 26 38 34 27 34 25 44 33 49 25 56 31 67 41 65 39 74 45 77 49 73M52 23C61 18 67 26 62 34 73 34 75 44 67 49 75 56 69 67 59 65 61 74 55 77 51 73M50 13V87" stroke="#B9EEFF" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="50" r="46" stroke="#78DFFF" stroke-opacity=".38"/></svg>
     <div><div class="brand-name">FutureMindNova <span>AI</span></div><div class="brand-sub">Your Smart AI Assistant</div></div>
   </div>
   <label class="search-wrap" aria-label="Search conversations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg><input id="searchInput" type="search" placeholder="Search conversations..."></label>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </header>
+
 <div class="menu-backdrop" id="menuBackdrop"></div>
 <nav class="side-menu" id="sideMenu" aria-label="Main menu">
-  <div class="menu-brand"><svg class="brain-logo" viewBox="0 0 100 100" fill="none"><path d="M48 17C37 5 20 13 21 27 8 29 7 45 16 52 7 64 16 79 29 78 34 91 47 88 49 77V20M52 17C63 5 80 13 79 27 92 29 93 45 84 52 93 64 84 79 71 78 66 91 53 88 51 77V20M50 13V87" stroke="#C8F4FF" stroke-width="3" stroke-linecap="round"/></svg><div><b>FutureMindNova AI</b><small>Your Smart AI Assistant</small></div></div>
-  <button class="menu-item primary-menu" id="menuNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>New Conversation</button>
-  <button class="menu-item" id="menuHistory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/></svg>Chat History</button>
-  <button class="menu-item" id="menuSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></svg>Settings</button>
-  <button class="menu-item" id="menuHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.2 1.1-1.9 1.4-1.9 3.3M12 17.5v.1"/></svg>Help &amp; Support</button>
+  <div class="menu-brand"><div><b>FutureMindNova AI</b><small>Your Smart AI Assistant</small></div></div>
+  <button class="menu-item primary-menu" id="menuNew">＋ New Conversation</button>
+  <button class="menu-item" id="menuHistory">◷ Chat History</button>
+  <button class="menu-item" id="menuSettings">⚙ Settings</button>
+  <button class="menu-item" id="menuHelp">? Help &amp; Support</button>
   <div class="menu-separator"></div>
-  <button class="menu-item" id="menuAbout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>About Us</button>
-  <button class="menu-item" id="menuLogout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>Logout</button>
+  <button class="menu-item" id="menuAbout">ⓘ About Us</button>
+  <button class="menu-item" id="menuLogout">↪ Logout</button>
 </nav>
 
 <main>
   <section class="welcome">
-    <svg class="hero-diamond" viewBox="0 0 120 95" fill="none"><path d="M8 31 28 8h64l20 23-52 57L8 31Z" fill="url(#dg)" stroke="#E5FAFF" stroke-width="2.5"/><path d="M8 31h104M28 8l12 23 20 57 20-57L92 8M40 31 60 8l20 23" stroke="#E8FAFF" stroke-width="1.6"/><path d="M28 8 40 31 8 31 28 8Zm64 0L80 31h32L92 8ZM40 31h40L60 88 40 31Z" fill="#8BDFFF" fill-opacity=".3"/><defs><linearGradient id="dg" x1="20" y1="5" x2="100" y2="85"><stop stop-color="#fff"/><stop offset=".35" stop-color="#7BCFFF"/><stop offset=".62" stop-color="#E9FBFF"/><stop offset="1" stop-color="#247DB5"/></linearGradient></defs></svg>
+    <svg class="hero-diamond" viewBox="0 0 120 95" fill="none"><path d="M8 31 28 8h64l20 23-52 57L8 31Z" fill="url(#dg)" stroke="#E5FAFF" stroke-width="2.5"/><path d="M8 31h104M28 8l12 23 20 57 20-57L92 8M40 31 60 8l20 23" stroke="#E8FAFF" stroke-width="1.6"/><defs><linearGradient id="dg" x1="20" y1="5" x2="100" y2="85"><stop stop-color="#fff"/><stop offset=".35" stop-color="#7BCFFF"/><stop offset=".62" stop-color="#E9FBFF"/><stop offset="1" stop-color="#247DB5"/></linearGradient></defs></svg>
     <h1>Welcome Back!</h1>
     <p>Ask anything, get smart answers ✨</p>
     <div class="ornament"><span></span></div>
@@ -188,20 +237,24 @@ main{width:94%;padding-top:10px}
 
   <section class="tool-grid" aria-label="Choose an assistant">
     <button class="tool-card active" data-tool="Study Assistant">
-      <svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M7 25 44 7l38 18-38 19L7 25Z" fill="url(#gem)" stroke="#E9FBFF" stroke-width="2"/><path d="M19 34v18c16 13 38 13 53 0V34L45 48 19 34Z" fill="#6BB9E5" stroke="#DFF8FF" stroke-width="2"/><path d="m78 28 5 3v24h-5z" fill="#E4F8FF"/><path d="M82 54c-8 5-8 13 0 17 8-4 8-12 0-17Z" fill="#A9E8FF" stroke="#EAFBFF"/></svg>
+      <svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M7 25 44 7l38 18-38 19L7 25Z" fill="#65bde8" stroke="#E9FBFF" stroke-width="2"/><path d="M19 34v18c16 13 38 13 53 0V34L45 48 19 34Z" fill="#6BB9E5" stroke="#DFF8FF" stroke-width="2"/></svg>
       <strong>Study<br>Assistant</strong><span class="arrow">›</span>
     </button>
     <button class="tool-card" data-tool="Content Creator">
-      <svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="m19 59 8-21L61 7l19 19-34 32-22 8-5-7Z" fill="url(#gem)" stroke="#E8FAFF" stroke-width="2"/><path d="m27 38 19 19M61 7l19 19M18 59l-4 13 14-5" stroke="#DDF8FF" stroke-width="2"/><path d="m35 31 19 19 7-7-19-19-7 7Z" fill="#5ABBEA"/></svg>
+      <svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="m19 59 8-21L61 7l19 19-34 32-22 8-5-7Z" fill="#65bde8" stroke="#E8FAFF" stroke-width="2"/><path d="m27 38 19 19M61 7l19 19" stroke="#DDF8FF" stroke-width="2"/></svg>
       <strong>Content<br>Creator</strong><span class="arrow">›</span>
     </button>
     <button class="tool-card" data-tool="Business Assistant">
-      <svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M10 25h70v43H10z" fill="url(#gem)" stroke="#E9FBFF" stroke-width="2"/><path d="M32 25V14h26v11M10 40h70M39 38h12v8H39z" stroke="#E9FBFF" stroke-width="2"/><path d="m10 25 35 20 35-20" stroke="#E8FAFF" stroke-width="1.5"/><path d="M10 25h70v43H10z" fill="#6FC9F3" fill-opacity=".18"/></svg>
+      <svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M10 25h70v43H10z" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M32 25V14h26v11M10 40h70M39 38h12v8H39z" stroke="#E9FBFF" stroke-width="2"/></svg>
       <strong>Business<br>Assistant</strong><span class="arrow">›</span>
     </button>
     <button class="tool-card" data-tool="PDF Genius">
-      <svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M22 7h34l16 16v50H22z" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M56 7v17h16" stroke="#E9FBFF" stroke-width="2"/><path d="M32 38h30M32 47h30M32 56h22" stroke="#E9FBFF" stroke-width="3" stroke-linecap="round"/><path d="M31 64h31" stroke="#8ceaff" stroke-width="2"/></svg>
+      <svg class="tool-icon" viewBox="0 0 90 80" fill="none"><path d="M22 7h34l16 16v50H22z" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M56 7v17h16M32 38h30M32 47h30M32 56h22" stroke="#E9FBFF" stroke-width="3" stroke-linecap="round"/></svg>
       <strong>PDF<br>Genius</strong><span class="arrow">›</span>
+    </button>
+    <button class="tool-card" data-tool="Presentation Maker">
+      <svg class="tool-icon" viewBox="0 0 90 80" fill="none"><rect x="9" y="9" width="72" height="48" rx="5" fill="#398fbd" stroke="#E9FBFF" stroke-width="2"/><path d="M45 57v12M29 69h32M22 22h46M22 32h28M22 42h38" stroke="#E9FBFF" stroke-width="3" stroke-linecap="round"/><path d="m61 42 7 7 12-15" stroke="#C9F5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <strong>Presentation<br>Maker</strong><span class="arrow">›</span>
     </button>
   </section>
 
@@ -210,30 +263,68 @@ main{width:94%;padding-top:10px}
     <div id="chat" aria-live="polite"><div class="welcome-chat"><h2>Welcome to FutureMindNova AI</h2><p>Choose an assistant and ask your first question.</p></div></div>
   </section>
 
+  <!-- PDF GENIUS -->
   <section class="chat-panel" id="pdfPanel">
-    <div class="pdf-heading">
-      <div><h2>PDF Genius</h2><p>Upload a PDF and let AI understand it for you.</p></div>
-      <button class="pdf-back" id="pdfBack">← Back</button>
-    </div>
+    <div class="pdf-heading"><div><h2>PDF Genius</h2><p>Upload a PDF and let AI understand it for you.</p></div><button class="pdf-back" id="pdfBack">← Back</button></div>
     <div class="pdf-content">
-      <label class="pdf-upload" for="pdfFile">
-        <strong>📄 Choose your PDF file</strong>
-        <span>Tap here to select a PDF document · Maximum size: 5 MB</span>
-      </label>
+      <label class="pdf-upload" for="pdfFile"><strong>📄 Choose your PDF file</strong><span>Tap here to select a PDF document · Maximum size: 5 MB</span></label>
       <input type="file" id="pdfFile" accept=".pdf,application/pdf">
       <p id="pdfFileName">No PDF selected</p>
-
       <div class="pdf-actions">
         <button class="pdf-action" data-action="summary">Summarize</button>
         <button class="pdf-action" data-action="notes">Study Notes</button>
         <button class="pdf-action" data-action="ask">Ask PDF</button>
       </div>
-
       <textarea id="pdfQuestion" placeholder="Ask a question about your PDF..."></textarea>
       <button id="pdfSubmit">Ask Question</button>
       <div id="pdfStatus" aria-live="polite"></div>
       <div id="pdfResult"></div>
     </div>
+  </section>
+
+  <!-- PRESENTATION MAKER -->
+  <section class="chat-panel" id="presentationPanel">
+    <div class="pdf-heading">
+      <div><h2>Presentation Maker</h2><p>Create, edit and download AI-powered presentations.</p></div>
+      <button class="pdf-back" id="presentationBack">← Back</button>
+    </div>
+
+    <div class="presentation-form" id="presentationForm">
+      <div class="full">
+        <label for="presentationTopic">Presentation topic</label>
+        <input id="presentationTopic" maxlength="180" placeholder="Example: The importance of artificial intelligence">
+      </div>
+      <div>
+        <label for="slideCount">Number of slides</label>
+        <select id="slideCount">
+          <option value="5">5 slides</option>
+          <option value="8" selected>8 slides</option>
+          <option value="10">10 slides</option>
+          <option value="15">15 slides</option>
+        </select>
+      </div>
+      <div>
+        <label for="slideStyle">Presentation style</label>
+        <select id="slideStyle">
+          <option value="Professional">Professional</option>
+          <option value="Minimal">Minimal and clean</option>
+          <option value="Creative">Creative and engaging</option>
+          <option value="Educational">Educational</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="presentationAudience">Who is this presentation for? (optional)</label>
+        <input id="presentationAudience" maxlength="120" placeholder="Example: College students, business owners, general audience">
+      </div>
+      <div class="full presentation-buttons">
+        <button class="primary-action" id="generatePresentation">✨ Generate Presentation</button>
+        <button class="secondary-action" id="clearPresentation">Clear</button>
+      </div>
+    </div>
+
+    <div id="presentationStatus" aria-live="polite"></div>
+    <div id="slideResults"></div>
+    <div class="presentation-help">Tip: Review AI-generated information before using your presentation. You can edit each slide before downloading.</div>
   </section>
 
   <div class="composer">
@@ -257,8 +348,9 @@ const API_URL="https://soft-snow-dda8.swatihamdan70.workers.dev/api/ask";
 const PDF_API_URL="https://soft-snow-dda8.swatihamdan70.workers.dev/api/pdf";
 const STORAGE_KEY="futuremindnova_chats_v2";
 
-let selectedTool="Study Assistant",sessions=[],currentChatId=null,isLoading=false,pdfBusy=false;
+let selectedTool="Study Assistant",sessions=[],currentChatId=null,isLoading=false,pdfBusy=false,presentationBusy=false;
 let selectedPdfAction="summary";
+let presentationSlides=[];
 
 const chat=document.getElementById("chat");
 const question=document.getElementById("question");
@@ -266,6 +358,7 @@ const sendButton=document.getElementById("sendButton");
 const searchInput=document.getElementById("searchInput");
 const chatPanel=document.getElementById("chatPanel");
 const pdfPanel=document.getElementById("pdfPanel");
+const presentationPanel=document.getElementById("presentationPanel");
 const pdfFile=document.getElementById("pdfFile");
 const pdfFileName=document.getElementById("pdfFileName");
 const pdfQuestion=document.getElementById("pdfQuestion");
@@ -278,7 +371,8 @@ const hint=document.querySelector(".hint");
 const descriptions={
   "Study Assistant":"Ask questions and learn step by step.",
   "Content Creator":"Create ideas, captions and written content.",
-  "Business Assistant":"Get help with business planning and tasks."
+  "Business Assistant":"Get help with business planning and tasks.",
+  "Presentation Maker":"Create professional presentations with AI."
 };
 
 function createId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
@@ -287,102 +381,84 @@ function saveChats(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(session
 
 function createSession(){
   const s={id:createId(),title:"New conversation",tool:selectedTool,messages:[],updated:Date.now()};
-  sessions.unshift(s);
-  currentChatId=s.id;
-  saveChats();
-  renderChat();
+  sessions.unshift(s);currentChatId=s.id;saveChats();renderChat();
 }
 
 function loadChats(){
-  try{
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-    sessions=Array.isArray(saved)?saved:[];
-  }catch(e){sessions=[]}
+  try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");sessions=Array.isArray(saved)?saved:[]}
+  catch(e){sessions=[]}
   sessions=sessions.filter(s=>s&&typeof s.id==="string"&&Array.isArray(s.messages));
-  if(sessions.length){
-    currentChatId=sessions[0].id;
-    selectedTool=sessions[0].tool||"Study Assistant";
-  }else createSession();
-  updateToolButtons();
-  renderChat();
+  if(sessions.length){currentChatId=sessions[0].id;selectedTool=sessions[0].tool||"Study Assistant"}
+  else createSession();
+  updateToolButtons();renderChat();
 }
 
 function newChat(){
-  if(isLoading||pdfBusy)return;
-  closePdfGenius();
-  createSession();
-  closeMenu();
-  question.value="";
-  resizeTextarea();
-  chatPanel.classList.add("visible");
-  question.focus();
+  if(isLoading||pdfBusy||presentationBusy)return;
+  closePdfGenius();closePresentation();
+  createSession();closeMenu();question.value="";resizeTextarea();chatPanel.classList.add("visible");question.focus();
 }
 
 function clearChat(){
   if(isLoading)return;
-  const s=currentSession();
-  if(!s)return;
-  s.messages=[];
-  s.title="New conversation";
-  s.updated=Date.now();
-  saveChats();
-  renderChat();
+  const s=currentSession();if(!s)return;
+  s.messages=[];s.title="New conversation";s.updated=Date.now();saveChats();renderChat();
 }
 
 function switchChat(id){
-  if(isLoading||pdfBusy)return;
-  const s=sessions.find(x=>x.id===id);
-  if(!s)return;
-  closePdfGenius();
-  currentChatId=id;
-  selectedTool=s.tool||"Study Assistant";
-  updateToolButtons();
-  renderChat();
-  closeModal();
-  chatPanel.classList.add("visible");
+  if(isLoading||pdfBusy||presentationBusy)return;
+  const s=sessions.find(x=>x.id===id);if(!s)return;
+  closePdfGenius();closePresentation();
+  currentChatId=id;selectedTool=s.tool||"Study Assistant";
+  updateToolButtons();renderChat();closeModal();chatPanel.classList.add("visible");
 }
 
 function openPdfGenius(){
-  if(isLoading||pdfBusy)return;
-  selectedTool="PDF Genius";
-  updateToolButtons();
-  chatPanel.classList.remove("visible");
-  pdfPanel.classList.add("visible");
-  composer.style.display="none";
-  hint.style.display="none";
-  closeMenu();
+  if(isLoading||pdfBusy||presentationBusy)return;
+  closePresentation();
+  selectedTool="PDF Genius";updateToolButtons();
+  chatPanel.classList.remove("visible");presentationPanel.classList.remove("visible");
+  pdfPanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu();
 }
 
 function closePdfGenius(){
   pdfPanel.classList.remove("visible");
-  composer.style.display="flex";
-  hint.style.display="block";
+  if(!presentationPanel.classList.contains("visible")){
+    composer.style.display="flex";hint.style.display="block";
+  }
+  chatPanel.classList.add("visible");
+}
+
+function openPresentation(){
+  if(isLoading||pdfBusy||presentationBusy)return;
+  closePdfGenius();
+  selectedTool="Presentation Maker";updateToolButtons();
+  chatPanel.classList.remove("visible");pdfPanel.classList.remove("visible");
+  presentationPanel.classList.add("visible");
+  composer.style.display="none";hint.style.display="none";closeMenu();
+}
+
+function closePresentation(){
+  presentationPanel.classList.remove("visible");
+  if(!pdfPanel.classList.contains("visible")){
+    composer.style.display="flex";hint.style.display="block";
+  }
   chatPanel.classList.add("visible");
 }
 
 function chooseTool(tool){
-  if(isLoading||pdfBusy)return;
-  if(tool==="PDF Genius"){
-    openPdfGenius();
-    return;
-  }
-  closePdfGenius();
+  if(isLoading||pdfBusy||presentationBusy)return;
+  if(tool==="PDF Genius"){openPdfGenius();return}
+  if(tool==="Presentation Maker"){openPresentation();return}
+  closePdfGenius();closePresentation();
   selectedTool=tool;
   const s=currentSession();
-  if(s){
-    s.tool=tool;
-    s.updated=Date.now();
-    saveChats();
-  }
-  updateToolButtons();
-  chatPanel.classList.add("visible");
-  renderChat();
+  if(s){s.tool=tool;s.updated=Date.now();saveChats()}
+  updateToolButtons();chatPanel.classList.add("visible");renderChat();
 }
 
 function updateToolButtons(){
-  document.querySelectorAll(".tool-card").forEach(b=>{
-    b.classList.toggle("active",b.dataset.tool===selectedTool);
-  });
+  document.querySelectorAll(".tool-card").forEach(b=>b.classList.toggle("active",b.dataset.tool===selectedTool));
   document.getElementById("toolTitle").textContent=selectedTool;
   document.getElementById("toolDescription").textContent=descriptions[selectedTool]||"How can I help you today?";
 }
@@ -392,11 +468,7 @@ function escapeHTML(v){
 }
 
 function formatInline(v){
-  return escapeHTML(v)
-    .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
-    .replace(/__(.+?)__/g,"<strong>$1</strong>")
-    .replace(/\*(.+?)\*/g,"<em>$1</em>")
-    .replace(/`(.+?)`/g,"<code>$1</code>");
+  return escapeHTML(v).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/`(.+?)`/g,"<code>$1</code>");
 }
 
 function formatAnswer(text){
@@ -404,162 +476,79 @@ function formatAnswer(text){
   let html="",list=null,first=true;
   function close(){if(list){html+=`</${list}>`;list=null}}
   for(const raw of lines){
-    const v=raw.trim();
-    if(!v)continue;
-    const h=v.match(/^#{1,3}\s+(.+)$/);
-    const n=v.match(/^\d+[.)]\s+(.+)$/);
-    const b=v.match(/^[-*•]\s+(.+)$/);
+    const v=raw.trim();if(!v)continue;
+    const h=v.match(/^#{1,3}\s+(.+)$/),n=v.match(/^\d+[.)]\s+(.+)$/),b=v.match(/^[-*•]\s+(.+)$/);
     if(h){close();html+=`<h2>${formatInline(h[1])}</h2>`}
-    else if(n){
-      if(list!=="ol"){close();html+="<ol>";list="ol"}
-      html+=`<li>${formatInline(n[1])}</li>`;
-    }else if(b){
-      if(list!=="ul"){close();html+="<ul>";list="ul"}
-      html+=`<li>${formatInline(b[1])}</li>`;
-    }else{
-      close();
-      html+=first&&v.length<100?`<h2>${formatInline(v)}</h2>`:`<p>${formatInline(v)}</p>`;
-    }
+    else if(n){if(list!=="ol"){close();html+="<ol>";list="ol"}html+=`<li>${formatInline(n[1])}</li>`}
+    else if(b){if(list!=="ul"){close();html+="<ul>";list="ul"}html+=`<li>${formatInline(b[1])}</li>`}
+    else{close();html+=first&&v.length<100?`<h2>${formatInline(v)}</h2>`:`<p>${formatInline(v)}</p>`}
     first=false;
   }
-  close();
-  return html;
+  close();return html;
 }
 
 function formatTime(t){
   if(!t)return"";
-  const d=new Date(t);
-  return Number.isNaN(d.getTime())?"":d.toLocaleString([],{dateStyle:"medium",timeStyle:"short"});
+  const d=new Date(t);return Number.isNaN(d.getTime())?"":d.toLocaleString([],{dateStyle:"medium",timeStyle:"short"});
 }
 
 function copyAnswer(text,button){
-  navigator.clipboard.writeText(text).then(()=>{
-    button.textContent="Copied!";
-    setTimeout(()=>button.textContent="Copy Answer",1500);
-  }).catch(()=>button.textContent="Copy unavailable");
+  navigator.clipboard.writeText(text).then(()=>{button.textContent="Copied!";setTimeout(()=>button.textContent="Copy Answer",1500)}).catch(()=>button.textContent="Copy unavailable");
 }
 
 function renderChat(){
   const s=currentSession();
-  if(!s||!s.messages.length){
-    chat.innerHTML='<div class="welcome-chat"><h2>Welcome to FutureMindNova AI</h2><p>Choose an assistant and ask your first question.</p></div>';
-    return;
-  }
+  if(!s||!s.messages.length){chat.innerHTML='<div class="welcome-chat"><h2>Welcome to FutureMindNova AI</h2><p>Choose an assistant and ask your first question.</p></div>';return}
   chat.innerHTML="";
   s.messages.forEach(item=>{
-    const w=document.createElement("div");
-    w.className="message "+(item.role==="You"?"user":"assistant");
-    const top=document.createElement("div");
-    top.className="message-top";
-    const role=document.createElement("span");
-    role.className="message-role";
-    role.textContent=item.role||"FutureMindNova AI";
-    const time=document.createElement("span");
-    time.className="message-time";
-    time.textContent=formatTime(item.time);
-    top.append(role,time);
-    const bubble=document.createElement("div");
-    bubble.className="bubble";
+    const w=document.createElement("div");w.className="message "+(item.role==="You"?"user":"assistant");
+    const top=document.createElement("div");top.className="message-top";
+    const role=document.createElement("span");role.className="message-role";role.textContent=item.role||"FutureMindNova AI";
+    const time=document.createElement("span");time.className="message-time";time.textContent=formatTime(item.time);top.append(role,time);
+    const bubble=document.createElement("div");bubble.className="bubble";
     if(item.role==="You")bubble.textContent=item.text||"";
     else{
-      const content=document.createElement("div");
-      content.className="message-content";
-      content.innerHTML=formatAnswer(item.text||"");
-      bubble.append(content);
-      const copy=document.createElement("button");
-      copy.className="copy-answer";
-      copy.textContent="Copy Answer";
-      copy.addEventListener("click",()=>copyAnswer(item.text||"",copy));
-      bubble.append(copy);
+      const content=document.createElement("div");content.className="message-content";content.innerHTML=formatAnswer(item.text||"");bubble.append(content);
+      const copy=document.createElement("button");copy.className="copy-answer";copy.textContent="Copy Answer";copy.addEventListener("click",()=>copyAnswer(item.text||"",copy));bubble.append(copy);
     }
-    w.append(top,bubble);
-    chat.append(w);
+    w.append(top,bubble);chat.append(w);
   });
   chat.scrollTop=chat.scrollHeight;
 }
 
 function setLoading(on){
-  isLoading=on;
-  sendButton.disabled=on;
-  sendButton.textContent=on?"…":"➤";
+  isLoading=on;sendButton.disabled=on;sendButton.textContent=on?"…":"➤";
   if(on){
-    const d=document.createElement("div");
-    d.id="loadingIndicator";
-    d.className="loading";
-    d.innerHTML='<span class="spinner"></span><span>FutureMindNova AI is thinking...</span>';
-    chat.append(d);
-    chat.scrollTop=chat.scrollHeight;
+    const d=document.createElement("div");d.id="loadingIndicator";d.className="loading";
+    d.innerHTML='<span class="spinner"></span><span>FutureMindNova AI is thinking...</span>';chat.append(d);chat.scrollTop=chat.scrollHeight;
   }else document.getElementById("loadingIndicator")?.remove();
 }
 
 async function showMessage(){
-  const message=question.value.trim();
-  if(!message||isLoading)return;
+  const message=question.value.trim();if(!message||isLoading)return;
   if(!currentSession())createSession();
-  const s=currentSession();
-  s.messages.push({role:"You",text:message,time:Date.now()});
+  const s=currentSession();s.messages.push({role:"You",text:message,time:Date.now()});
   if(s.title==="New conversation")s.title=message.length>35?message.slice(0,35)+"...":message;
-  s.tool=selectedTool;
-  s.updated=Date.now();
-  question.value="";
-  resizeTextarea();
-  saveChats();
-  renderChat();
-  setLoading(true);
+  s.tool=selectedTool;s.updated=Date.now();question.value="";resizeTextarea();saveChats();renderChat();setLoading(true);
   try{
-    const r=await fetch(API_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:selectedTool+": "+message})
-    });
-    const data=await r.json();
-    if(!r.ok)throw new Error(data.error||"Request failed. Please try again.");
+    const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:selectedTool+": "+message})});
+    const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed. Please try again.");
     s.messages.push({role:"FutureMindNova AI",text:data.answer||"I could not generate an answer.",time:Date.now()});
-  }catch(e){
-    s.messages.push({role:"FutureMindNova AI",text:"Sorry, something went wrong. Please try again.\n\nDetails: "+(e.message||"Unknown error"),time:Date.now()});
-  }finally{
-    s.updated=Date.now();
-    saveChats();
-    setLoading(false);
-    renderChat();
-  }
+  }catch(e){s.messages.push({role:"FutureMindNova AI",text:"Sorry, something went wrong. Please try again.\n\nDetails: "+(e.message||"Unknown error"),time:Date.now()})}
+  finally{s.updated=Date.now();saveChats();setLoading(false);renderChat()}
 }
 
-function resizeTextarea(){
-  question.style.height="auto";
-  question.style.height=Math.min(question.scrollHeight,140)+"px";
-}
+function resizeTextarea(){question.style.height="auto";question.style.height=Math.min(question.scrollHeight,140)+"px"}
 
 /* PDF GENIUS */
-function setPdfBusy(on){
-  pdfBusy=on;
-  document.querySelectorAll(".pdf-action").forEach(b=>b.disabled=on);
-  pdfSubmit.disabled=on;
-}
+function setPdfBusy(on){pdfBusy=on;document.querySelectorAll(".pdf-action").forEach(b=>b.disabled=on);pdfSubmit.disabled=on}
 
 pdfFile.addEventListener("change",()=>{
-  const file=pdfFile.files[0];
-  pdfResult.style.display="none";
-  pdfStatus.textContent="";
-  if(!file){
-    pdfFileName.textContent="No PDF selected";
-    return;
-  }
-  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
-    pdfFile.value="";
-    pdfFileName.textContent="Invalid file. Please select a PDF.";
-    return;
-  }
-  if(file.size>5*1024*1024){
-    pdfFile.value="";
-    pdfFileName.textContent="File is larger than 5 MB. Please choose a smaller PDF.";
-    return;
-  }
-  if(file.size===0){
-    pdfFile.value="";
-    pdfFileName.textContent="This PDF is empty.";
-    return;
-  }
+  const file=pdfFile.files[0];pdfResult.style.display="none";pdfStatus.textContent="";
+  if(!file){pdfFileName.textContent="No PDF selected";return}
+  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){pdfFile.value="";pdfFileName.textContent="Invalid file. Please select a PDF.";return}
+  if(file.size>5*1024*1024){pdfFile.value="";pdfFileName.textContent="File is larger than 5 MB. Please choose a smaller PDF.";return}
+  if(file.size===0){pdfFile.value="";pdfFileName.textContent="This PDF is empty.";return}
   pdfFileName.textContent=file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)";
 });
 
@@ -569,91 +558,241 @@ document.querySelectorAll(".pdf-action").forEach(button=>{
     pdfQuestion.style.display=selectedPdfAction==="ask"?"block":"none";
     pdfSubmit.style.display=selectedPdfAction==="ask"?"block":"none";
     pdfStatus.textContent="";
-    if(selectedPdfAction!=="ask")processPdf(selectedPdfAction);
-    else pdfQuestion.focus();
+    if(selectedPdfAction!=="ask")processPdf(selectedPdfAction);else pdfQuestion.focus();
   });
 });
-
 pdfSubmit.addEventListener("click",()=>processPdf("ask"));
-
-pdfQuestion.addEventListener("keydown",event=>{
-  if(event.key==="Enter"&&!event.shiftKey){
-    event.preventDefault();
-    processPdf("ask");
-  }
-});
+pdfQuestion.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();processPdf("ask")}});
 
 async function processPdf(action){
   if(pdfBusy)return;
   const file=pdfFile.files[0];
-
-  if(!file){
-    pdfStatus.textContent="Please select a PDF first.";
-    return;
-  }
-  if(action==="ask"&&!pdfQuestion.value.trim()){
-    pdfStatus.textContent="Please enter your question.";
-    return;
-  }
-  if(file.size>5*1024*1024){
-    pdfStatus.textContent="PDF must be 5 MB or smaller.";
-    return;
-  }
-
-  setPdfBusy(true);
-  pdfResult.style.display="none";
+  if(!file){pdfStatus.textContent="Please select a PDF first.";return}
+  if(action==="ask"&&!pdfQuestion.value.trim()){pdfStatus.textContent="Please enter your question.";return}
+  if(file.size>5*1024*1024){pdfStatus.textContent="PDF must be 5 MB or smaller.";return}
+  setPdfBusy(true);pdfResult.style.display="none";
   pdfStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Processing your PDF. This may take a little time...';
-
   try{
     const base64=await new Promise((resolve,reject)=>{
-      const reader=new FileReader();
-      reader.onload=()=>{
-        const result=String(reader.result);
-        resolve(result.split(",")[1]);
-      };
-      reader.onerror=()=>reject(new Error("Could not read this PDF."));
-      reader.readAsDataURL(file);
+      const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=()=>reject(new Error("Could not read this PDF."));reader.readAsDataURL(file);
     });
-
-    const response=await fetch(PDF_API_URL,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        pdfBase64:base64,
-        action:action,
-        question:action==="ask"?pdfQuestion.value.trim():""
-      })
-    });
-
-    let data;
-    try{data=await response.json()}
-    catch(e){throw new Error("The server returned an invalid response.")}
-
+    const response=await fetch(PDF_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pdfBase64:base64,action:action,question:action==="ask"?pdfQuestion.value.trim():""})});
+    let data;try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}
     if(!response.ok)throw new Error(data.error||"PDF processing failed.");
     if(!data.answer)throw new Error("The server did not return an answer.");
-
-    pdfResult.innerHTML='<div class="pdf-result-title">FUTUREMindNOVA AI · PDF RESULT</div>'+formatAnswer(data.answer);
-    const copy=document.createElement("button");
-    copy.className="copy-answer";
-    copy.textContent="Copy Answer";
-    copy.addEventListener("click",()=>copyAnswer(data.answer,copy));
-    pdfResult.append(copy);
-    pdfResult.style.display="block";
-    pdfStatus.textContent="PDF processed successfully!";
-    pdfResult.scrollIntoView({behavior:"smooth",block:"start"});
-  }catch(error){
-    pdfStatus.textContent="Error: "+(error.message||"Please try again.");
-  }finally{
-    setPdfBusy(false);
-  }
+    pdfResult.innerHTML='<div class="pdf-result-title">FUTUREMINDNOVA AI · PDF RESULT</div>'+formatAnswer(data.answer);
+    const copy=document.createElement("button");copy.className="copy-answer";copy.textContent="Copy Answer";copy.addEventListener("click",()=>copyAnswer(data.answer,copy));pdfResult.append(copy);
+    pdfResult.style.display="block";pdfStatus.textContent="PDF processed successfully!";pdfResult.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){pdfStatus.textContent="Error: "+(error.message||"Please try again.")}
+  finally{setPdfBusy(false)}
 }
 
 document.getElementById("pdfBack").addEventListener("click",()=>{
-  if(pdfBusy)return;
-  closePdfGenius();
-  selectedTool=currentSession()?.tool||"Study Assistant";
-  updateToolButtons();
-  renderChat();
+  if(pdfBusy)return;closePdfGenius();selectedTool=currentSession()?.tool||"Study Assistant";updateToolButtons();renderChat();
+});
+
+/* PRESENTATION MAKER */
+const presentationTopic=document.getElementById("presentationTopic");
+const slideCount=document.getElementById("slideCount");
+const slideStyle=document.getElementById("slideStyle");
+const presentationAudience=document.getElementById("presentationAudience");
+const presentationStatus=document.getElementById("presentationStatus");
+const slideResults=document.getElementById("slideResults");
+const generatePresentationButton=document.getElementById("generatePresentation");
+
+function setPresentationBusy(on){
+  presentationBusy=on;
+  generatePresentationButton.disabled=on;
+  generatePresentationButton.textContent=on?"Generating...":"✨ Generate Presentation";
+}
+
+function cleanSlideData(data){
+  if(Array.isArray(data))return data;
+  if(data&&Array.isArray(data.slides))return data.slides;
+  if(data&&data.presentation&&Array.isArray(data.presentation.slides))return data.presentation.slides;
+  return null;
+}
+
+function extractJSON(text){
+  let cleaned=String(text||"").trim();
+  cleaned=cleaned.replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"").trim();
+  try{return JSON.parse(cleaned)}catch(e){}
+  const start=cleaned.indexOf("{"),end=cleaned.lastIndexOf("}");
+  if(start!==-1&&end>start){
+    try{return JSON.parse(cleaned.slice(start,end+1))}catch(e){}
+  }
+  const a=cleaned.indexOf("["),b=cleaned.lastIndexOf("]");
+  if(a!==-1&&b>a){
+    try{return JSON.parse(cleaned.slice(a,b+1))}catch(e){}
+  }
+  throw new Error("The AI returned an unexpected format. Please try again.");
+}
+
+async function generatePresentation(){
+  if(presentationBusy)return;
+  const topic=presentationTopic.value.trim();
+  if(!topic){presentationStatus.textContent="Please enter a presentation topic.";presentationTopic.focus();return}
+  const count=Number(slideCount.value);
+  const style=slideStyle.value;
+  const audience=presentationAudience.value.trim()||"General audience";
+
+  const prompt=`Create a useful ${count}-slide presentation about: ${topic}.
+Audience: ${audience}.
+Style: ${style}.
+Return ONLY valid JSON. Do not use markdown code fences or extra text.
+Use exactly this JSON structure:
+{
+ "title":"Presentation title",
+ "slides":[
+  {"title":"Slide title","content":["Point one","Point two","Point three"]}
+ ]
+}
+Rules:
+- Create exactly ${count} slides.
+- Each slide must have a short title and 3 to 5 concise bullet points.
+- Make the first slide an engaging title/introduction slide.
+- Make the final slide a conclusion or key takeaways slide.
+- Use clear, accurate, useful information.
+- Do not invent statistics, research, quotations, or sources.
+- Keep wording suitable for the audience.
+- JSON strings must be valid and escape quotation marks when needed.`;
+
+  setPresentationBusy(true);
+  presentationStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Creating your presentation. Please wait...';
+  slideResults.innerHTML="";
+  try{
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:"Presentation Maker. Follow these instructions exactly:\n\n"+prompt})
+    });
+    let data;
+    try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}
+    if(!response.ok)throw new Error(data.error||"Presentation generation failed.");
+    if(!data.answer)throw new Error("The AI did not return presentation content.");
+    const parsed=extractJSON(data.answer);
+    const slides=cleanSlideData(parsed);
+    if(!slides||!slides.length)throw new Error("No slides were found in the AI response.");
+    if(slides.length>15)slides.length=15;
+    presentationSlides=slides.map((slide,index)=>({
+      title:String(slide.title||("Slide "+(index+1))),
+      content:Array.isArray(slide.content)?slide.content.map(x=>String(x)):String(slide.content||"").split(/\n/).filter(Boolean)
+    }));
+    if(presentationSlides.some(s=>!s.content.length))throw new Error("Some slides have no content. Please generate again.");
+    renderSlides(parsed.title||topic);
+    presentationStatus.textContent="Your presentation is ready! You can edit the slides below.";
+    slideResults.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+    presentationStatus.textContent="Error: "+(error.message||"Please try again.");
+  }finally{setPresentationBusy(false)}
+}
+
+function renderSlides(title){
+  slideResults.innerHTML="";
+  const toolbar=document.createElement("div");toolbar.className="slide-toolbar";
+  const heading=document.createElement("h3");heading.textContent=title+" · "+presentationSlides.length+" slides";
+  const buttons=document.createElement("div");buttons.className="presentation-buttons";
+  const ppt=document.createElement("button");ppt.className="primary-action";ppt.textContent="⬇ Download PowerPoint";
+  ppt.addEventListener("click",downloadPowerPoint);
+  const print=document.createElement("button");print.className="secondary-action";print.textContent="Print / Save as PDF";
+  print.addEventListener("click",printPresentation);
+  const copy=document.createElement("button");copy.className="secondary-action";copy.textContent="Copy all slides";
+  copy.addEventListener("click",copyPresentation);
+  buttons.append(ppt,print,copy);toolbar.append(heading,buttons);
+  const list=document.createElement("div");list.className="slide-list";
+  presentationSlides.forEach((slide,index)=>{
+    const card=document.createElement("article");card.className="slide-card";
+    const top=document.createElement("div");top.className="slide-card-top";
+    const number=document.createElement("span");number.textContent="SLIDE "+(index+1);
+    const count=document.createElement("span");count.className="slide-count";count.textContent=slide.content.length+" points";
+    top.append(number,count);
+    const titleLabel=document.createElement("label");titleLabel.textContent="Slide title";
+    const titleInput=document.createElement("input");titleInput.value=slide.title;titleInput.maxLength=180;
+    titleInput.addEventListener("input",()=>{presentationSlides[index].title=titleInput.value;previewTitle.textContent=titleInput.value});
+    const contentLabel=document.createElement("label");contentLabel.textContent="Slide content (one point per line)";
+    const contentInput=document.createElement("textarea");contentInput.value=slide.content.join("\n");
+    contentInput.addEventListener("input",()=>{presentationSlides[index].content=contentInput.value.split("\n").map(x=>x.trim()).filter(Boolean);previewContent.textContent=presentationSlides[index].content.map(x=>"• "+x).join("\n")});
+    const preview=document.createElement("div");preview.style.marginTop="15px";preview.style.padding="12px";preview.style.borderRadius="9px";preview.style.background="rgba(1,10,19,.65)";
+    const previewTitle=document.createElement("h3");previewTitle.textContent=slide.title;
+    const previewContent=document.createElement("p");previewContent.textContent=slide.content.map(x=>"• "+x).join("\n");
+    preview.append(previewTitle,previewContent);
+    const editor=document.createElement("div");editor.className="slide-editor";
+    editor.append(titleLabel,titleInput,contentLabel,contentInput);
+    card.append(top,editor,preview);list.append(card);
+  });
+  slideResults.append(toolbar,list);
+}
+
+function presentationPlainText(){
+  return presentationSlides.map((slide,index)=>"SLIDE "+(index+1)+"\n"+slide.title+"\n"+slide.content.map(x=>"• "+x).join("\n")).join("\n\n");
+}
+
+async function copyPresentation(){
+  if(!presentationSlides.length)return;
+  try{await navigator.clipboard.writeText(presentationPlainText());presentationStatus.textContent="Presentation copied to clipboard!"}
+  catch(e){presentationStatus.textContent="Copy was unavailable in this browser."}
+}
+
+function printPresentation(){
+  if(!presentationSlides.length)return;
+  const win=window.open("","_blank");
+  if(!win){presentationStatus.textContent="Please allow pop-ups to print your presentation.";return}
+  const slidesHTML=presentationSlides.map((s,i)=>`
+    <section class="slide">
+      <small>SLIDE ${i+1}</small>
+      <h1>${escapeHTML(s.title)}</h1>
+      <ul>${s.content.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")}</ul>
+      <footer>FutureMindNova AI</footer>
+    </section>`).join("");
+  win.document.write(`<!DOCTYPE html><html><head><title>Presentation</title><meta charset="UTF-8"><style>
+    body{font-family:Arial,sans-serif;color:#142536;margin:0}
+    .slide{min-height:90vh;padding:9vh 9vw;box-sizing:border-box;page-break-after:always;break-after:page;position:relative}
+    small{color:#1685b8;letter-spacing:2px;font-weight:bold}
+    h1{font-size:34px;color:#123d5a;margin:35px 0}
+    li{font-size:21px;line-height:1.6;margin:18px 0}
+    footer{position:absolute;bottom:30px;color:#789}
+    @media print{.slide{height:100vh;min-height:0}}
+  </style></head><body>${slidesHTML}<script>window.onload=()=>window.print();<\/script></body></html>`);
+  win.document.close();
+}
+
+async function downloadPowerPoint(){
+  if(!presentationSlides.length)return;
+  if(!window.PptxGenJS){presentationStatus.textContent="PowerPoint library did not load. Check your internet connection and refresh the page.";return}
+  try{
+    const pptx=new window.PptxGenJS();
+    pptx.layout="LAYOUT_WIDE";
+    pptx.author="FutureMindNova AI";
+    pptx.subject="AI-generated presentation";
+    pptx.title=presentationTopic.value.trim()||"FutureMindNova Presentation";
+    pptx.company="FutureMindNova AI";
+    pptx.theme={headFontFace:"Aptos Display",bodyFontFace:"Aptos",lang:"en-US"};
+    presentationSlides.forEach((slide,index)=>{
+      const page=pptx.addSlide();
+      page.background={color:"06182A"};
+      page.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.333,h:0.16,line:{color:"35BFFF",transparency:100},fill:{color:"35BFFF"}});
+      page.addText("FUTUREMINDNOVA AI",{x:0.65,y:0.42,w:5,h:0.25,fontFace:"Aptos",fontSize:10,bold:true,color:"8CEAFF",charSpacing:2,margin:0});
+      page.addText(slide.title,{x:0.75,y:1.25,w:11.8,h:1.15,fontFace:"Aptos Display",fontSize:30,bold:true,color:"FFFFFF",breakLine:false,margin:0.04,fit:"shrink"});
+      const bullets=slide.content.map(text=>({text,options:{bullet:{indent:18},hanging:4,breakLine:true}}));
+      page.addText(bullets,{x:1.0,y:2.75,w:11.0,h:3.8,fontFace:"Aptos",fontSize:20,color:"D9F3FF",paraSpaceAfterPt:16,breakLine:false,fit:"shrink",margin:0.08,valign:"mid"});
+      page.addText((index+1)+" / "+presentationSlides.length,{x:11.8,y:7.05,w:0.8,h:0.2,fontSize:9,color:"9EB9CB",align:"right",margin:0});
+    });
+    const filename=(presentationTopic.value.trim()||"FutureMindNova-Presentation").replace(/[^a-z0-9\- ]/gi,"").trim().replace(/\s+/g,"-").slice(0,55)||"FutureMindNova-Presentation";
+    await pptx.writeFile({fileName:filename+".pptx"});
+    presentationStatus.textContent="PowerPoint downloaded successfully!";
+  }catch(error){presentationStatus.textContent="PowerPoint export error: "+(error.message||"Please try again.")}
+}
+
+generatePresentationButton.addEventListener("click",generatePresentation);
+document.getElementById("clearPresentation").addEventListener("click",()=>{
+  if(presentationBusy)return;
+  presentationTopic.value="";presentationAudience.value="";
+  slideCount.value="8";slideStyle.value="Professional";
+  presentationSlides=[];slideResults.innerHTML="";presentationStatus.textContent="";
+});
+document.getElementById("presentationBack").addEventListener("click",()=>{
+  if(presentationBusy)return;
+  closePresentation();selectedTool=currentSession()?.tool||"Study Assistant";updateToolButtons();renderChat();
 });
 
 /* MENU AND HISTORY */
@@ -661,51 +800,26 @@ const sideMenu=document.getElementById("sideMenu");
 const menuToggle=document.getElementById("menuToggle");
 const menuBackdrop=document.getElementById("menuBackdrop");
 
-function openMenu(){
-  sideMenu.classList.add("open");
-  menuBackdrop.classList.add("open");
-  menuToggle.setAttribute("aria-expanded","true");
-}
-function closeMenu(){
-  sideMenu.classList.remove("open");
-  menuBackdrop.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded","false");
-}
-
+function openMenu(){sideMenu.classList.add("open");menuBackdrop.classList.add("open");menuToggle.setAttribute("aria-expanded","true")}
+function closeMenu(){sideMenu.classList.remove("open");menuBackdrop.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}
 menuToggle.addEventListener("click",()=>sideMenu.classList.contains("open")?closeMenu():openMenu());
 menuBackdrop.addEventListener("click",closeMenu);
 
 const modalBackdrop=document.getElementById("modalBackdrop");
 const modalContent=document.getElementById("modalContent");
-
-function showModal(html){
-  modalContent.innerHTML=html;
-  modalBackdrop.classList.add("open");
-  closeMenu();
-}
+function showModal(html){modalContent.innerHTML=html;modalBackdrop.classList.add("open");closeMenu()}
 function closeModal(){modalBackdrop.classList.remove("open")}
-
 document.getElementById("modalClose").addEventListener("click",closeModal);
-modalBackdrop.addEventListener("click",e=>{
-  if(e.target===modalBackdrop)closeModal();
-});
+modalBackdrop.addEventListener("click",e=>{if(e.target===modalBackdrop)closeModal()});
 
 function showHistory(query=""){
   const q=query.trim().toLowerCase();
-  const found=sessions.filter(s=>
-    (s.title||"New conversation").toLowerCase().includes(q)||
-    s.messages.some(m=>(m.text||"").toLowerCase().includes(q))
-  );
+  const found=sessions.filter(s=>(s.title||"New conversation").toLowerCase().includes(q)||s.messages.some(m=>(m.text||"").toLowerCase().includes(q)));
   let html='<h2>Chat History</h2><p>Your saved conversations are stored in this browser.</p><div class="history-list">';
   if(!found.length)html+="<p>No matching conversations found.</p>";
-  found.forEach(s=>{
-    html+=`<button class="history-entry" data-chat-id="${escapeHTML(s.id)}">${escapeHTML(s.title||"New conversation")}<small>${escapeHTML(s.tool||"Assistant")} · ${escapeHTML(formatTime(s.updated))} · ${s.messages.length} messages</small></button>`;
-  });
-  html+="</div>";
-  showModal(html);
-  modalContent.querySelectorAll("[data-chat-id]").forEach(b=>{
-    b.addEventListener("click",()=>switchChat(b.dataset.chatId));
-  });
+  found.forEach(s=>{html+=`<button class="history-entry" data-chat-id="${escapeHTML(s.id)}">${escapeHTML(s.title||"New conversation")}<small>${escapeHTML(s.tool||"Assistant")} · ${escapeHTML(formatTime(s.updated))} · ${s.messages.length} messages</small></button>`});
+  html+="</div>";showModal(html);
+  modalContent.querySelectorAll("[data-chat-id]").forEach(b=>b.addEventListener("click",()=>switchChat(b.dataset.chatId)));
 }
 
 searchInput.addEventListener("input",()=>{
@@ -715,35 +829,15 @@ searchInput.addEventListener("input",()=>{
 
 document.getElementById("menuNew").addEventListener("click",newChat);
 document.getElementById("menuHistory").addEventListener("click",()=>showHistory());
+document.getElementById("menuSettings").addEventListener("click",()=>showModal('<h2>Settings</h2><p>FutureMindNova AI currently saves your chat history in this browser. More settings will be added in a future update.</p>'));
+document.getElementById("menuHelp").addEventListener("click",()=>showModal('<h2>Help &amp; Support</h2><p><b>How to use:</b> Choose Study Assistant, Content Creator, Business Assistant, PDF Genius, or Presentation Maker.</p><p>For PDF Genius, upload a PDF and select Summarize, Study Notes, or Ask PDF.</p><p>For Presentation Maker, enter a topic, choose slide count and style, then generate. Edit slides before downloading PowerPoint or printing to PDF.</p><p>Press Enter to send messages. Use Chat History to reopen saved conversations.</p>'));
+document.getElementById("menuAbout").addEventListener("click",()=>showModal('<h2>About FutureMindNova AI</h2><p>FutureMindNova AI is a smart assistant designed to help with learning, content creation, business tasks, understanding PDF documents, and creating presentations.</p><p>Your Smart AI Assistant.</p>'));
+document.getElementById("menuLogout").addEventListener("click",()=>showModal('<h2>Logout</h2><p>There is no account sign-in system connected yet, so logout is not available. Your saved conversations remain in this browser.</p>'));
 
-document.getElementById("menuSettings").addEventListener("click",()=>showModal(
-  '<h2>Settings</h2><p>FutureMindNova AI currently saves your chat history in this browser. More settings will be added in a future update.</p>'
-));
-
-document.getElementById("menuHelp").addEventListener("click",()=>showModal(
-  '<h2>Help &amp; Support</h2><p><b>How to use:</b> Choose Study Assistant, Content Creator, Business Assistant, or PDF Genius.</p><p>For PDF Genius, upload a PDF and select Summarize, Study Notes, or Ask PDF.</p><p>Press Enter to send. Press Shift + Enter to add a new line. Use Chat History to reopen saved conversations.</p>'
-));
-
-document.getElementById("menuAbout").addEventListener("click",()=>showModal(
-  '<h2>About FutureMindNova AI</h2><p>FutureMindNova AI is a smart assistant designed to help with learning, content creation, business tasks, and understanding PDF documents.</p><p>Your Smart AI Assistant.</p>'
-));
-
-document.getElementById("menuLogout").addEventListener("click",()=>showModal(
-  '<h2>Logout</h2><p>There is no account sign-in system connected yet, so logout is not available. Your saved conversations remain in this browser.</p>'
-));
-
-document.querySelectorAll(".tool-card").forEach(b=>{
-  b.addEventListener("click",()=>chooseTool(b.dataset.tool));
-});
-
+document.querySelectorAll(".tool-card").forEach(b=>b.addEventListener("click",()=>chooseTool(b.dataset.tool)));
 document.getElementById("sendButton").addEventListener("click",showMessage);
 question.addEventListener("input",resizeTextarea);
-question.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&!e.shiftKey){
-    e.preventDefault();
-    showMessage();
-  }
-});
+question.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();showMessage()}});
 
 loadChats();
 </script>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -241,119 +242,1649 @@ body.print-presentation .slide-card{page-break-after:always;break-after:page;bac
 <div class="modal-backdrop" id="modalBackdrop"><section class="modal"><button class="modal-close" id="modalClose">Close</button><div id="modalContent"></div></section></div>
 
 <script>
-  const API_URL="https://soft-snow-dda8.swatihamdan70.workers.dev/api/ask";
+"use strict";
+
+const API_URL="https://soft-snow-dda8.swatihamdan70.workers.dev/api/ask";
 const PDF_API_URL="https://soft-snow-dda8.swatihamdan70.workers.dev/api/pdf";
 const STORAGE_KEY="futuremindnova_chats_v2";
 const RESUME_KEY="futuremindnova_resume_v1";
-let selectedTool="Study Assistant",sessions=[],currentChatId=null,isLoading=false,pdfBusy=false,presentationBusy=false,resumeBusy=false;
-let selectedPdfAction="summary",presentationSlides=[],coverLetterText="";
-const chat=document.getElementById("chat"),question=document.getElementById("question"),sendButton=document.getElementById("sendButton"),searchInput=document.getElementById("searchInput");
-const chatPanel=document.getElementById("chatPanel"),pdfPanel=document.getElementById("pdfPanel"),presentationPanel=document.getElementById("presentationPanel"),resumePanel=document.getElementById("resumePanel");
-const pdfFile=document.getElementById("pdfFile"),pdfFileName=document.getElementById("pdfFileName"),pdfQuestion=document.getElementById("pdfQuestion"),pdfSubmit=document.getElementById("pdfSubmit"),pdfStatus=document.getElementById("pdfStatus"),pdfResult=document.getElementById("pdfResult");
-const composer=document.querySelector(".composer"),hint=document.querySelector(".hint");
-const descriptions={"Study Assistant":"Ask questions and learn step by step.","Content Creator":"Create ideas, captions and written content.","Business Assistant":"Get help with business planning and tasks.","Presentation Maker":"Create professional presentations with AI.","Resume Builder":"Create and improve your professional resume."};
-function createId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function currentSession(){return sessions.find(s=>s.id===currentChatId)}
-function saveChats(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(sessions))}catch(e){console.error(e)}}
-function createSession(){const s={id:createId(),title:"New conversation",tool:selectedTool,messages:[],updated:Date.now()};sessions.unshift(s);currentChatId=s.id;saveChats();renderChat()}
-function loadChats(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");sessions=Array.isArray(saved)?saved:[]}catch(e){sessions=[]}sessions=sessions.filter(s=>s&&typeof s.id==="string"&&Array.isArray(s.messages));if(sessions.length){currentChatId=sessions[0].id;selectedTool=sessions[0].tool||"Study Assistant"}else createSession();updateToolButtons();renderChat();loadResume()}
-function newChat(){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePdfGenius();closePresentation();closeResume();createSession();closeMenu();question.value="";resizeTextarea();chatPanel.classList.add("visible");question.focus()}
-function switchChat(id){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;const s=sessions.find(x=>x.id===id);if(!s)return;closePdfGenius();closePresentation();closeResume();currentChatId=id;selectedTool=s.tool||"Study Assistant";updateToolButtons();renderChat();closeModal();chatPanel.classList.add("visible")}
-function showMainPanel(){chatPanel.classList.add("visible");pdfPanel.classList.remove("visible");presentationPanel.classList.remove("visible");resumePanel.classList.remove("visible");composer.style.display="flex";hint.style.display="block"}
-function openPdfGenius(){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePresentation();closeResume();selectedTool="PDF Genius";updateToolButtons();chatPanel.classList.remove("visible");presentationPanel.classList.remove("visible");resumePanel.classList.remove("visible");pdfPanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu()}
-function closePdfGenius(){pdfPanel.classList.remove("visible");if(!presentationPanel.classList.contains("visible")&&!resumePanel.classList.contains("visible")){composer.style.display="flex";hint.style.display="block"}chatPanel.classList.add("visible")}
-function openPresentation(){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePdfGenius();closeResume();selectedTool="Presentation Maker";updateToolButtons();chatPanel.classList.remove("visible");pdfPanel.classList.remove("visible");resumePanel.classList.remove("visible");presentationPanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu()}
-function closePresentation(){presentationPanel.classList.remove("visible");if(!pdfPanel.classList.contains("visible")&&!resumePanel.classList.contains("visible")){composer.style.display="flex";hint.style.display="block"}chatPanel.classList.add("visible")}
-function openResumeBuilder(){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;closePdfGenius();closePresentation();selectedTool="Resume Builder";updateToolButtons();chatPanel.classList.remove("visible");pdfPanel.classList.remove("visible");presentationPanel.classList.remove("visible");resumePanel.classList.add("visible");composer.style.display="none";hint.style.display="none";closeMenu();updateResumePreview()}
-function closeResume(){resumePanel.classList.remove("visible");if(!pdfPanel.classList.contains("visible")&&!presentationPanel.classList.contains("visible")){composer.style.display="flex";hint.style.display="block"}chatPanel.classList.add("visible")}
-function chooseTool(tool){if(isLoading||pdfBusy||presentationBusy||resumeBusy)return;if(tool==="PDF Genius"){openPdfGenius();return}if(tool==="Presentation Maker"){openPresentation();return}if(tool==="Resume Builder"){openResumeBuilder();return}closePdfGenius();closePresentation();closeResume();selectedTool=tool;const s=currentSession();if(s){s.tool=tool;s.updated=Date.now();saveChats()}updateToolButtons();chatPanel.classList.add("visible");renderChat()}
-function updateToolButtons(){document.querySelectorAll(".tool-card").forEach(b=>b.classList.toggle("active",b.dataset.tool===selectedTool));document.getElementById("toolTitle").textContent=selectedTool;document.getElementById("toolDescription").textContent=descriptions[selectedTool]||"How can I help you today?"}
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function formatInline(v){return escapeHTML(v).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/`(.+?)`/g,"<code>$1</code>")}
-function formatAnswer(text){const lines=String(text).replace(/\r/g,"").split("\n");let html="",list=null,first=true;function close(){if(list){html+=`</${list}>`;list=null}}for(const raw of lines){const v=raw.trim();if(!v)continue;const h=v.match(/^#{1,3}\s+(.+)$/),n=v.match(/^\d+[.)]\s+(.+)$/),b=v.match(/^[-*•]\s+(.+)$/);if(h){close();html+=`<h2>${formatInline(h[1])}</h2>`}else if(n){if(list!=="ol"){close();html+="<ol>";list="ol"}html+=`<li>${formatInline(n[1])}</li>`}else if(b){if(list!=="ul"){close();html+="<ul>";list="ul"}html+=`<li>${formatInline(b[1])}</li>`}else{close();html+=first&&v.length<100?`<h2>${formatInline(v)}</h2>`:`<p>${formatInline(v)}</p>`}first=false}close();return html}
-function formatTime(t){if(!t)return"";const d=new Date(t);return Number.isNaN(d.getTime())?"":d.toLocaleString([],{dateStyle:"medium",timeStyle:"short"})}
-function copyAnswer(text,button){navigator.clipboard.writeText(text).then(()=>{button.textContent="Copied!";setTimeout(()=>button.textContent="Copy Answer",1500)}).catch(()=>button.textContent="Copy unavailable")}
-function renderChat(){const s=currentSession();if(!s||!s.messages.length){chat.innerHTML='<div class="welcome-chat"><h2>Welcome to FutureMindNova AI</h2><p>Choose an assistant and ask your first question.</p></div>';return}chat.innerHTML="";s.messages.forEach(item=>{const w=document.createElement("div");w.className="message "+(item.role==="You"?"user":"assistant");const top=document.createElement("div");top.className="message-top";const role=document.createElement("span");role.className="message-role";role.textContent=item.role||"FutureMindNova AI";const time=document.createElement("span");time.className="message-time";time.textContent=formatTime(item.time);top.append(role,time);const bubble=document.createElement("div");bubble.className="bubble";if(item.role==="You")bubble.textContent=item.text||"";else{const content=document.createElement("div");content.className="message-content";content.innerHTML=formatAnswer(item.text||"");bubble.append(content);const copy=document.createElement("button");copy.className="copy-answer";copy.textContent="Copy Answer";copy.addEventListener("click",()=>copyAnswer(item.text||"",copy));bubble.append(copy)}w.append(top,bubble);chat.append(w)});chat.scrollTop=chat.scrollHeight}
-function setLoading(on){isLoading=on;sendButton.disabled=on;sendButton.textContent=on?"…":"➤";if(on){const d=document.createElement("div");d.id="loadingIndicator";d.className="loading";d.innerHTML='<span class="spinner"></span><span>FutureMindNova AI is thinking...</span>';chat.append(d);chat.scrollTop=chat.scrollHeight}else document.getElementById("loadingIndicator")?.remove()}
-async function showMessage(){const message=question.value.trim();if(!message||isLoading)return;if(!currentSession())createSession();const s=currentSession();s.messages.push({role:"You",text:message,time:Date.now()});if(s.title==="New conversation")s.title=message.length>35?message.slice(0,35)+"...":message;s.tool=selectedTool;s.updated=Date.now();question.value="";resizeTextarea();saveChats();renderChat();setLoading(true);try{const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:selectedTool+": "+message})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed. Please try again.");s.messages.push({role:"FutureMindNova AI",text:data.answer||"I could not generate an answer.",time:Date.now()})}catch(e){s.messages.push({role:"FutureMindNova AI",text:"Sorry, something went wrong. Please try again.\n\nDetails: "+(e.message||"Unknown error"),time:Date.now()})}finally{s.updated=Date.now();saveChats();setLoading(false);renderChat()}}
-function resizeTextarea(){question.style.height="auto";question.style.height=Math.min(question.scrollHeight,140)+"px"}
+
+let selectedTool="Study Assistant";
+let sessions=[];
+let currentChatId=null;
+let isLoading=false;
+let pdfBusy=false;
+let presentationBusy=false;
+let resumeBusy=false;
+let selectedPdfAction="summary";
+let presentationSlides=[];
+let coverLetterText="";
+
+const chat=document.getElementById("chat");
+const question=document.getElementById("question");
+const sendButton=document.getElementById("sendButton");
+const searchInput=document.getElementById("searchInput");
+const chatPanel=document.getElementById("chatPanel");
+const pdfPanel=document.getElementById("pdfPanel");
+const presentationPanel=document.getElementById("presentationPanel");
+const resumePanel=document.getElementById("resumePanel");
+const pdfFile=document.getElementById("pdfFile");
+const pdfFileName=document.getElementById("pdfFileName");
+const pdfQuestion=document.getElementById("pdfQuestion");
+const pdfSubmit=document.getElementById("pdfSubmit");
+const pdfStatus=document.getElementById("pdfStatus");
+const pdfResult=document.getElementById("pdfResult");
+const composer=document.querySelector(".composer");
+const hint=document.querySelector(".hint");
+
+const descriptions={
+"Study Assistant":"Ask questions and learn step by step.",
+"Content Creator":"Create ideas, captions and written content.",
+"Business Assistant":"Get help with business planning and tasks.",
+"Presentation Maker":"Create professional presentations with AI.",
+"Resume Builder":"Create and improve your professional resume."
+};
+
+function createId(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+
+function currentSession(){
+ return sessions.find(s=>s.id===currentChatId);
+}
+
+function saveChats(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(sessions));
+ }catch(e){
+  console.error("Could not save chats:",e);
+ }
+}
+
+function createSession(){
+ const s={
+  id:createId(),
+  title:"New conversation",
+  tool:selectedTool,
+  messages:[],
+  updated:Date.now()
+ };
+ sessions.unshift(s);
+ currentChatId=s.id;
+ saveChats();
+ renderChat();
+ return s;
+}
+
+function loadChats(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  sessions=Array.isArray(saved)?saved:[];
+ }catch(e){
+  sessions=[];
+ }
+
+ sessions=sessions.filter(s=>
+  s&&typeof s.id==="string"&&Array.isArray(s.messages)
+ );
+
+ if(sessions.length){
+  currentChatId=sessions[0].id;
+  selectedTool=sessions[0].tool||"Study Assistant";
+ }else{
+  createSession();
+ }
+
+ updateToolButtons();
+ renderChat();
+ loadResume();
+}
+
+function newChat(){
+ // Switching conversations is allowed while an AI reply is loading.
+ if(pdfBusy||presentationBusy||resumeBusy)return;
+
+ closePdfGenius();
+ closePresentation();
+ closeResume();
+ createSession();
+ closeMenu();
+ question.value="";
+ resizeTextarea();
+ chatPanel.classList.add("visible");
+ question.focus();
+}
+
+function switchChat(id){
+ // Do not block chat switching while a normal chat request is running.
+ if(pdfBusy||presentationBusy||resumeBusy)return;
+
+ const s=sessions.find(x=>x.id===id);
+ if(!s)return;
+
+ closePdfGenius();
+ closePresentation();
+ closeResume();
+
+ currentChatId=id;
+ selectedTool=s.tool||"Study Assistant";
+
+ updateToolButtons();
+ renderChat();
+ closeModal();
+ chatPanel.classList.add("visible");
+}
+
+function showMainPanel(){
+ chatPanel.classList.add("visible");
+ pdfPanel.classList.remove("visible");
+ presentationPanel.classList.remove("visible");
+ resumePanel.classList.remove("visible");
+ composer.style.display="flex";
+ hint.style.display="block";
+}
+
+function openPdfGenius(){
+ if(pdfBusy||presentationBusy||resumeBusy)return;
+
+ closePresentation();
+ closeResume();
+
+ selectedTool="PDF Genius";
+ updateToolButtons();
+
+ chatPanel.classList.remove("visible");
+ presentationPanel.classList.remove("visible");
+ resumePanel.classList.remove("visible");
+ pdfPanel.classList.add("visible");
+
+ composer.style.display="none";
+ hint.style.display="none";
+ closeMenu();
+}
+
+function closePdfGenius(){
+ pdfPanel.classList.remove("visible");
+
+ if(!presentationPanel.classList.contains("visible")&&!resumePanel.classList.contains("visible")){
+  composer.style.display="flex";
+  hint.style.display="block";
+ }
+
+ chatPanel.classList.add("visible");
+}
+
+function openPresentation(){
+ if(pdfBusy||presentationBusy||resumeBusy)return;
+
+ closePdfGenius();
+ closeResume();
+
+ selectedTool="Presentation Maker";
+ updateToolButtons();
+
+ chatPanel.classList.remove("visible");
+ pdfPanel.classList.remove("visible");
+ resumePanel.classList.remove("visible");
+ presentationPanel.classList.add("visible");
+
+ composer.style.display="none";
+ hint.style.display="none";
+ closeMenu();
+}
+
+function closePresentation(){
+ presentationPanel.classList.remove("visible");
+
+ if(!pdfPanel.classList.contains("visible")&&!resumePanel.classList.contains("visible")){
+  composer.style.display="flex";
+  hint.style.display="block";
+ }
+
+ chatPanel.classList.add("visible");
+}
+
+function openResumeBuilder(){
+ if(pdfBusy||presentationBusy||resumeBusy)return;
+
+ closePdfGenius();
+ closePresentation();
+
+ selectedTool="Resume Builder";
+ updateToolButtons();
+
+ chatPanel.classList.remove("visible");
+ pdfPanel.classList.remove("visible");
+ presentationPanel.classList.remove("visible");
+ resumePanel.classList.add("visible");
+
+ composer.style.display="none";
+ hint.style.display="none";
+ closeMenu();
+ updateResumePreview();
+}
+
+function closeResume(){
+ resumePanel.classList.remove("visible");
+
+ if(!pdfPanel.classList.contains("visible")&&!presentationPanel.classList.contains("visible")){
+  composer.style.display="flex";
+  hint.style.display="block";
+ }
+
+ chatPanel.classList.add("visible");
+}
+
+function chooseTool(tool){
+ // FIX: normal chat loading no longer prevents assistant switching.
+ if(pdfBusy||presentationBusy||resumeBusy)return;
+
+ if(tool==="PDF Genius"){
+  openPdfGenius();
+  return;
+ }
+
+ if(tool==="Presentation Maker"){
+  openPresentation();
+  return;
+ }
+
+ if(tool==="Resume Builder"){
+  openResumeBuilder();
+  return;
+ }
+
+ closePdfGenius();
+ closePresentation();
+ closeResume();
+
+ selectedTool=tool;
+
+ const s=currentSession();
+
+ if(s){
+  s.tool=tool;
+  s.updated=Date.now();
+  saveChats();
+ }
+
+ updateToolButtons();
+ chatPanel.classList.add("visible");
+ renderChat();
+}
+
+function updateToolButtons(){
+ document.querySelectorAll(".tool-card").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tool===selectedTool);
+ });
+
+ document.getElementById("toolTitle").textContent=selectedTool;
+ document.getElementById("toolDescription").textContent=
+  descriptions[selectedTool]||"How can I help you today?";
+}
+
+function escapeHTML(v){
+ return String(v).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function formatInline(v){
+ return escapeHTML(v)
+  .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+  .replace(/__(.+?)__/g,"<strong>$1</strong>")
+  .replace(/\*(.+?)\*/g,"<em>$1</em>")
+  .replace(/`(.+?)`/g,"<code>$1</code>");
+}
+
+function formatAnswer(text){
+ const lines=String(text).replace(/\r/g,"").split("\n");
+ let html="";
+ let list=null;
+ let first=true;
+
+ function close(){
+  if(list){
+   html+=`</${list}>`;
+   list=null;
+  }
+ }
+
+ for(const raw of lines){
+  const v=raw.trim();
+  if(!v)continue;
+
+  const h=v.match(/^#{1,3}\s+(.+)$/);
+  const n=v.match(/^\d+[.)]\s+(.+)$/);
+  const b=v.match(/^[-*•]\s+(.+)$/);
+
+  if(h){
+   close();
+   html+=`<h2>${formatInline(h[1])}</h2>`;
+  }else if(n){
+   if(list!=="ol"){
+    close();
+    html+="<ol>";
+    list="ol";
+   }
+   html+=`<li>${formatInline(n[1])}</li>`;
+  }else if(b){
+   if(list!=="ul"){
+    close();
+    html+="<ul>";
+    list="ul";
+   }
+   html+=`<li>${formatInline(b[1])}</li>`;
+  }else{
+   close();
+   html+=first&&v.length<100
+    ?`<h2>${formatInline(v)}</h2>`
+    :`<p>${formatInline(v)}</p>`;
+  }
+
+  first=false;
+ }
+
+ close();
+ return html;
+}
+
+function formatTime(t){
+ if(!t)return"";
+ const d=new Date(t);
+ return Number.isNaN(d.getTime())?"":d.toLocaleString([],{
+  dateStyle:"medium",
+  timeStyle:"short"
+ });
+}
+
+function copyAnswer(text,button){
+ navigator.clipboard.writeText(text).then(()=>{
+  button.textContent="Copied!";
+  setTimeout(()=>button.textContent="Copy Answer",1500);
+ }).catch(()=>{
+  button.textContent="Copy unavailable";
+ });
+}
+
+function renderChat(){
+ const s=currentSession();
+
+ if(!s||!s.messages.length){
+  chat.innerHTML='<div class="welcome-chat"><h2>Welcome to FutureMindNova AI</h2><p>Choose an assistant and ask your first question.</p></div>';
+  return;
+ }
+
+ chat.innerHTML="";
+
+ s.messages.forEach(item=>{
+  const w=document.createElement("div");
+  w.className="message "+(item.role==="You"?"user":"assistant");
+
+  const top=document.createElement("div");
+  top.className="message-top";
+
+  const role=document.createElement("span");
+  role.className="message-role";
+  role.textContent=item.role||"FutureMindNova AI";
+
+  const time=document.createElement("span");
+  time.className="message-time";
+  time.textContent=formatTime(item.time);
+
+  top.append(role,time);
+
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+
+  if(item.role==="You"){
+   bubble.textContent=item.text||"";
+  }else{
+   const content=document.createElement("div");
+   content.className="message-content";
+   content.innerHTML=formatAnswer(item.text||"");
+   bubble.append(content);
+
+   const copy=document.createElement("button");
+   copy.className="copy-answer";
+   copy.textContent="Copy Answer";
+   copy.addEventListener("click",()=>copyAnswer(item.text||"",copy));
+   bubble.append(copy);
+  }
+
+  w.append(top,bubble);
+  chat.append(w);
+ });
+
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function setLoading(on){
+ isLoading=on;
+ sendButton.disabled=on;
+ sendButton.textContent=on?"…":"➤";
+
+ if(on){
+  const old=document.getElementById("loadingIndicator");
+  if(old)old.remove();
+
+  const d=document.createElement("div");
+  d.id="loadingIndicator";
+  d.className="loading";
+  d.innerHTML='<span class="spinner"></span><span>FutureMindNova AI is thinking...</span>';
+  chat.append(d);
+  chat.scrollTop=chat.scrollHeight;
+ }else{
+  document.getElementById("loadingIndicator")?.remove();
+ }
+}
+
+/* IMPROVED CHAT SENDING */
+
+async function showMessage(){
+ const message=question.value.trim();
+
+ if(!message||isLoading)return;
+
+ if(!currentSession()){
+  createSession();
+ }
+
+ // Keep the original conversation and assistant for this request.
+ const targetSession=currentSession();
+ const toolUsed=selectedTool;
+
+ if(!targetSession)return;
+
+ targetSession.messages.push({
+  role:"You",
+  text:message,
+  time:Date.now()
+ });
+
+ if(targetSession.title==="New conversation"){
+  targetSession.title=message.length>35
+   ?message.slice(0,35)+"..."
+   :message;
+ }
+
+ targetSession.tool=toolUsed;
+ targetSession.updated=Date.now();
+
+ question.value="";
+ resizeTextarea();
+
+ saveChats();
+ renderChat();
+ setLoading(true);
+
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),30000);
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   signal:controller.signal,
+   body:JSON.stringify({
+    message:toolUsed+": "+message
+   })
+  });
+
+  let data;
+
+  try{
+   data=await response.json();
+  }catch(e){
+   throw new Error("The server returned an invalid response.");
+  }
+
+  if(!response.ok){
+   throw new Error(data.error||"Request failed. Please try again.");
+  }
+
+  if(!data||typeof data.answer!=="string"||!data.answer.trim()){
+   throw new Error("The AI did not return an answer. Please try again.");
+  }
+
+  // Save the answer to the original conversation, not the currently open one.
+  targetSession.messages.push({
+   role:"FutureMindNova AI",
+   text:data.answer,
+   time:Date.now()
+  });
+
+ }catch(e){
+  const errorMessage=e.name==="AbortError"
+   ?"The request took too long. Please try again."
+   :(e.message||"Unknown error");
+
+  targetSession.messages.push({
+   role:"FutureMindNova AI",
+   text:"Sorry, something went wrong. Please try again.\n\nDetails: "+errorMessage,
+   time:Date.now()
+  });
+
+ }finally{
+  clearTimeout(timeout);
+
+  targetSession.updated=Date.now();
+  saveChats();
+  setLoading(false);
+
+  // Render whichever conversation is currently selected.
+  renderChat();
+ }
+}
+
+function resizeTextarea(){
+ question.style.height="auto";
+ question.style.height=Math.min(question.scrollHeight,140)+"px";
+}
 
 /* PDF GENIUS */
-function setPdfBusy(on){pdfBusy=on;document.querySelectorAll(".pdf-action").forEach(b=>b.disabled=on);pdfSubmit.disabled=on}
-pdfFile.addEventListener("change",()=>{const file=pdfFile.files[0];pdfResult.style.display="none";pdfStatus.textContent="";if(!file){pdfFileName.textContent="No PDF selected";return}if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){pdfFile.value="";pdfFileName.textContent="Invalid file. Please select a PDF.";return}if(file.size>5*1024*1024){pdfFile.value="";pdfFileName.textContent="File is larger than 5 MB. Please choose a smaller PDF.";return}if(file.size===0){pdfFile.value="";pdfFileName.textContent="This PDF is empty.";return}pdfFileName.textContent=file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)"});
-document.querySelectorAll(".pdf-action").forEach(button=>button.addEventListener("click",()=>{selectedPdfAction=button.dataset.action;pdfQuestion.style.display=selectedPdfAction==="ask"?"block":"none";pdfSubmit.style.display=selectedPdfAction==="ask"?"block":"none";pdfStatus.textContent="";if(selectedPdfAction!=="ask")processPdf(selectedPdfAction);else pdfQuestion.focus()}));
-pdfSubmit.addEventListener("click",()=>processPdf("ask"));pdfQuestion.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();processPdf("ask")}});
-async function processPdf(action){if(pdfBusy)return;const file=pdfFile.files[0];if(!file){pdfStatus.textContent="Please select a PDF first.";return}if(action==="ask"&&!pdfQuestion.value.trim()){pdfStatus.textContent="Please enter your question.";return}if(file.size>5*1024*1024){pdfStatus.textContent="PDF must be 5 MB or smaller.";return}setPdfBusy(true);pdfResult.style.display="none";pdfStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Processing your PDF. This may take a little time...';try{const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=()=>reject(new Error("Could not read this PDF."));reader.readAsDataURL(file)});const response=await fetch(PDF_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pdfBase64:base64,action:action,question:action==="ask"?pdfQuestion.value.trim():""})});let data;try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}if(!response.ok)throw new Error(data.error||"PDF processing failed.");if(!data.answer)throw new Error("The server did not return an answer.");pdfResult.innerHTML='<div class="pdf-result-title">FUTUREMINDNOVA AI · PDF RESULT</div>'+formatAnswer(data.answer);const copy=document.createElement("button");copy.className="copy-answer";copy.textContent="Copy Answer";copy.addEventListener("click",()=>copyAnswer(data.answer,copy));pdfResult.append(copy);pdfResult.style.display="block";pdfStatus.textContent="PDF processed successfully!";pdfResult.scrollIntoView({behavior:"smooth",block:"start"})}catch(error){pdfStatus.textContent="Error: "+(error.message||"Please try again.")}finally{setPdfBusy(false)}}
-document.getElementById("pdfBack").addEventListener("click",()=>{if(pdfBusy)return;closePdfGenius();selectedTool=currentSession()?.tool||"Study Assistant";updateToolButtons();renderChat()});
+
+function setPdfBusy(on){
+ pdfBusy=on;
+ document.querySelectorAll(".pdf-action").forEach(b=>b.disabled=on);
+ pdfSubmit.disabled=on;
+}
+
+pdfFile.addEventListener("change",()=>{
+ const file=pdfFile.files[0];
+
+ pdfResult.style.display="none";
+ pdfStatus.textContent="";
+
+ if(!file){
+  pdfFileName.textContent="No PDF selected";
+  return;
+ }
+
+ if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
+  pdfFile.value="";
+  pdfFileName.textContent="Invalid file. Please select a PDF.";
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  pdfFile.value="";
+  pdfFileName.textContent="File is larger than 5 MB. Please choose a smaller PDF.";
+  return;
+ }
+
+ if(file.size===0){
+  pdfFile.value="";
+  pdfFileName.textContent="This PDF is empty.";
+  return;
+ }
+
+ pdfFileName.textContent=file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)";
+});
+
+document.querySelectorAll(".pdf-action").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedPdfAction=button.dataset.action;
+
+  pdfQuestion.style.display=selectedPdfAction==="ask"?"block":"none";
+  pdfSubmit.style.display=selectedPdfAction==="ask"?"block":"none";
+  pdfStatus.textContent="";
+
+  if(selectedPdfAction!=="ask"){
+   processPdf(selectedPdfAction);
+  }else{
+   pdfQuestion.focus();
+  }
+ });
+});
+
+pdfSubmit.addEventListener("click",()=>processPdf("ask"));
+
+pdfQuestion.addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey){
+  event.preventDefault();
+  processPdf("ask");
+ }
+});
+
+async function processPdf(action){
+ if(pdfBusy)return;
+
+ const file=pdfFile.files[0];
+
+ if(!file){
+  pdfStatus.textContent="Please select a PDF first.";
+  return;
+ }
+
+ if(action==="ask"&&!pdfQuestion.value.trim()){
+  pdfStatus.textContent="Please enter your question.";
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  pdfStatus.textContent="PDF must be 5 MB or smaller.";
+  return;
+ }
+
+ setPdfBusy(true);
+ pdfResult.style.display="none";
+ pdfStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Processing your PDF. This may take a little time...';
+
+ try{
+  const base64=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(String(reader.result).split(",")[1]);
+   reader.onerror=()=>reject(new Error("Could not read this PDF."));
+   reader.readAsDataURL(file);
+  });
+
+  const response=await fetch(PDF_API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    pdfBase64:base64,
+    action:action,
+    question:action==="ask"?pdfQuestion.value.trim():""
+   })
+  });
+
+  let data;
+
+  try{
+   data=await response.json();
+  }catch(e){
+   throw new Error("The server returned an invalid response.");
+  }
+
+  if(!response.ok){
+   throw new Error(data.error||"PDF processing failed.");
+  }
+
+  if(!data.answer){
+   throw new Error("The server did not return an answer.");
+  }
+
+  pdfResult.innerHTML='<div class="pdf-result-title">FUTUREMINDNOVA AI · PDF RESULT</div>'+formatAnswer(data.answer);
+
+  const copy=document.createElement("button");
+  copy.className="copy-answer";
+  copy.textContent="Copy Answer";
+  copy.addEventListener("click",()=>copyAnswer(data.answer,copy));
+
+  pdfResult.append(copy);
+  pdfResult.style.display="block";
+  pdfStatus.textContent="PDF processed successfully!";
+  pdfResult.scrollIntoView({behavior:"smooth",block:"start"});
+
+ }catch(error){
+  pdfStatus.textContent="Error: "+(error.message||"Please try again.");
+ }finally{
+  setPdfBusy(false);
+ }
+}
+
+document.getElementById("pdfBack").addEventListener("click",()=>{
+ if(pdfBusy)return;
+ closePdfGenius();
+ selectedTool=currentSession()?.tool||"Study Assistant";
+ updateToolButtons();
+ renderChat();
+});
 
 /* PRESENTATION MAKER */
-const presentationTopic=document.getElementById("presentationTopic"),slideCount=document.getElementById("slideCount"),slideStyle=document.getElementById("slideStyle"),presentationAudience=document.getElementById("presentationAudience"),presentationStatus=document.getElementById("presentationStatus"),slideResults=document.getElementById("slideResults"),generatePresentationButton=document.getElementById("generatePresentation");
-function setPresentationBusy(on){presentationBusy=on;generatePresentationButton.disabled=on;generatePresentationButton.textContent=on?"Generating...":"✨ Generate Presentation"}
-function cleanSlideData(data){if(Array.isArray(data))return data;if(data&&Array.isArray(data.slides))return data.slides;if(data&&data.presentation&&Array.isArray(data.presentation.slides))return data.presentation.slides;return null}
-function extractJSON(text){let cleaned=String(text||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"").trim();try{return JSON.parse(cleaned)}catch(e){}const start=cleaned.indexOf("{"),end=cleaned.lastIndexOf("}");if(start!==-1&&end>start){try{return JSON.parse(cleaned.slice(start,end+1))}catch(e){}}const a=cleaned.indexOf("["),b=cleaned.lastIndexOf("]");if(a!==-1&&b>a){try{return JSON.parse(cleaned.slice(a,b+1))}catch(e){}}throw new Error("The AI returned an unexpected format. Please try again.")}
-async function generatePresentation(){if(presentationBusy)return;const topic=presentationTopic.value.trim();if(!topic){presentationStatus.textContent="Please enter a presentation topic.";presentationTopic.focus();return}const count=Number(slideCount.value),style=slideStyle.value,audience=presentationAudience.value.trim()||"General audience";const prompt=`Create a useful ${count}-slide presentation about: ${topic}.\nAudience: ${audience}.\nStyle: ${style}.\nReturn ONLY valid JSON. Do not use markdown code fences or extra text.\nUse exactly this JSON structure:\n{"title":"Presentation title","slides":[{"title":"Slide title","content":["Point one","Point two","Point three"]}]}\nRules: Create exactly ${count} slides. Each slide must have a short title and 3 to 5 concise bullet points. Make the first slide an engaging introduction and the final slide a conclusion. Use clear, accurate information. Do not invent statistics, research, quotations or sources. JSON must be valid.`;setPresentationBusy(true);presentationStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Creating your presentation. Please wait...';slideResults.innerHTML="";try{const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Presentation Maker. Follow these instructions exactly:\n\n"+prompt})});let data;try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}if(!response.ok)throw new Error(data.error||"Presentation generation failed.");if(!data.answer)throw new Error("The AI did not return presentation content.");const parsed=extractJSON(data.answer),slides=cleanSlideData(parsed);if(!slides||!slides.length)throw new Error("No slides were found in the AI response.");if(slides.length>15)slides.length=15;presentationSlides=slides.map((slide,index)=>({title:String(slide.title||("Slide "+(index+1))),content:Array.isArray(slide.content)?slide.content.map(x=>String(x)):String(slide.content||"").split(/\n/).filter(Boolean)}));if(presentationSlides.some(s=>!s.content.length))throw new Error("Some slides have no content. Please generate again.");renderSlides(parsed.title||topic);presentationStatus.textContent="Your presentation is ready! You can edit the slides below.";slideResults.scrollIntoView({behavior:"smooth",block:"start"})}catch(error){presentationStatus.textContent="Error: "+(error.message||"Please try again.")}finally{setPresentationBusy(false)}}
-function renderSlides(title){slideResults.innerHTML="";const toolbar=document.createElement("div");toolbar.className="slide-toolbar";const heading=document.createElement("h3");heading.textContent=title+" · "+presentationSlides.length+" slides";const buttons=document.createElement("div");buttons.className="presentation-buttons";const ppt=document.createElement("button");ppt.className="primary-action";ppt.textContent="⬇ Download PowerPoint";ppt.addEventListener("click",downloadPowerPoint);const print=document.createElement("button");print.className="secondary-action";print.textContent="Print / Save as PDF";print.addEventListener("click",printPresentation);const copy=document.createElement("button");copy.className="secondary-action";copy.textContent="Copy all slides";copy.addEventListener("click",copyPresentation);buttons.append(ppt,print,copy);toolbar.append(heading,buttons);const list=document.createElement("div");list.className="slide-list";presentationSlides.forEach((slide,index)=>{const card=document.createElement("article");card.className="slide-card";const top=document.createElement("div");top.className="slide-card-top";const number=document.createElement("span");number.textContent="SLIDE "+(index+1);const count=document.createElement("span");count.className="slide-count";count.textContent=slide.content.length+" points";top.append(number,count);const titleLabel=document.createElement("label");titleLabel.textContent="Slide title";const titleInput=document.createElement("input");titleInput.value=slide.title;titleInput.maxLength=180;const contentLabel=document.createElement("label");contentLabel.textContent="Slide content (one point per line)";const contentInput=document.createElement("textarea");contentInput.value=slide.content.join("\n");const preview=document.createElement("div");preview.style.cssText="margin-top:15px;padding:12px;border-radius:9px;background:rgba(1,10,19,.65)";const previewTitle=document.createElement("h3");previewTitle.textContent=slide.title;const previewContent=document.createElement("p");previewContent.textContent=slide.content.map(x=>"• "+x).join("\n");preview.append(previewTitle,previewContent);titleInput.addEventListener("input",()=>{presentationSlides[index].title=titleInput.value;previewTitle.textContent=titleInput.value});contentInput.addEventListener("input",()=>{presentationSlides[index].content=contentInput.value.split("\n").map(x=>x.trim()).filter(Boolean);previewContent.textContent=presentationSlides[index].content.map(x=>"• "+x).join("\n");count.textContent=presentationSlides[index].content.length+" points"});const editor=document.createElement("div");editor.className="slide-editor";editor.append(titleLabel,titleInput,contentLabel,contentInput);card.append(top,editor,preview);list.append(card)});slideResults.append(toolbar,list)}
-function presentationPlainText(){return presentationSlides.map((s,i)=>"SLIDE "+(i+1)+"\n"+s.title+"\n"+s.content.map(x=>"• "+x).join("\n")).join("\n\n")}
-async function copyPresentation(){if(!presentationSlides.length)return;try{await navigator.clipboard.writeText(presentationPlainText());presentationStatus.textContent="Presentation copied to clipboard!"}catch(e){presentationStatus.textContent="Copy was unavailable in this browser."}}
-function printPresentation(){if(!presentationSlides.length)return;const win=window.open("","_blank");if(!win){presentationStatus.textContent="Please allow pop-ups to print your presentation.";return}const slidesHTML=presentationSlides.map((s,i)=>`<section class="slide"><small>SLIDE ${i+1}</small><h1>${escapeHTML(s.title)}</h1><ul>${s.content.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")}</ul><footer>FutureMindNova AI</footer></section>`).join("");win.document.write(`<!DOCTYPE html><html><head><title>Presentation</title><meta charset="UTF-8"><style>body{font-family:Arial;color:#142536;margin:0}.slide{min-height:90vh;padding:9vh 9vw;box-sizing:border-box;page-break-after:always;position:relative}small{color:#1685b8;letter-spacing:2px;font-weight:bold}h1{font-size:34px;color:#123d5a;margin:35px 0}li{font-size:21px;line-height:1.6;margin:18px 0}footer{position:absolute;bottom:30px;color:#789}@media print{.slide{height:100vh;min-height:0}}</style></head><body>${slidesHTML}<script>window.onload=()=>window.print();<\/script></body></html>`);win.document.close()}
-async function downloadPowerPoint(){if(!presentationSlides.length)return;if(!window.PptxGenJS){presentationStatus.textContent="PowerPoint library did not load. Check your internet connection and refresh.";return}try{const pptx=new window.PptxGenJS();pptx.layout="LAYOUT_WIDE";pptx.author="FutureMindNova AI";pptx.subject="AI-generated presentation";pptx.title=presentationTopic.value.trim()||"FutureMindNova Presentation";pptx.company="FutureMindNova AI";pptx.theme={headFontFace:"Aptos Display",bodyFontFace:"Aptos",lang:"en-US"};presentationSlides.forEach((slide,index)=>{const page=pptx.addSlide();page.background={color:"06182A"};page.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.333,h:.16,line:{color:"35BFFF",transparency:100},fill:{color:"35BFFF"}});page.addText("FUTUREMINDNOVA AI",{x:.65,y:.42,w:5,h:.25,fontFace:"Aptos",fontSize:10,bold:true,color:"8CEAFF",charSpacing:2,margin:0});page.addText(slide.title,{x:.75,y:1.25,w:11.8,h:1.15,fontFace:"Aptos Display",fontSize:30,bold:true,color:"FFFFFF",margin:.04,fit:"shrink"});const bullets=slide.content.map(text=>({text,options:{bullet:{indent:18},hanging:4,breakLine:true}}));page.addText(bullets,{x:1,y:2.75,w:11,h:3.8,fontFace:"Aptos",fontSize:20,color:"D9F3FF",paraSpaceAfterPt:16,fit:"shrink",margin:.08,valign:"mid"});page.addText((index+1)+" / "+presentationSlides.length,{x:11.8,y:7.05,w:.8,h:.2,fontSize:9,color:"9EB9CB",align:"right",margin:0})});const filename=(presentationTopic.value.trim()||"FutureMindNova-Presentation").replace(/[^a-z0-9\- ]/gi,"").trim().replace(/\s+/g,"-").slice(0,55)||"FutureMindNova-Presentation";await pptx.writeFile({fileName:filename+".pptx"});presentationStatus.textContent="PowerPoint downloaded successfully!"}catch(error){presentationStatus.textContent="PowerPoint export error: "+(error.message||"Please try again.")}}
+
+const presentationTopic=document.getElementById("presentationTopic");
+const slideCount=document.getElementById("slideCount");
+const slideStyle=document.getElementById("slideStyle");
+const presentationAudience=document.getElementById("presentationAudience");
+const presentationStatus=document.getElementById("presentationStatus");
+const slideResults=document.getElementById("slideResults");
+const generatePresentationButton=document.getElementById("generatePresentation");
+
+function setPresentationBusy(on){
+ presentationBusy=on;
+ generatePresentationButton.disabled=on;
+ generatePresentationButton.textContent=on?"Generating...":"✨ Generate Presentation";
+}
+
+function cleanSlideData(data){
+ if(Array.isArray(data))return data;
+ if(data&&Array.isArray(data.slides))return data.slides;
+ if(data&&data.presentation&&Array.isArray(data.presentation.slides))return data.presentation.slides;
+ return null;
+}
+
+function extractJSON(text){
+ let cleaned=String(text||"").trim()
+  .replace(/^```(?:json)?\s*/i,"")
+  .replace(/\s*```$/,"")
+  .trim();
+
+ try{return JSON.parse(cleaned)}catch(e){}
+
+ const start=cleaned.indexOf("{");
+ const end=cleaned.lastIndexOf("}");
+
+ if(start!==-1&&end>start){
+  try{return JSON.parse(cleaned.slice(start,end+1))}catch(e){}
+ }
+
+ const a=cleaned.indexOf("[");
+ const b=cleaned.lastIndexOf("]");
+
+ if(a!==-1&&b>a){
+  try{return JSON.parse(cleaned.slice(a,b+1))}catch(e){}
+ }
+
+ throw new Error("The AI returned an unexpected format. Please try again.");
+}
+
+async function generatePresentation(){
+ if(presentationBusy)return;
+
+ const topic=presentationTopic.value.trim();
+
+ if(!topic){
+  presentationStatus.textContent="Please enter a presentation topic.";
+  presentationTopic.focus();
+  return;
+ }
+
+ const count=Number(slideCount.value);
+ const style=slideStyle.value;
+ const audience=presentationAudience.value.trim()||"General audience";
+
+ const prompt=`Create a useful ${count}-slide presentation about: ${topic}.
+Audience: ${audience}.
+Style: ${style}.
+Return ONLY valid JSON. Do not use markdown code fences or extra text.
+Use exactly this JSON structure:
+{"title":"Presentation title","slides":[{"title":"Slide title","content":["Point one","Point two","Point three"]}]}
+Rules: Create exactly ${count} slides. Each slide must have a short title and 3 to 5 concise bullet points. Make the first slide an engaging introduction and the final slide a conclusion. Use clear, accurate information. Do not invent statistics, research, quotations or sources. JSON must be valid.`;
+
+ setPresentationBusy(true);
+ presentationStatus.innerHTML='<span class="spinner" style="display:inline-block;vertical-align:middle"></span> Creating your presentation. Please wait...';
+ slideResults.innerHTML="";
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    message:"Presentation Maker. Follow these instructions exactly:\n\n"+prompt
+   })
+  });
+
+  let data;
+
+  try{
+   data=await response.json();
+  }catch(e){
+   throw new Error("The server returned an invalid response.");
+  }
+
+  if(!response.ok){
+   throw new Error(data.error||"Presentation generation failed.");
+  }
+
+  if(!data.answer){
+   throw new Error("The AI did not return presentation content.");
+  }
+
+  const parsed=extractJSON(data.answer);
+  const slides=cleanSlideData(parsed);
+
+  if(!slides||!slides.length){
+   throw new Error("No slides were found in the AI response.");
+  }
+
+  if(slides.length>15)slides.length=15;
+
+  presentationSlides=slides.map((slide,index)=>({
+   title:String(slide.title||("Slide "+(index+1))),
+   content:Array.isArray(slide.content)
+    ?slide.content.map(x=>String(x))
+    :String(slide.content||"").split(/\n/).filter(Boolean)
+  }));
+
+  if(presentationSlides.some(s=>!s.content.length)){
+   throw new Error("Some slides have no content. Please generate again.");
+  }
+
+  renderSlides(parsed.title||topic);
+  presentationStatus.textContent="Your presentation is ready! You can edit the slides below.";
+  slideResults.scrollIntoView({behavior:"smooth",block:"start"});
+
+ }catch(error){
+  presentationStatus.textContent="Error: "+(error.message||"Please try again.");
+ }finally{
+  setPresentationBusy(false);
+ }
+}
+
+function renderSlides(title){
+ slideResults.innerHTML="";
+
+ const toolbar=document.createElement("div");
+ toolbar.className="slide-toolbar";
+
+ const heading=document.createElement("h3");
+ heading.textContent=title+" · "+presentationSlides.length+" slides";
+
+ const buttons=document.createElement("div");
+ buttons.className="presentation-buttons";
+
+ const ppt=document.createElement("button");
+ ppt.className="primary-action";
+ ppt.textContent="⬇ Download PowerPoint";
+ ppt.addEventListener("click",downloadPowerPoint);
+
+ const print=document.createElement("button");
+ print.className="secondary-action";
+ print.textContent="Print / Save as PDF";
+ print.addEventListener("click",printPresentation);
+
+ const copy=document.createElement("button");
+ copy.className="secondary-action";
+ copy.textContent="Copy all slides";
+ copy.addEventListener("click",copyPresentation);
+
+ buttons.append(ppt,print,copy);
+ toolbar.append(heading,buttons);
+
+ const list=document.createElement("div");
+ list.className="slide-list";
+
+ presentationSlides.forEach((slide,index)=>{
+  const card=document.createElement("article");
+  card.className="slide-card";
+
+  const top=document.createElement("div");
+  top.className="slide-card-top";
+
+  const number=document.createElement("span");
+  number.textContent="SLIDE "+(index+1);
+
+  const count=document.createElement("span");
+  count.className="slide-count";
+  count.textContent=slide.content.length+" points";
+
+  top.append(number,count);
+
+  const titleLabel=document.createElement("label");
+  titleLabel.textContent="Slide title";
+
+  const titleInput=document.createElement("input");
+  titleInput.value=slide.title;
+  titleInput.maxLength=180;
+
+  const contentLabel=document.createElement("label");
+  contentLabel.textContent="Slide content (one point per line)";
+
+  const contentInput=document.createElement("textarea");
+  contentInput.value=slide.content.join("\n");
+
+  const preview=document.createElement("div");
+  preview.style.cssText="margin-top:15px;padding:12px;border-radius:9px;background:rgba(1,10,19,.65)";
+
+  const previewTitle=document.createElement("h3");
+  previewTitle.textContent=slide.title;
+
+  const previewContent=document.createElement("p");
+  previewContent.textContent=slide.content.map(x=>"• "+x).join("\n");
+
+  preview.append(previewTitle,previewContent);
+
+  titleInput.addEventListener("input",()=>{
+   presentationSlides[index].title=titleInput.value;
+   previewTitle.textContent=titleInput.value;
+  });
+
+  contentInput.addEventListener("input",()=>{
+   presentationSlides[index].content=contentInput.value
+    .split("\n").map(x=>x.trim()).filter(Boolean);
+
+   previewContent.textContent=presentationSlides[index].content.map(x=>"• "+x).join("\n");
+   count.textContent=presentationSlides[index].content.length+" points";
+  });
+
+  const editor=document.createElement("div");
+  editor.className="slide-editor";
+  editor.append(titleLabel,titleInput,contentLabel,contentInput);
+
+  card.append(top,editor,preview);
+  list.append(card);
+ });
+
+ slideResults.append(toolbar,list);
+}
+
+function presentationPlainText(){
+ return presentationSlides.map((s,i)=>
+  "SLIDE "+(i+1)+"\n"+s.title+"\n"+s.content.map(x=>"• "+x).join("\n")
+ ).join("\n\n");
+}
+
+async function copyPresentation(){
+ if(!presentationSlides.length)return;
+
+ try{
+  await navigator.clipboard.writeText(presentationPlainText());
+  presentationStatus.textContent="Presentation copied to clipboard!";
+ }catch(e){
+  presentationStatus.textContent="Copy was unavailable in this browser.";
+ }
+}
+
+function printPresentation(){
+ if(!presentationSlides.length)return;
+
+ const win=window.open("","_blank");
+
+ if(!win){
+  presentationStatus.textContent="Please allow pop-ups to print your presentation.";
+  return;
+ }
+
+ const slidesHTML=presentationSlides.map((s,i)=>
+  `<section class="slide"><small>SLIDE ${i+1}</small><h1>${escapeHTML(s.title)}</h1><ul>${s.content.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")}</ul><footer>FutureMindNova AI</footer></section>`
+ ).join("");
+
+ win.document.write(`<!DOCTYPE html><html><head><title>Presentation</title><meta charset="UTF-8"><style>body{font-family:Arial;color:#142536;margin:0}.slide{min-height:90vh;padding:9vh 9vw;box-sizing:border-box;page-break-after:always;position:relative}small{color:#1685b8;letter-spacing:2px;font-weight:bold}h1{font-size:34px;color:#123d5a;margin:35px 0}li{font-size:21px;line-height:1.6;margin:18px 0}footer{position:absolute;bottom:30px;color:#789}@media print{.slide{height:100vh;min-height:0}}</style></head><body>${slidesHTML}<script>window.onload=()=>window.print();<\/script></body></html>`);
+
+ win.document.close();
+}
+
+async function downloadPowerPoint(){
+ if(!presentationSlides.length)return;
+
+ if(!window.PptxGenJS){
+  presentationStatus.textContent="PowerPoint library did not load. Check your internet connection and refresh.";
+  return;
+ }
+
+ try{
+  const pptx=new window.PptxGenJS();
+
+  pptx.layout="LAYOUT_WIDE";
+  pptx.author="FutureMindNova AI";
+  pptx.subject="AI-generated presentation";
+  pptx.title=presentationTopic.value.trim()||"FutureMindNova Presentation";
+  pptx.company="FutureMindNova AI";
+  pptx.theme={
+   headFontFace:"Aptos Display",
+   bodyFontFace:"Aptos",
+   lang:"en-US"
+  };
+
+  presentationSlides.forEach((slide,index)=>{
+   const page=pptx.addSlide();
+
+   page.background={color:"06182A"};
+
+   page.addShape(pptx.ShapeType.rect,{
+    x:0,y:0,w:13.333,h:.16,
+    line:{color:"35BFFF",transparency:100},
+    fill:{color:"35BFFF"}
+   });
+
+   page.addText("FUTUREMINDNOVA AI",{
+    x:.65,y:.42,w:5,h:.25,
+    fontFace:"Aptos",fontSize:10,bold:true,
+    color:"8CEAFF",charSpacing:2,margin:0
+   });
+
+   page.addText(slide.title,{
+    x:.75,y:1.25,w:11.8,h:1.15,
+    fontFace:"Aptos Display",fontSize:30,
+    bold:true,color:"FFFFFF",margin:.04,fit:"shrink"
+   });
+
+   const bullets=slide.content.map(text=>({
+    text,
+    options:{
+     bullet:{indent:18},
+     hanging:4,
+     breakLine:true
+    }
+   }));
+
+   page.addText(bullets,{
+    x:1,y:2.75,w:11,h:3.8,
+    fontFace:"Aptos",fontSize:20,
+    color:"D9F3FF",paraSpaceAfterPt:16,
+    fit:"shrink",margin:.08,valign:"mid"
+   });
+
+   page.addText((index+1)+" / "+presentationSlides.length,{
+    x:11.8,y:7.05,w:.8,h:.2,
+    fontSize:9,color:"9EB9CB",
+    align:"right",margin:0
+   });
+  });
+
+  const filename=(presentationTopic.value.trim()||"FutureMindNova-Presentation")
+   .replace(/[^a-z0-9\- ]/gi,"")
+   .trim()
+   .replace(/\s+/g,"-")
+   .slice(0,55)||"FutureMindNova-Presentation";
+
+  await pptx.writeFile({fileName:filename+".pptx"});
+  presentationStatus.textContent="PowerPoint downloaded successfully!";
+
+ }catch(error){
+  presentationStatus.textContent="PowerPoint export error: "+(error.message||"Please try again.");
+ }
+}
+
 generatePresentationButton.addEventListener("click",generatePresentation);
-document.getElementById("clearPresentation").addEventListener("click",()=>{if(presentationBusy)return;presentationTopic.value="";presentationAudience.value="";slideCount.value="8";slideStyle.value="Professional";presentationSlides=[];slideResults.innerHTML="";presentationStatus.textContent=""});
-document.getElementById("presentationBack").addEventListener("click",()=>{if(presentationBusy)return;closePresentation();selectedTool=currentSession()?.tool||"Study Assistant";updateToolButtons();renderChat()});
+
+document.getElementById("clearPresentation").addEventListener("click",()=>{
+ if(presentationBusy)return;
+
+ presentationTopic.value="";
+ presentationAudience.value="";
+ slideCount.value="8";
+ slideStyle.value="Professional";
+ presentationSlides=[];
+ slideResults.innerHTML="";
+ presentationStatus.textContent="";
+});
+
+document.getElementById("presentationBack").addEventListener("click",()=>{
+ if(presentationBusy)return;
+
+ closePresentation();
+ selectedTool=currentSession()?.tool||"Study Assistant";
+ updateToolButtons();
+ renderChat();
+});
 
 /* RESUME BUILDER */
-const resumeFieldIds=["resumeName","resumeTitle","resumeEmail","resumePhone","resumeLocation","resumeSummary","resumeEducation","resumeDegree","resumeStudyDates","resumeEducationDetails","resumeJobTitle","resumeCompany","resumeJobDates","resumeJobDetails","resumeSkills","resumeLanguages","resumeTemplate"];
-const resumeStatus=document.getElementById("resumeStatus"),resumePreview=document.getElementById("resumePreview");
-function getResumeData(){const data={};resumeFieldIds.forEach(id=>data[id]=document.getElementById(id).value);return data}
-function setResumeData(data){resumeFieldIds.forEach(id=>{if(data&&typeof data[id]==="string")document.getElementById(id).value=data[id]})}
-function saveResume(){try{localStorage.setItem(RESUME_KEY,JSON.stringify(getResumeData()))}catch(e){resumeStatus.textContent="Could not save resume data in this browser."}}
-function loadResume(){try{const saved=JSON.parse(localStorage.getItem(RESUME_KEY)||"null");if(saved)setResumeData(saved)}catch(e){}updateResumePreview()}
-function setPreviewText(id,value,placeholder){const el=document.getElementById(id);el.textContent=value||placeholder;if(!value)el.classList.add("empty-resume");else el.classList.remove("empty-resume")}
-function updateResumePreview(){const d=getResumeData(),name=d.resumeName.trim(),contact=[d.resumeEmail,d.resumePhone,d.resumeLocation].filter(Boolean).join("  |  ");resumePreview.className="resume-preview "+(d.resumeTemplate||"modern");setPreviewText("previewName",name,"Your Name");setPreviewText("previewContact",contact,"Your email · Phone · Location");setPreviewText("previewSummary",d.resumeSummary.trim(),"Your professional summary will appear here.");const edu=document.getElementById("previewEducation");edu.innerHTML="";if(d.resumeEducation||d.resumeDegree||d.resumeStudyDates||d.resumeEducationDetails){const title=document.createElement("p");title.className="resume-entry-title";title.textContent=[d.resumeDegree,d.resumeEducation].filter(Boolean).join(" — ")||"Education";edu.append(title);const date=document.createElement("p");date.className="resume-muted";date.textContent=d.resumeStudyDates;edu.append(date);if(d.resumeEducationDetails){const detail=document.createElement("p");detail.textContent=d.resumeEducationDetails;edu.append(detail)}}else edu.innerHTML='<p class="empty-resume">Your education details will appear here.</p>';const exp=document.getElementById("previewExperience");exp.innerHTML="";if(d.resumeJobTitle||d.resumeCompany||d.resumeJobDates||d.resumeJobDetails){const title=document.createElement("p");title.className="resume-entry-title";title.textContent=[d.resumeJobTitle,d.resumeCompany].filter(Boolean).join(" — ")||"Work Experience";exp.append(title);const date=document.createElement("p");date.className="resume-muted";date.textContent=d.resumeJobDates;exp.append(date);if(d.resumeJobDetails){const detail=document.createElement("p");detail.textContent=d.resumeJobDetails;exp.append(detail)}}else exp.innerHTML='<p class="empty-resume">Your work experience will appear here.</p>';const skills=document.getElementById("previewSkills");skills.innerHTML="";const skillItems=d.resumeSkills.split(",").map(x=>x.trim()).filter(Boolean);if(skillItems.length){const ul=document.createElement("ul");skillItems.forEach(skill=>{const li=document.createElement("li");li.textContent=skill;ul.append(li)});skills.append(ul)}else skills.innerHTML='<p class="empty-resume">Your skills will appear here.</p>';document.getElementById("previewLanguagesWrap").style.display=d.resumeLanguages.trim()?"block":"none";document.getElementById("previewLanguages").textContent=d.resumeLanguages;saveResume()}
-resumeFieldIds.forEach(id=>document.getElementById(id).addEventListener("input",updateResumePreview));
-document.getElementById("updateResume").addEventListener("click",()=>{updateResumePreview();resumeStatus.textContent="Resume preview updated and saved in this browser."});
-document.getElementById("clearResume").addEventListener("click",()=>{if(!confirm("Clear all your resume information?"))return;resumeFieldIds.forEach(id=>document.getElementById(id).value="");document.getElementById("resumeTemplate").value="modern";updateResumePreview();resumeStatus.textContent="Resume form cleared."});
-function resumePlainText(){const d=getResumeData();return `${d.resumeName}\n${d.resumeTitle}\n${[d.resumeEmail,d.resumePhone,d.resumeLocation].filter(Boolean).join(" | ")}\n\nPROFESSIONAL SUMMARY\n${d.resumeSummary}\n\nEDUCATION\n${[d.resumeDegree,d.resumeEducation,d.resumeStudyDates,d.resumeEducationDetails].filter(Boolean).join("\n")}\n\nWORK EXPERIENCE\n${[d.resumeJobTitle,d.resumeCompany,d.resumeJobDates,d.resumeJobDetails].filter(Boolean).join("\n")}\n\nSKILLS\n${d.resumeSkills}\n\nLANGUAGES\n${d.resumeLanguages}`.trim()}
-function requireResumeName(){if(!document.getElementById("resumeName").value.trim()){resumeStatus.textContent="Please enter your name first.";document.getElementById("resumeName").focus();return false}return true}
-document.getElementById("printResume").addEventListener("click",()=>{if(!requireResumeName())return;updateResumePreview();document.body.classList.add("print-resume");window.print();setTimeout(()=>document.body.classList.remove("print-resume"),700)});
-document.getElementById("copyResume").addEventListener("click",async()=>{if(!requireResumeName())return;try{await navigator.clipboard.writeText(resumePlainText());resumeStatus.textContent="Resume copied to clipboard!"}catch(e){resumeStatus.textContent="Copy is unavailable in this browser."}});
-document.getElementById("downloadResume").addEventListener("click",()=>{if(!requireResumeName())return;downloadText(resumePlainText(),(document.getElementById("resumeName").value.trim().replace(/[^a-z0-9]/gi,"_")||"My_Resume")+".txt");resumeStatus.textContent="Your resume text file has been downloaded."});
-function downloadText(text,filename){const blob=new Blob([text],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function resumeFacts(){const d=getResumeData();return `PERSONAL INFORMATION\nName: ${d.resumeName}\nProfessional title: ${d.resumeTitle}\nEmail: ${d.resumeEmail}\nPhone: ${d.resumePhone}\nLocation: ${d.resumeLocation}\nSUMMARY: ${d.resumeSummary}\nEDUCATION: ${d.resumeDegree} at ${d.resumeEducation}; Dates: ${d.resumeStudyDates}; Details: ${d.resumeEducationDetails}\nWORK: ${d.resumeJobTitle} at ${d.resumeCompany}; Dates: ${d.resumeJobDates}; Details: ${d.resumeJobDetails}\nSKILLS: ${d.resumeSkills}\nLANGUAGES: ${d.resumeLanguages}`.slice(0,2600)}
-async function callResumeAI(prompt){const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Resume Builder: "+prompt})});let data;try{data=await response.json()}catch(e){throw new Error("The server returned an invalid response.")}if(!response.ok)throw new Error(data.error||"AI request failed.");if(!data.answer)throw new Error("AI did not return an answer.");return String(data.answer).trim()}
-function setResumeBusy(on,button,label){resumeBusy=on;if(button){button.disabled=on;button.textContent=on?"Working...":label}}
-document.getElementById("aiResumeSummary").addEventListener("click",async()=>{if(resumeBusy)return;if(!requireResumeName())return;const button=document.getElementById("aiResumeSummary"),label="✨ Write my summary with AI";setResumeBusy(true,button,label);resumeStatus.textContent="AI is writing your professional summary...";try{const answer=await callResumeAI(`Write a concise professional resume summary in 3 to 5 sentences. Use ONLY the facts below. Never invent qualifications, work experience, skills, achievements or personal details. If the person has limited experience, present their education and genuine skills positively. Return only the summary.\n${resumeFacts()}`);document.getElementById("resumeSummary").value=answer.slice(0,1500);updateResumePreview();resumeStatus.textContent="AI summary created. Please review it."}catch(e){resumeStatus.textContent="Error: "+e.message}finally{setResumeBusy(false,button,label)}});
-document.getElementById("aiCreateResume").addEventListener("click",async()=>{if(resumeBusy)return;if(!requireResumeName())return;const button=document.getElementById("aiCreateResume"),label="Create My Complete Resume";setResumeBusy(true,button,label);resumeStatus.textContent="AI is creating your complete resume...";try{const prompt=`Create a complete, professional resume using only the information supplied below. Improve wording and organize the information. Never invent facts, skills, qualifications, dates, achievements, employers or contact information. Keep blank fields blank. For someone without work experience, do not create fake experience. Return ONLY valid JSON with these keys: {"summary":"","educationDetails":"","jobDetails":"","skills":""}. Values must be strings. Keep summary under 100 words, educationDetails under 60 words, jobDetails under 100 words, skills as a comma-separated list of only supplied skills. Facts:\n${resumeFacts()}`;const answer=await callResumeAI(prompt);const result=extractJSON(answer);if(result.summary)document.getElementById("resumeSummary").value=String(result.summary).slice(0,1500);if(result.educationDetails)document.getElementById("resumeEducationDetails").value=String(result.educationDetails).slice(0,200);if(result.jobDetails)document.getElementById("resumeJobDetails").value=String(result.jobDetails).slice(0,1200);if(result.skills)document.getElementById("resumeSkills").value=String(result.skills).slice(0,1000);updateResumePreview();resumeStatus.textContent="Your resume has been created! Review every detail and correct anything needed.";document.getElementById("resumePreviewWrap").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){resumeStatus.textContent="Error: "+e.message}finally{setResumeBusy(false,button,label)}});
-document.getElementById("aiImproveResume").addEventListener("click",async()=>{if(resumeBusy)return;if(!requireResumeName())return;const button=document.getElementById("aiImproveResume"),label="Improve My Resume";setResumeBusy(true,button,label);resumeStatus.textContent="AI is improving your resume wording...";try{const prompt=`Improve the wording and professionalism of this resume. Do not add or invent any facts, qualifications, skills, achievements, dates, employers or experience. Preserve the exact meaning. Keep blank fields blank. Return ONLY valid JSON with keys {"summary":"","educationDetails":"","jobDetails":"","skills":""}. Do not change contact details, school, degree, job title, employer or dates. Keep each value concise. Resume facts:\n${resumeFacts()}`;const result=extractJSON(await callResumeAI(prompt));if(typeof result.summary==="string")document.getElementById("resumeSummary").value=result.summary.slice(0,1500);if(typeof result.educationDetails==="string")document.getElementById("resumeEducationDetails").value=result.educationDetails.slice(0,200);if(typeof result.jobDetails==="string")document.getElementById("resumeJobDetails").value=result.jobDetails.slice(0,1200);if(typeof result.skills==="string")document.getElementById("resumeSkills").value=result.skills.slice(0,1000);updateResumePreview();resumeStatus.textContent="Resume wording improved. Please check the updated details."}catch(e){resumeStatus.textContent="Error: "+e.message}finally{setResumeBusy(false,button,label)}});
-document.getElementById("generateCoverLetter").addEventListener("click",async()=>{if(resumeBusy)return;if(!requireResumeName())return;const job=document.getElementById("coverJobTitle").value.trim(),company=document.getElementById("coverCompany").value.trim(),description=document.getElementById("coverJobDescription").value.trim();if(!job){resumeStatus.textContent="Please enter the job title for your cover letter.";document.getElementById("coverJobTitle").focus();return}const button=document.getElementById("generateCoverLetter"),label="Generate Cover Letter";setResumeBusy(true,button,label);resumeStatus.textContent="AI is preparing your cover letter...";try{const answer=await callResumeAI(`Write a professional, clear cover letter for this applicant. Target job: ${job}. Company: ${company||"Not specified"}. Job description: ${description.slice(0,850)||"Not supplied"}. Use only the applicant's real information below. Never claim experience, skills, education, achievements or qualifications not supplied. If experience is missing, emphasize genuine transferable skills and willingness to learn without pretending they have worked before. Do not invent an address or date. Return only the letter text, approximately 180 to 250 words.\n${resumeFacts()}`);coverLetterText=answer;const preview=document.getElementById("coverLetterPreview");preview.textContent=answer;preview.style.display="block";resumeStatus.textContent="Cover letter generated. Review it before sending.";preview.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){resumeStatus.textContent="Error: "+e.message}finally{setResumeBusy(false,button,label)}});
-document.getElementById("copyCoverLetter").addEventListener("click",async()=>{if(!coverLetterText){resumeStatus.textContent="Generate a cover letter first.";return}try{await navigator.clipboard.writeText(coverLetterText);resumeStatus.textContent="Cover letter copied!"}catch(e){resumeStatus.textContent="Copy unavailable in this browser."}});
-document.getElementById("downloadCoverLetter").addEventListener("click",()=>{if(!coverLetterText){resumeStatus.textContent="Generate a cover letter first.";return}downloadText(coverLetterText,"FutureMindNova-Cover-Letter.txt");resumeStatus.textContent="Cover letter downloaded."});
-document.getElementById("resumeBack").addEventListener("click",()=>{if(resumeBusy)return;closeResume();selectedTool=currentSession()?.tool||"Study Assistant";updateToolButtons();renderChat()});
+
+const resumeFieldIds=[
+ "resumeName","resumeTitle","resumeEmail","resumePhone","resumeLocation",
+ "resumeSummary","resumeEducation","resumeDegree","resumeStudyDates",
+ "resumeEducationDetails","resumeJobTitle","resumeCompany","resumeJobDates",
+ "resumeJobDetails","resumeSkills","resumeLanguages","resumeTemplate"
+];
+
+const resumeStatus=document.getElementById("resumeStatus");
+const resumePreview=document.getElementById("resumePreview");
+
+function getResumeData(){
+ const data={};
+ resumeFieldIds.forEach(id=>{
+  data[id]=document.getElementById(id).value;
+ });
+ return data;
+}
+
+function setResumeData(data){
+ resumeFieldIds.forEach(id=>{
+  if(data&&typeof data[id]==="string"){
+   document.getElementById(id).value=data[id];
+  }
+ });
+}
+
+function saveResume(){
+ try{
+  localStorage.setItem(RESUME_KEY,JSON.stringify(getResumeData()));
+ }catch(e){
+  resumeStatus.textContent="Could not save resume data in this browser.";
+ }
+}
+
+function loadResume(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(RESUME_KEY)||"null");
+  if(saved)setResumeData(saved);
+ }catch(e){}
+
+ updateResumePreview();
+}
+
+function setPreviewText(id,value,placeholder){
+ const el=document.getElementById(id);
+ el.textContent=value||placeholder;
+
+ if(!value)el.classList.add("empty-resume");
+ else el.classList.remove("empty-resume");
+}
+
+function updateResumePreview(){
+ const d=getResumeData();
+ const name=d.resumeName.trim();
+
+ const contact=[
+  d.resumeEmail,
+  d.resumePhone,
+  d.resumeLocation
+ ].filter(Boolean).join("  |  ");
+
+ resumePreview.className="resume-preview "+(d.resumeTemplate||"modern");
+
+ setPreviewText("previewName",name,"Your Name");
+ setPreviewText("previewContact",contact,"Your email · Phone · Location");
+ setPreviewText("previewSummary",d.resumeSummary.trim(),"Your professional summary will appear here.");
+
+ const edu=document.getElementById("previewEducation");
+ edu.innerHTML="";
+
+ if(d.resumeEducation||d.resumeDegree||d.resumeStudyDates||d.resumeEducationDetails){
+  const title=document.createElement("p");
+  title.className="resume-entry-title";
+  title.textContent=[d.resumeDegree,d.resumeEducation].filter(Boolean).join(" — ")||"Education";
+  edu.append(title);
+
+  const date=document.createElement("p");
+  date.className="resume-muted";
+  date.textContent=d.resumeStudyDates;
+  edu.append(date);
+
+  if(d.resumeEducationDetails){
+   const detail=document.createElement("p");
+   detail.textContent=d.resumeEducationDetails;
+   edu.append(detail);
+  }
+ }else{
+  edu.innerHTML='<p class="empty-resume">Your education details will appear here.</p>';
+ }
+
+ const exp=document.getElementById("previewExperience");
+ exp.innerHTML="";
+
+ if(d.resumeJobTitle||d.resumeCompany||d.resumeJobDates||d.resumeJobDetails){
+  const title=document.createElement("p");
+  title.className="resume-entry-title";
+  title.textContent=[d.resumeJobTitle,d.resumeCompany].filter(Boolean).join(" — ")||"Work Experience";
+  exp.append(title);
+
+  const date=document.createElement("p");
+  date.className="resume-muted";
+  date.textContent=d.resumeJobDates;
+  exp.append(date);
+
+  if(d.resumeJobDetails){
+   const detail=document.createElement("p");
+   detail.textContent=d.resumeJobDetails;
+   exp.append(detail);
+  }
+ }else{
+  exp.innerHTML='<p class="empty-resume">Your work experience will appear here.</p>';
+ }
+
+ const skills=document.getElementById("previewSkills");
+ skills.innerHTML="";
+
+ const skillItems=d.resumeSkills.split(",").map(x=>x.trim()).filter(Boolean);
+
+ if(skillItems.length){
+  const ul=document.createElement("ul");
+
+  skillItems.forEach(skill=>{
+   const li=document.createElement("li");
+   li.textContent=skill;
+   ul.append(li);
+  });
+
+  skills.append(ul);
+ }else{
+  skills.innerHTML='<p class="empty-resume">Your skills will appear here.</p>';
+ }
+
+ document.getElementById("previewLanguagesWrap").style.display=
+  d.resumeLanguages.trim()?"block":"none";
+
+ document.getElementById("previewLanguages").textContent=d.resumeLanguages;
+
+ saveResume();
+}
+
+resumeFieldIds.forEach(id=>{
+ document.getElementById(id).addEventListener("input",updateResumePreview);
+});
+
+document.getElementById("updateResume").addEventListener("click",()=>{
+ updateResumePreview();
+ resumeStatus.textContent="Resume preview updated and saved in this browser.";
+});
+
+document.getElementById("clearResume").addEventListener("click",()=>{
+ if(!confirm("Clear all your resume information?"))return;
+
+ resumeFieldIds.forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ document.getElementById("resumeTemplate").value="modern";
+ updateResumePreview();
+ resumeStatus.textContent="Resume form cleared.";
+});
+
+function resumePlainText(){
+ const d=getResumeData();
+
+ return `${d.resumeName}
+${d.resumeTitle}
+${[d.resumeEmail,d.resumePhone,d.resumeLocation].filter(Boolean).join(" | ")}
+
+PROFESSIONAL SUMMARY
+${d.resumeSummary}
+
+EDUCATION
+${[d.resumeDegree,d.resumeEducation,d.resumeStudyDates,d.resumeEducationDetails].filter(Boolean).join("\n")}
+
+WORK EXPERIENCE
+${[d.resumeJobTitle,d.resumeCompany,d.resumeJobDates,d.resumeJobDetails].filter(Boolean).join("\n")}
+
+SKILLS
+${d.resumeSkills}
+
+LANGUAGES
+${d.resumeLanguages}`.trim();
+}
+
+function requireResumeName(){
+ if(!document.getElementById("resumeName").value.trim()){
+  resumeStatus.textContent="Please enter your name first.";
+  document.getElementById("resumeName").focus();
+  return false;
+ }
+ return true;
+}
+
+document.getElementById("printResume").addEventListener("click",()=>{
+ if(!requireResumeName())return;
+
+ updateResumePreview();
+ document.body.classList.add("print-resume");
+ window.print();
+
+ setTimeout(()=>document.body.classList.remove("print-resume"),700);
+});
+
+document.getElementById("copyResume").addEventListener("click",async()=>{
+ if(!requireResumeName())return;
+
+ try{
+  await navigator.clipboard.writeText(resumePlainText());
+  resumeStatus.textContent="Resume copied to clipboard!";
+ }catch(e){
+  resumeStatus.textContent="Copy is unavailable in this browser.";
+ }
+});
+
+document.getElementById("downloadResume").addEventListener("click",()=>{
+ if(!requireResumeName())return;
+
+ downloadText(
+  resumePlainText(),
+  (document.getElementById("resumeName").value.trim().replace(/[^a-z0-9]/gi,"_")||"My_Resume")+".txt"
+ );
+
+ resumeStatus.textContent="Your resume text file has been downloaded.";
+});
+
+function downloadText(text,filename){
+ const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download=filename;
+
+ document.body.append(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function resumeFacts(){
+ const d=getResumeData();
+
+ return `PERSONAL INFORMATION
+Name: ${d.resumeName}
+Professional title: ${d.resumeTitle}
+Email: ${d.resumeEmail}
+Phone: ${d.resumePhone}
+Location: ${d.resumeLocation}
+SUMMARY: ${d.resumeSummary}
+EDUCATION: ${d.resumeDegree} at ${d.resumeEducation}; Dates: ${d.resumeStudyDates}; Details: ${d.resumeEducationDetails}
+WORK: ${d.resumeJobTitle} at ${d.resumeCompany}; Dates: ${d.resumeJobDates}; Details: ${d.resumeJobDetails}
+SKILLS: ${d.resumeSkills}
+LANGUAGES: ${d.resumeLanguages}`.slice(0,2600);
+}
+
+async function callResumeAI(prompt){
+ const response=await fetch(API_URL,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({message:"Resume Builder: "+prompt})
+ });
+
+ let data;
+
+ try{
+  data=await response.json();
+ }catch(e){
+  throw new Error("The server returned an invalid response.");
+ }
+
+ if(!response.ok){
+  throw new Error(data.error||"AI request failed.");
+ }
+
+ if(!data.answer){
+  throw new Error("AI did not return an answer.");
+ }
+
+ return String(data.answer).trim();
+}
+
+function setResumeBusy(on,button,label){
+ resumeBusy=on;
+
+ if(button){
+  button.disabled=on;
+  button.textContent=on?"Working...":label;
+ }
+}
+
+document.getElementById("aiResumeSummary").addEventListener("click",async()=>{
+ if(resumeBusy)return;
+ if(!requireResumeName())return;
+
+ const button=document.getElementById("aiResumeSummary");
+ const label="✨ Write my summary with AI";
+
+ setResumeBusy(true,button,label);
+ resumeStatus.textContent="AI is writing your professional summary...";
+
+ try{
+  const answer=await callResumeAI(`Write a concise professional resume summary in 3 to 5 sentences. Use ONLY the facts below. Never invent qualifications, work experience, skills, achievements or personal details. If the person has limited experience, present their education and genuine skills positively. Return only the summary.
+${resumeFacts()}`);
+
+  document.getElementById("resumeSummary").value=answer.slice(0,1500);
+  updateResumePreview();
+  resumeStatus.textContent="AI summary created. Please review it.";
+
+ }catch(e){
+  resumeStatus.textContent="Error: "+e.message;
+ }finally{
+  setResumeBusy(false,button,label);
+ }
+});
+
+document.getElementById("aiCreateResume").addEventListener("click",async()=>{
+ if(resumeBusy)return;
+ if(!requireResumeName())return;
+
+ const button=document.getElementById("aiCreateResume");
+ const label="Create My Complete Resume";
+
+ setResumeBusy(true,button,label);
+ resumeStatus.textContent="AI is creating your complete resume...";
+
+ try{
+  const prompt=`Create a complete, professional resume using only the information supplied below. Improve wording and organize the information. Never invent facts, skills, qualifications, dates, achievements, employers or contact information. Keep blank fields blank. For someone without work experience, do not create fake experience. Return ONLY valid JSON with these keys: {"summary":"","educationDetails":"","jobDetails":"","skills":""}. Values must be strings. Keep summary under 100 words, educationDetails under 60 words, jobDetails under 100 words, skills as a comma-separated list of only supplied skills. Facts:
+${resumeFacts()}`;
+
+  const answer=await callResumeAI(prompt);
+  const result=extractJSON(answer);
+
+  if(result.summary)document.getElementById("resumeSummary").value=String(result.summary).slice(0,1500);
+  if(result.educationDetails)document.getElementById("resumeEducationDetails").value=String(result.educationDetails).slice(0,200);
+  if(result.jobDetails)document.getElementById("resumeJobDetails").value=String(result.jobDetails).slice(0,1200);
+  if(result.skills)document.getElementById("resumeSkills").value=String(result.skills).slice(0,1000);
+
+  updateResumePreview();
+
+  resumeStatus.textContent="Your resume has been created! Review every detail and correct anything needed.";
+  document.getElementById("resumePreviewWrap").scrollIntoView({behavior:"smooth",block:"start"});
+
+ }catch(e){
+  resumeStatus.textContent="Error: "+e.message;
+ }finally{
+  setResumeBusy(false,button,label);
+ }
+});
+
+document.getElementById("aiImproveResume").addEventListener("click",async()=>{
+ if(resumeBusy)return;
+ if(!requireResumeName())return;
+
+ const button=document.getElementById("aiImproveResume");
+ const label="Improve My Resume";
+
+ setResumeBusy(true,button,label);
+ resumeStatus.textContent="AI is improving your resume wording...";
+
+ try{
+  const prompt=`Improve the wording and professionalism of this resume. Do not add or invent any facts, qualifications, skills, achievements, dates, employers or experience. Preserve the exact meaning. Keep blank fields blank. Return ONLY valid JSON with keys {"summary":"","educationDetails":"","jobDetails":"","skills":""}. Do not change contact details, school, degree, job title, employer or dates. Keep each value concise. Resume facts:
+${resumeFacts()}`;
+
+  const result=extractJSON(await callResumeAI(prompt));
+
+  if(typeof result.summary==="string")document.getElementById("resumeSummary").value=result.summary.slice(0,1500);
+  if(typeof result.educationDetails==="string")document.getElementById("resumeEducationDetails").value=result.educationDetails.slice(0,200);
+  if(typeof result.jobDetails==="string")document.getElementById("resumeJobDetails").value=result.jobDetails.slice(0,1200);
+  if(typeof result.skills==="string")document.getElementById("resumeSkills").value=result.skills.slice(0,1000);
+
+  updateResumePreview();
+  resumeStatus.textContent="Resume wording improved. Please check the updated details.";
+
+ }catch(e){
+  resumeStatus.textContent="Error: "+e.message;
+ }finally{
+  setResumeBusy(false,button,label);
+ }
+});
+
+document.getElementById("generateCoverLetter").addEventListener("click",async()=>{
+ if(resumeBusy)return;
+ if(!requireResumeName())return;
+
+ const job=document.getElementById("coverJobTitle").value.trim();
+ const company=document.getElementById("coverCompany").value.trim();
+ const description=document.getElementById("coverJobDescription").value.trim();
+
+ if(!job){
+  resumeStatus.textContent="Please enter the job title for your cover letter.";
+  document.getElementById("coverJobTitle").focus();
+  return;
+ }
+
+ const button=document.getElementById("generateCoverLetter");
+ const label="Generate Cover Letter";
+
+ setResumeBusy(true,button,label);
+ resumeStatus.textContent="AI is preparing your cover letter...";
+
+ try{
+  const answer=await callResumeAI(`Write a professional, clear cover letter for this applicant. Target job: ${job}. Company: ${company||"Not specified"}. Job description: ${description.slice(0,850)||"Not supplied"}. Use only the applicant's real information below. Never claim experience, skills, education, achievements or qualifications not supplied. If experience is missing, emphasize genuine transferable skills and willingness to learn without pretending they have worked before. Do not invent an address or date. Return only the letter text, approximately 180 to 250 words.
+${resumeFacts()}`);
+
+  coverLetterText=answer;
+
+  const preview=document.getElementById("coverLetterPreview");
+  preview.textContent=answer;
+  preview.style.display="block";
+
+  resumeStatus.textContent="Cover letter generated. Review it before sending.";
+  preview.scrollIntoView({behavior:"smooth",block:"start"});
+
+ }catch(e){
+  resumeStatus.textContent="Error: "+e.message;
+ }finally{
+  setResumeBusy(false,button,label);
+ }
+});
+
+document.getElementById("copyCoverLetter").addEventListener("click",async()=>{
+ if(!coverLetterText){
+  resumeStatus.textContent="Generate a cover letter first.";
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(coverLetterText);
+  resumeStatus.textContent="Cover letter copied!";
+ }catch(e){
+  resumeStatus.textContent="Copy unavailable in this browser.";
+ }
+});
+
+document.getElementById("downloadCoverLetter").addEventListener("click",()=>{
+ if(!coverLetterText){
+  resumeStatus.textContent="Generate a cover letter first.";
+  return;
+ }
+
+ downloadText(coverLetterText,"FutureMindNova-Cover-Letter.txt");
+ resumeStatus.textContent="Cover letter downloaded.";
+});
+
+document.getElementById("resumeBack").addEventListener("click",()=>{
+ if(resumeBusy)return;
+
+ closeResume();
+ selectedTool=currentSession()?.tool||"Study Assistant";
+ updateToolButtons();
+ renderChat();
+});
 
 /* MENU AND HISTORY */
-const sideMenu=document.getElementById("sideMenu"),menuToggle=document.getElementById("menuToggle"),menuBackdrop=document.getElementById("menuBackdrop");
-function openMenu(){sideMenu.classList.add("open");menuBackdrop.classList.add("open");menuToggle.setAttribute("aria-expanded","true")}
-function closeMenu(){sideMenu.classList.remove("open");menuBackdrop.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}
-menuToggle.addEventListener("click",()=>sideMenu.classList.contains("open")?closeMenu():openMenu());menuBackdrop.addEventListener("click",closeMenu);
-const modalBackdrop=document.getElementById("modalBackdrop"),modalContent=document.getElementById("modalContent");
-function showModal(html){modalContent.innerHTML=html;modalBackdrop.classList.add("open");closeMenu()}
-function closeModal(){modalBackdrop.classList.remove("open")}
+
+const sideMenu=document.getElementById("sideMenu");
+const menuToggle=document.getElementById("menuToggle");
+const menuBackdrop=document.getElementById("menuBackdrop");
+
+function openMenu(){
+ sideMenu.classList.add("open");
+ menuBackdrop.classList.add("open");
+ menuToggle.setAttribute("aria-expanded","true");
+}
+
+function closeMenu(){
+ sideMenu.classList.remove("open");
+ menuBackdrop.classList.remove("open");
+ menuToggle.setAttribute("aria-expanded","false");
+}
+
+menuToggle.addEventListener("click",()=>{
+ sideMenu.classList.contains("open")?closeMenu():openMenu();
+});
+
+menuBackdrop.addEventListener("click",closeMenu);
+
+const modalBackdrop=document.getElementById("modalBackdrop");
+const modalContent=document.getElementById("modalContent");
+
+function showModal(html){
+ modalContent.innerHTML=html;
+ modalBackdrop.classList.add("open");
+ closeMenu();
+}
+
+function closeModal(){
+ modalBackdrop.classList.remove("open");
+}
+
 document.getElementById("modalClose").addEventListener("click",closeModal);
-modalBackdrop.addEventListener("click",e=>{if(e.target===modalBackdrop)closeModal()});
-function showHistory(query=""){const q=query.trim().toLowerCase(),found=sessions.filter(s=>(s.title||"New conversation").toLowerCase().includes(q)||s.messages.some(m=>(m.text||"").toLowerCase().includes(q)));let html='<h2>Chat History</h2><p>Your saved conversations are stored in this browser.</p><div class="history-list">';if(!found.length)html+="<p>No matching conversations found.</p>";found.forEach(s=>{html+=`<button class="history-entry" data-chat-id="${escapeHTML(s.id)}">${escapeHTML(s.title||"New conversation")}<small>${escapeHTML(s.tool||"Assistant")} · ${escapeHTML(formatTime(s.updated))} · ${s.messages.length} messages</small></button>`});html+="</div>";showModal(html);modalContent.querySelectorAll("[data-chat-id]").forEach(b=>b.addEventListener("click",()=>switchChat(b.dataset.chatId)))}
-searchInput.addEventListener("input",()=>{if(searchInput.value.trim())showHistory(searchInput.value);else if(modalBackdrop.classList.contains("open"))closeModal()});
+
+modalBackdrop.addEventListener("click",e=>{
+ if(e.target===modalBackdrop)closeModal();
+});
+
+function showHistory(query=""){
+ const q=query.trim().toLowerCase();
+
+ const found=sessions.filter(s=>
+  (s.title||"New conversation").toLowerCase().includes(q)||
+  s.messages.some(m=>(m.text||"").toLowerCase().includes(q))
+ );
+
+ let html='<h2>Chat History</h2><p>Your saved conversations are stored in this browser.</p><div class="history-list">';
+
+ if(!found.length){
+  html+="<p>No matching conversations found.</p>";
+ }
+
+ found.forEach(s=>{
+  html+=`<button class="history-entry" data-chat-id="${escapeHTML(s.id)}">${escapeHTML(s.title||"New conversation")}<small>${escapeHTML(s.tool||"Assistant")} · ${escapeHTML(formatTime(s.updated))} · ${s.messages.length} messages</small></button>`;
+ });
+
+ html+="</div>";
+
+ showModal(html);
+
+ modalContent.querySelectorAll("[data-chat-id]").forEach(b=>{
+  b.addEventListener("click",()=>switchChat(b.dataset.chatId));
+ });
+}
+
+searchInput.addEventListener("input",()=>{
+ if(searchInput.value.trim()){
+  showHistory(searchInput.value);
+ }else if(modalBackdrop.classList.contains("open")){
+  closeModal();
+ }
+});
+
 document.getElementById("menuNew").addEventListener("click",newChat);
 document.getElementById("menuHistory").addEventListener("click",()=>showHistory());
-document.getElementById("menuSettings").addEventListener("click",()=>showModal('<h2>Settings</h2><p>FutureMindNova AI saves chat history and resume information in this browser.</p>'));
-document.getElementById("menuHelp").addEventListener("click",()=>showModal('<h2>Help &amp; Support</h2><p><b>How to use:</b> Choose Study Assistant, Content Creator, Business Assistant, PDF Genius, Presentation Maker or Resume Builder.</p><p>PDF Genius can summarize, create study notes and answer questions about PDFs.</p><p>Presentation Maker creates editable slides and exports PowerPoint or PDF.</p><p>Resume Builder can create and improve a resume, generate a cover letter, and export your work.</p><p>Press Enter to send messages. Use Chat History to reopen saved conversations.</p>'));
-document.getElementById("menuAbout").addEventListener("click",()=>showModal('<h2>About FutureMindNova AI</h2><p>FutureMindNova AI is a smart assistant designed to help with learning, content creation, business tasks, PDF documents, presentations and resumes.</p><p>Your Smart AI Assistant.</p>'));
-document.getElementById("menuLogout").addEventListener("click",()=>showModal('<h2>Logout</h2><p>There is no account sign-in system connected yet, so logout is not available. Your saved conversations remain in this browser.</p>'));
-document.querySelectorAll(".tool-card").forEach(b=>b.addEventListener("click",()=>chooseTool(b.dataset.tool)));
-document.getElementById("sendButton").addEventListener("click",showMessage);
+
+document.getElementById("menuSettings").addEventListener("click",()=>{
+ showModal('<h2>Settings</h2><p>FutureMindNova AI saves chat history and resume information in this browser.</p>');
+});
+
+document.getElementById("menuHelp").addEventListener("click",()=>{
+ showModal('<h2>Help &amp; Support</h2><p><b>How to use:</b> Choose Study Assistant, Content Creator, Business Assistant, PDF Genius, Presentation Maker or Resume Builder.</p><p>PDF Genius can summarize, create study notes and answer questions about PDFs.</p><p>Presentation Maker creates editable slides and exports PowerPoint or PDF.</p><p>Resume Builder can create and improve a resume, generate a cover letter, and export your work.</p><p>Press Enter to send messages. Use Chat History to reopen saved conversations.</p>');
+});
+
+document.getElementById("menuAbout").addEventListener("click",()=>{
+ showModal('<h2>About FutureMindNova AI</h2><p>FutureMindNova AI is a smart assistant designed to help with learning, content creation, business tasks, PDF documents, presentations and resumes.</p><p>Your Smart AI Assistant.</p>');
+});
+
+document.getElementById("menuLogout").addEventListener("click",()=>{
+ showModal('<h2>Logout</h2><p>There is no account sign-in system connected yet, so logout is not available. Your saved conversations remain in this browser.</p>');
+});
+
+/* MAIN EVENT LISTENERS */
+
+document.querySelectorAll(".tool-card").forEach(button=>{
+ button.addEventListener("click",()=>{
+  chooseTool(button.dataset.tool);
+ });
+});
+
+sendButton.addEventListener("click",showMessage);
+
 question.addEventListener("input",resizeTextarea);
-question.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();showMessage()}});
-window.addEventListener("afterprint",()=>document.body.classList.remove("print-resume","print-presentation"));
+
+question.addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey){
+  event.preventDefault();
+  showMessage();
+ }
+});
+
+window.addEventListener("afterprint",()=>{
+ document.body.classList.remove("print-resume","print-presentation");
+});
+
+/* START THE APP */
+
 loadChats();
+
 </script>
 </body>
 </html>

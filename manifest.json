@@ -1,0 +1,13 @@
+{
+  "background_color": "#020914",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "FutureMindNova AI",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "FutureMindNova",
+  "start_url": "/",
+  "theme_color": "#2563eb",
+  "description": "Your intelligent AI assistant for study, business, creativity and productivity.",
+  "id": "/"
+}

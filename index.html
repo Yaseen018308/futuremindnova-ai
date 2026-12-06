@@ -686,100 +686,111 @@ function setLoading(on){
 
 /* IMPROVED CHAT SENDING */
 
-async function showMessage(){
- const message=question.value.trim();
+ async function showMessage(){
 
- if(!message||isLoading)return;
+  const message=question.value.trim();
 
- if(!currentSession()){
-  createSession();
- }
+  if(!message||isLoading)return;
 
- // Keep the original conversation and assistant for this request.
- const targetSession=currentSession();
- const toolUsed=selectedTool;
+  if(!currentSession()){
+    createSession();
+  }
 
- if(!targetSession)return;
+  // Keep the original conversation and assistant for this request.
+  const targetSession=currentSession();
+  const toolUsed=selectedTool;
 
- targetSession.messages.push({
-  role:"You",
-  text:message,
-  time:Date.now()
- });
+  if(!targetSession)return;
 
- if(targetSession.title==="New conversation"){
-  targetSession.title=message.length>35
-   ?message.slice(0,35)+"..."
-   :message;
- }
+  // Collect previous messages BEFORE adding the new question.
+  const conversationHistory=targetSession.messages
+    .slice(-12)
+    .map(item=>({
+      role:item.role==="You"?"user":"assistant",
+      content:String(item.text||"").slice(0,4000)
+    }))
+    .filter(item=>item.content.trim());
 
- targetSession.tool=toolUsed;
- targetSession.updated=Date.now();
-
- question.value="";
- resizeTextarea();
-
- saveChats();
- renderChat();
- setLoading(true);
-
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),30000);
-
- try{
-  const response=await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   signal:controller.signal,
-   body:JSON.stringify({
-    message:toolUsed+": "+message
-   })
+  targetSession.messages.push({
+    role:"You",
+    text:message,
+    time:Date.now()
   });
 
-  let data;
+  if(targetSession.title==="New conversation"){
+    targetSession.title=message.length>35
+      ?message.slice(0,35)+"..."
+      :message;
+  }
+
+  targetSession.tool=toolUsed;
+  targetSession.updated=Date.now();
+
+  question.value="";
+  resizeTextarea();
+  saveChats();
+  renderChat();
+  setLoading(true);
+
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),30000);
 
   try{
-   data=await response.json();
+
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      signal:controller.signal,
+      body:JSON.stringify({
+        message:toolUsed+": "+message,
+        history:conversationHistory
+      })
+    });
+
+    let data;
+
+    try{
+      data=await response.json();
+    }catch(e){
+      throw new Error("The server returned an invalid response.");
+    }
+
+    if(!response.ok){
+      throw new Error(data.error||"Request failed. Please try again.");
+    }
+
+    if(!data||typeof data.answer!=="string"||!data.answer.trim()){
+      throw new Error("The AI did not return an answer. Please try again.");
+    }
+
+    targetSession.messages.push({
+      role:"FutureMindNova AI",
+      text:data.answer,
+      time:Date.now()
+    });
+
   }catch(e){
-   throw new Error("The server returned an invalid response.");
+
+    const errorMessage=e.name==="AbortError"
+      ?"The request took too long. Please try again."
+      :(e.message||"Unknown error");
+
+    targetSession.messages.push({
+      role:"FutureMindNova AI",
+      text:"Sorry, something went wrong. Please try again.\n\nDetails: "+errorMessage,
+      time:Date.now()
+    });
+
+  }finally{
+
+    clearTimeout(timeout);
+    targetSession.updated=Date.now();
+    saveChats();
+    setLoading(false);
+    renderChat();
+
   }
 
-  if(!response.ok){
-   throw new Error(data.error||"Request failed. Please try again.");
-  }
-
-  if(!data||typeof data.answer!=="string"||!data.answer.trim()){
-   throw new Error("The AI did not return an answer. Please try again.");
-  }
-
-  // Save the answer to the original conversation, not the currently open one.
-  targetSession.messages.push({
-   role:"FutureMindNova AI",
-   text:data.answer,
-   time:Date.now()
-  });
-
- }catch(e){
-  const errorMessage=e.name==="AbortError"
-   ?"The request took too long. Please try again."
-   :(e.message||"Unknown error");
-
-  targetSession.messages.push({
-   role:"FutureMindNova AI",
-   text:"Sorry, something went wrong. Please try again.\n\nDetails: "+errorMessage,
-   time:Date.now()
-  });
-
- }finally{
-  clearTimeout(timeout);
-
-  targetSession.updated=Date.now();
-  saveChats();
-  setLoading(false);
-
-  // Render whichever conversation is currently selected.
-  renderChat();
- }
 }
 
 function resizeTextarea(){

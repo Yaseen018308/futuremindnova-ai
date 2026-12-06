@@ -1,8 +1,10 @@
 const ALLOWED_ORIGIN =
   "https://futuremindnova-ai.swatihamdan70.workers.dev";
 
-const MAX_BODY_SIZE = 16 * 1024;
+const MAX_BODY_SIZE = 64 * 1024;
 const MAX_MESSAGE_LENGTH = 4000;
+const MAX_HISTORY_MESSAGES = 12;
+const MAX_HISTORY_CHARS = 20000;
 const AI_TIMEOUT = 20000;
 
 function json(data, status = 200, origin = ALLOWED_ORIGIN) {
@@ -22,7 +24,6 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Keep all existing non-ask routes unchanged.
     if (url.pathname !== "/api/ask") {
       return env.ASSETS.fetch(request);
     }
@@ -69,9 +70,12 @@ export default {
         return json({ error: "Request is too large." }, 413);
       }
 
-      const { message } = JSON.parse(
+      const payload = JSON.parse(
         new TextDecoder().decode(body)
       );
+
+      const { message } = payload;
+      let history = payload.history ?? [];
 
       if (typeof message !== "string" || !message.trim()) {
         return json({ error: "Please enter a question." }, 400);
@@ -83,11 +87,63 @@ export default {
         }, 413);
       }
 
+      if (!Array.isArray(history)) {
+        return json({ error: "Invalid conversation history." }, 400);
+      }
+
+      history = history.slice(-MAX_HISTORY_MESSAGES);
+
+      let historyChars = 0;
+      const contents = [];
+
+      for (const item of history) {
+        if (
+          !item ||
+          !["user", "assistant"].includes(item.role) ||
+          typeof item.content !== "string" ||
+          !item.content.trim()
+        ) {
+          return json({
+            error: "Invalid conversation history."
+          }, 400);
+        }
+
+        const content = item.content.trim();
+
+        if (content.length > MAX_MESSAGE_LENGTH) {
+          return json({
+            error: "A previous message is too long."
+          }, 413);
+        }
+
+        historyChars += content.length;
+
+        if (historyChars > MAX_HISTORY_CHARS) {
+          return json({
+            error: "Conversation history is too large. Start a new chat."
+          }, 413);
+        }
+
+        contents.push({
+          role: item.role === "assistant" ? "model" : "user",
+          parts: [{ text: content }]
+        });
+      }
+
+      // Add the latest question after the previous conversation.
+      contents.push({
+        role: "user",
+        parts: [{ text: message.trim() }]
+      });
+
       if (!env.GEMINI_API_KEY) {
-        return json({ error: "AI service is not configured." }, 500);
+        return json({
+          error: "AI service is not configured."
+        }, 500);
       }
 
       const controller = new AbortController();
+
       const timeout = setTimeout(
         () => controller.abort(),
         AI_TIMEOUT
@@ -105,9 +161,10 @@ export default {
               "x-goog-api-key": env.GEMINI_API_KEY
             },
             body: JSON.stringify({
-              contents: [
-                { parts: [{ text: message.trim() }] }
-              ]
+              contents,
+              generationConfig: {
+                temperature: 0.7
+              }
             }),
             signal: controller.signal
           }
